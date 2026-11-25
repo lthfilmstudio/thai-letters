@@ -228,8 +228,9 @@ export function allCombos() {
   return COMBO_CONSONANTS.flatMap(({ c }) => comboRow(c));
 }
 
-// 聲調（2026-11-17 課）：課本 Lesson 1–5 拼音練習練過的中字音 × 母音，加四種聲調符號。
+// 聲調（2026-11-17 課起）：中字音 × 母音，加四種聲調符號。2026-11-24 課加 ด บ 與 ใ◌ เ◌ แ◌ ◌ู โ◌ ◌ือ เ◌อ เ◌ือ เ◌ีย。
 // 音檔是課本 CD 念的 audio/book/tone/<音節>.mp3（scripts/cut-book-tones.py 切，不進 git）。
+// ◌ู แ◌ ◌ือ เ◌อ เ◌ือ เ◌ีย 是老師自己的投影片，課本沒有音檔：點了不出聲（Nalin 2026-11-26 拍板，不用 Aom）。
 // 記號照老師與課本：◌่ 一聲 ˇ、◌้ 二聲 ˋ、◌๊ 三聲 ~、◌๋ 四聲 ˊ（不加符號＝平聲，就是上面的拼字盤）。
 export const TONE_MARKS = [
   { m: "่", name: "ไม้เอก", label: "一聲", sign: "ˇ" },
@@ -237,8 +238,10 @@ export const TONE_MARKS = [
   { m: "๊", name: "ไม้ตรี", label: "三聲", sign: "~" },
   { m: "๋", name: "ไม้จัตวา", label: "四聲", sign: "ˊ" }
 ];
-export const TONE_CONSONANTS = ["ก", "จ", "ต", "ป", "อ"];
-export const TONE_VOWELS = ["◌า", "◌ี", "◌อ", "ไ◌", "เ◌า", "◌ำ"];
+export const TONE_CONSONANTS = ["ก", "จ", "ด", "ต", "บ", "ป", "อ"];
+export const TONE_VOWELS = ["◌า", "◌ี", "◌ือ", "เ◌", "แ◌", "◌อ", "ไ◌", "ใ◌", "เ◌า", "◌ำ", "◌ู", "โ◌", "เ◌อ", "เ◌ือ", "เ◌ีย"];
+// 課本 CD 有念的母音（7 個子音都有）；ไ◌ ใ◌ 同音，課本只念一種：บ 念 ใบ，其他念 ไ◌
+const TONE_BOOK_VOWELS = ["◌า", "◌ี", "เ◌", "◌อ", "ไ◌", "ใ◌", "เ◌า", "◌ำ", "โ◌"];
 
 // 聲調符號寫在子音（和它上下的母音）後面：ไก่ กี่ เก้า ก่ำ ก่อ
 export function toned(c, v, m) {
@@ -255,7 +258,13 @@ const TONED_WORDS = {
   "ตี่": "小眼睛", "ตี๋": "弟弟", "กี่": "幾", "เป่า": "吹", "เป้า": "靶子",
   "ป่า": "森林", "ป้า": "阿姨", "ป๊า": "爸", "ป๋า": "爸", "ปี่": "笛子", "ปี๋": "超級…（加強語氣）",
   "ต่ำ": "低", "ไอ้": "阿…／…傢伙", "อ้ำ": "把食物含在嘴裡", "อ้า": "張開",
-  "อี๋": "噁！", "อ๋อ": "哦／喔！", "จ่อ": "湊近", "ก่อ": "生火／造成／引起", "ต่อ": "接著／繼續"
+  "อี๋": "噁！", "อ๋อ": "哦／喔！", "จ่อ": "湊近", "ก่อ": "生火／造成／引起", "ต่อ": "接著／繼續",
+  // 2026-11-24 課堂投影片
+  "ใบ้": "啞巴", "บ่อ": "井／池", "ได้": "可以", "ปู่": "爺爺", "ด่า": "罵", "เก๊": "假", "เก๋": "好看／有型",
+  "เป้": "背包", "เป๋": "跛腳", "เจ้": "姐", "เจ๊": "姐", "โอ้": "oh!", "โอ๋": "沒事沒事（哄人）",
+  "กู้": "貸款／救援", "กู๋": "舅舅", "ตู้": "櫃子", "อู่": "修車廠／造船廠", "อู้": "偷懶",
+  "แก่": "老", "แก้": "解決", "แต่": "但是", "ตื้อ": "腦袋打結／腦袋鈍鈍的", "ดื้อ": "固執",
+  "เจ่อ": "（嘴唇）腫起來", "เอ่อ": "嗯…", "เบื่อ": "感到無聊", "เตี่ย": "阿爹", "เตี้ย": "矮", "เบี้ย": "貝幣", "อื้อ": "（耳朵）嗡嗡響、聽不清楚"
 };
 
 export function tonedRow(c, m) {
@@ -265,7 +274,9 @@ export function tonedRow(c, m) {
   return TONE_VOWELS.map(v => {
     const syl = toned(c, v, m);
     const roma = con.roma + COMBO_VOWELS.find(x => x.v === v).roma + mark.sign;
-    return { syl, c, v, mark: m, roma, audio: "book/tone/" + syl + ".mp3", zh: TONED_WORDS[syl] || "" };
+    const ai = c === "บ" ? (v === "ไ◌" ? "ใ◌" : v) : (v === "ใ◌" ? "ไ◌" : v);
+    const audio = TONE_BOOK_VOWELS.includes(v) ? "book/tone/" + toned(c, ai, m) + ".mp3" : null;
+    return { syl, c, v, mark: m, roma, audio, zh: TONED_WORDS[syl] || "" };
   });
 }
 
@@ -278,8 +289,8 @@ export function allBoard() {
   return [...allCombos(), ...allTonedCombos()];
 }
 
-// 單字的整詞音檔：加聲調的單音節字用課本那一格，其他用 Aom 念的整詞
+// 單字的整詞音檔：加聲調的單音節字用課本那一格（課本沒有的那格就用 Aom），其他用 Aom 念的整詞
 export function wordAudio(w) {
   const toned = w.syllables.length === 1 && allTonedCombos().find(x => x.syl === w.th);
-  return toned ? toned.audio : "aom/" + w.th + ".mp3";
+  return toned && toned.audio ? toned.audio : "aom/" + w.th + ".mp3";
 }

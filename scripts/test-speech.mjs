@@ -18,10 +18,16 @@ assert.equal(new Set(combos.map(x => x.syl)).size, 672, '24 consonants x 28 vowe
 for (const { syl, audio } of combos) { assert.ok(!syl.includes('◌'), syl + ' is fully built'); if (audio) needed.add(audio); }
 assert.deepEqual(combos.filter(x => !x.audio).map(x => x.syl), ['โขะ', 'หะ', 'หี', 'โหะ'], 'only these combos are muted');
 for (const w of Object.keys(COMBO_WORDS)) assert.ok(combos.some(x => x.syl === w), w + ' is on the board');
-// 2026-11-17 聲調：ก จ ต ป อ × 6 個母音 × 4 個符號，音檔是課本 CD
+// 聲調（2026-11-17、11-24 課）：ก จ ด ต บ ป อ × 15 個母音 × 4 個符號；課本 CD 有的 9 個母音有音檔，其他 6 個不出聲
 const toned = allTonedCombos();
-assert.equal(new Set(toned.map(x => x.syl)).size, 120, '5 consonants x 6 vowels x 4 tone marks, all distinct');
-for (const { syl, audio } of toned) { assert.equal(audio, 'book/tone/' + syl + '.mp3'); needed.add(audio); }
+assert.equal(new Set(toned.map(x => x.syl)).size, 420, '7 consonants x 15 vowels x 4 tone marks, all distinct');
+const silentVowels = ['◌ู', 'แ◌', '◌ือ', 'เ◌อ', 'เ◌ือ', 'เ◌ีย'];
+for (const { syl, v, audio } of toned) {
+  if (silentVowels.includes(v)) { assert.equal(audio, null, syl + ' has no book clip'); continue; }
+  assert.match(audio, /^book\/tone\/.+\.mp3$/, syl + ' book clip');
+  needed.add(audio);
+}
+assert.equal(toned.filter(x => x.audio).length, 252, '7 x 9 x 4 toned cells have a book clip');
 const board = allBoard();
 const { WORDS } = await load('data/words.js');
 for (const w of WORDS) {

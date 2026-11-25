@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Cut audio/book/tone/*.mp3 (mid consonant + tone mark) from the textbook CD 拼音練習 tracks.
 
-2026-11-17 class (聲調): the tone tables of Lessons 1-5 read every row as five clips in tone
+2026-11-17 class (聲調), extended 2026-11-24: the tone tables of Lessons 1-7 read every row as five clips in tone
 order 平 ่ ้ ๊ ๋. Only the four marked clips are kept; the plain board keeps its Aom clips.
 The segment numbers below were matched against the textbook pages by pitch contour
 (mid, low, falling, high, rising in each run of five). Not in git (copyright).
@@ -22,6 +22,14 @@ ROWS = {
                  (36, 'ก', '◌ำ'), (41, 'จ', '◌ำ'), (46, 'ต', '◌ำ')]),
     '018': (90, [(5, 'อ', 'ไ◌'), (10, 'อ', 'เ◌า'), (15, 'อ', '◌ำ'), (27, 'อ', '◌า'), (32, 'อ', '◌ี'),
                  (37, 'อ', '◌อ'), (42, 'จ', '◌อ'), (47, 'ก', '◌อ'), (52, 'ต', '◌อ'), (57, 'ป', '◌อ')]),
+    # 2026-11-24 class: Lesson 6 บ (021), ด then เ◌ for ก อ บ ป ต จ (025), โ◌ for ก จ ด ต บ ป อ (036).
+    # The book reads ใบ for บ and ได for ด; data/combos.js shares the ไ◌ / ใ◌ clip the same way.
+    '021': (93, [(5, 'บ', 'ใ◌'), (10, 'บ', 'เ◌า'), (15, 'บ', '◌ำ'), (24, 'บ', '◌า'), (29, 'บ', '◌ี'), (34, 'บ', '◌อ')]),
+    '025': (75, [(6, 'ด', 'ไ◌'), (11, 'ด', 'เ◌า'), (16, 'ด', '◌ำ'), (22, 'ด', 'เ◌'), (27, 'ด', '◌า'), (32, 'ด', '◌ี'),
+                 (37, 'ด', '◌อ'), (45, 'ก', 'เ◌'), (50, 'อ', 'เ◌'), (55, 'บ', 'เ◌'), (60, 'ป', 'เ◌'), (65, 'ต', 'เ◌'),
+                 (70, 'จ', 'เ◌')]),
+    '036': (81, [(46, 'ก', 'โ◌'), (51, 'จ', 'โ◌'), (56, 'ด', 'โ◌'), (61, 'ต', 'โ◌'), (66, 'บ', 'โ◌'), (71, 'ป', 'โ◌'),
+                 (76, 'อ', 'โ◌')]),
 }
 
 

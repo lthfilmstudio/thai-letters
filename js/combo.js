@@ -32,7 +32,7 @@ export function renderCombo() {
     }
   });
 
-  // 聲調符號：課本練過的中字音（ก จ ต ป อ）才能切換，其他子音維持不加
+  // 聲調符號：已教聲調的中字音（ก จ ด ต บ ป อ）才能切換，其他子音維持不加
   const toneOk = TONE_CONSONANTS.includes(current);
   if (!toneOk) mark = "";
   const tones = document.getElementById("combo-tones");
@@ -47,7 +47,8 @@ export function renderCombo() {
   });
   const hint = document.createElement("span");
   hint.className = "tone-hint";
-  hint.textContent = toneOk ? "" : "這個子音的聲調還沒練（課本練了 ก จ ต ป อ）";
+  hint.textContent = !toneOk ? "這個子音的聲調還沒練（教了 ก จ ด ต บ ป อ）"
+    : mark ? "◌ู แ◌ ◌ือ เ◌อ เ◌ือ เ◌ีย 課本沒有音檔，點了不出聲" : "";
   tones.appendChild(hint);
   document.querySelectorAll(".tone-ex").forEach(btn => { btn.onclick = () => playFile(btn.dataset.audio); });
 
