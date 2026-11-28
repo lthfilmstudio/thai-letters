@@ -1,4 +1,4 @@
-const CACHE = "thai-letters-v62";
+const CACHE = "thai-letters-v63";
 
 const PRECACHE = [
   "./",
@@ -24,6 +24,7 @@ const PRECACHE = [
   "./js/vendor/supabase-auth.js",
   "./data/words.js",
   "./data/class-words.js",
+  "./data/letter-words.js",
   "./js/words.js",
   "./js/main.js",
   "./js/audio.js",

@@ -1,4 +1,5 @@
-import { speak, stopSpeaking } from "./audio.js";
+import { speak, stopSpeaking, playFile } from "./audio.js";
+import { LETTER_WORDS } from "../data/letter-words.js";
 import { showStrokeSample, stopStrokeSample } from "./stroke-sample.js";
 
 function toneLabel(t) {
@@ -65,8 +66,50 @@ export function openModal(item) {
     }
   };
 
+  renderLetterWords(item.c);
   document.getElementById("modal-backdrop").classList.add("open");
   showStrokeSample(item.c);
+}
+
+// 會話課裡含這個字母的詞：一次 6 個，短的先出，「換一批」往下翻
+const PAGE = 6;
+const MARKS = "\u0e31\u0e34-\u0e3a\u0e47-\u0e4e";   // 跟著子音寫在上下的母音、聲調符號
+
+function highlight(th, letter) {
+  return th.replace(new RegExp(`${letter}[${MARKS}]*`, "g"), m => `<b class="lw-hit">${m}</b>`);
+}
+
+function renderLetterWords(letter) {
+  const box = document.getElementById("m-words");
+  const words = LETTER_WORDS[letter] || [];
+  document.getElementById("modal").classList.toggle("has-letter-words", words.length > 0);
+  box.hidden = !words.length;
+  if (!words.length) { box.innerHTML = ""; return; }
+  let page = 0;
+  const pages = Math.ceil(words.length / PAGE);
+  const draw = () => {
+    const list = words.slice(page * PAGE, page * PAGE + PAGE);
+    box.innerHTML = `
+      <div class="lw-head"><span class="lw-title">會話課的字</span><span class="lw-count">${words.length} 個裡的第 ${page + 1} 批</span></div>
+      <div class="lw-list">${list.map((w, i) => `
+        <button class="lw-word" data-i="${i}">
+          <span class="lw-th">${highlight(w.th, letter)}</span>
+          <span class="lw-zh">${w.zh}</span>
+          <span class="lw-lesson">${w.lesson}</span>
+        </button>`).join("")}</div>
+      ${pages > 1 ? `<button class="lw-more">換一批</button>` : ""}`;
+    box.querySelectorAll(".lw-word").forEach(btn => {
+      btn.onclick = () => {
+        box.querySelectorAll(".lw-word.playing").forEach(b => b.classList.remove("playing"));
+        btn.classList.add("playing");
+        const audio = playFile(list[btn.dataset.i].audio);
+        audio.onended = audio.onerror = () => btn.classList.remove("playing");
+      };
+    });
+    const more = box.querySelector(".lw-more");
+    if (more) more.onclick = () => { stopSpeaking(); page = (page + 1) % pages; draw(); };
+  };
+  draw();
 }
 
 export function closeModal() {

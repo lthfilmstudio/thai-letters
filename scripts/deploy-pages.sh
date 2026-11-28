@@ -11,5 +11,5 @@ rm -rf dist && mkdir -p dist/assets dist/audio
 cp index.html manifest.json sw.js dist/
 cp -R css js data dist/
 cp -R assets/icons dist/assets/
-cp -R audio/book audio/aom dist/audio/
+cp -R audio/book audio/aom audio/class dist/audio/
 npx -y wrangler@4 pages deploy dist --project-name thai-letters --branch main --commit-dirty=true

@@ -303,3 +303,28 @@
   .modal-char { font-size: 88px; line-height: 1.5; }
   .info-row { grid-template-columns: 80px 1fr; gap: 12px; }
 }
+
+/* ─── 會話課的字（字母詳細頁底部） ─── */
+.modal.has-letter-words { max-height: calc(100dvh - 48px); overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--gold) var(--panel); }
+.letter-words { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--border); }
+.letter-words[hidden] { display: none; }
+.lw-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
+.lw-title { color: var(--text-dim); font-size: 13px; letter-spacing: .18em; }
+.lw-count { font-family: "JetBrains Mono", "Noto Sans TC", monospace; font-size: 11px; color: var(--text-mute); }
+.lw-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.lw-word {
+  background: var(--card); border: 1px solid var(--border); border-radius: 8px;
+  padding: 10px 12px; text-align: left; cursor: pointer; color: var(--text);
+  display: flex; flex-direction: column; gap: 3px; font: inherit; transition: border-color .2s ease;
+}
+.lw-word:hover, .lw-word.playing { border-color: var(--gold); }
+.lw-word:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.lw-th { font-family: "Noto Sans Thai", sans-serif; font-size: 22px; line-height: 1.5; }
+.lw-hit { color: var(--gold); font-weight: inherit; }
+.lw-zh { font-family: "Noto Sans TC", sans-serif; font-size: 13px; color: var(--text-dim); }
+.lw-lesson { font-family: "Noto Sans TC", sans-serif; font-size: 11px; color: var(--text-mute); }
+.lw-more {
+  display: block; margin: 14px auto 0; background: transparent; border: 1px solid var(--border);
+  border-radius: 999px; padding: 7px 20px; color: var(--text-dim); font: inherit; font-size: 13px; cursor: pointer;
+}
+.lw-more:hover { color: var(--gold); border-color: var(--gold); background: var(--gold-soft); }
