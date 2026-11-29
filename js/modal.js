@@ -94,6 +94,7 @@ function renderLetterWords(letter) {
       <div class="lw-list">${list.map((w, i) => `
         <button class="lw-word" data-i="${i}">
           <span class="lw-th">${highlight(w.th, letter)}</span>
+          <span class="lw-th-noto">${highlight(w.th, letter)}</span>
           <span class="lw-zh">${w.zh}</span>
           <span class="lw-lesson">${w.lesson}</span>
         </button>`).join("")}</div>

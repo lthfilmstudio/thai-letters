@@ -319,7 +319,8 @@
 }
 .lw-word:hover, .lw-word.playing { border-color: var(--gold); }
 .lw-word:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
-.lw-th { font-family: "Noto Sans Thai", sans-serif; font-size: 22px; line-height: 1.5; }
+.lw-th { font-family: "Sarabun", sans-serif; font-size: 24px; font-weight: 500; line-height: 1.5; }
+.lw-th-noto { font-family: "Noto Sans Thai", sans-serif; font-size: 16px; line-height: 1.5; color: var(--text-dim); margin-top: -4px; }
 .lw-hit { color: var(--gold); font-weight: inherit; }
 .lw-zh { font-family: "Noto Sans TC", sans-serif; font-size: 13px; color: var(--text-dim); }
 .lw-lesson { font-family: "Noto Sans TC", sans-serif; font-size: 11px; color: var(--text-mute); }
