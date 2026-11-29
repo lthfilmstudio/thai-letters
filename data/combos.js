@@ -289,8 +289,9 @@ export function allBoard() {
   return [...allCombos(), ...allTonedCombos()];
 }
 
-// 單字的整詞音檔：加聲調的單音節字用課本那一格（課本沒有的那格就用 Aom），其他用 Aom 念的整詞
+// 單字的整詞音檔：課本例字切出來的用課本（w.audio）；加聲調的單音節字用課本那一格（課本沒有的那格就用 Aom），其他用 Aom 念的整詞
 export function wordAudio(w) {
+  if (w.audio) return w.audio;
   const toned = w.syllables.length === 1 && allTonedCombos().find(x => x.syl === w.th);
   return toned && toned.audio ? toned.audio : "aom/" + w.th + ".mp3";
 }

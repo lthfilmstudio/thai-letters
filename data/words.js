@@ -1,5 +1,5 @@
 // 單字分頁：只用拼字盤上已教字母拼得出的單字／片語（老師投影片的字排前面）。
-// 每個音節都要在拼字盤上，查證來源見 docs/words.md。音檔 audio/aom/<th>.mp3。
+// 每個音節都要在拼字盤上，查證來源見 docs/words.md。音檔 audio/aom/<th>.mp3；有 audio 欄位的是課本 CD 切的。
 export const WORDS = [
   { th: "ตาโต", syllables: ["ตา", "โต"], zh: "大眼睛" },
   { th: "บูดู", syllables: ["บู", "ดู"], zh: "泰南魚醬" },
@@ -270,5 +270,28 @@ export const WORDS = [
   { th: "ถือดี", syllables: ["ถือ", "ดี"], zh: "自以為是" },
   { th: "ไปสิ", syllables: ["ไป", "สิ"], zh: "去吧" },
   { th: "ดูสิ", syllables: ["ดู", "สิ"], zh: "看吧" },
-  { th: "ไถนา", syllables: ["ไถ", "นา"], zh: "犁田" }
+  { th: "ไถนา", syllables: ["ไถ", "นา"], zh: "犁田" },
+  // 2026-11-29 課本《泰文字母聽說寫》例字：拼字盤拼得出、之前沒收的字，音檔切自課本 CD（scripts/cut-book-words.py）
+  { th: "ติ", syllables: ["ติ"], zh: "責罵、責怪", audio: "book/word/ติ.mp3" },
+  { th: "ไก่ตีเต่า", syllables: ["ไก่", "ตี", "เต่า"], zh: "雞打烏龜", audio: "book/word/ไก่ตีเต่า.mp3" },
+  { th: "กี่ปี", syllables: ["กี่", "ปี"], zh: "幾年", audio: "book/word/กี่ปี.mp3" },
+  { th: "เป๋า", syllables: ["เป๋า"], zh: "口袋" },
+  { th: "ตีเบาเบา", syllables: ["ตี", "เบา", "เบา"], zh: "輕輕打", audio: "book/word/ตีเบาเบา.mp3" },
+  { th: "ใต้", syllables: ["ใต้"], zh: "下面／南邊" },
+  { th: "ใต้เก้าอี้", syllables: ["ใต้", "เก้า", "อี้"], zh: "在椅子下", audio: "book/word/ใต้เก้าอี้.mp3" },
+  { th: "อาดีใจ", syllables: ["อา", "ดี", "ใจ"], zh: "叔叔很高興", audio: "book/word/อาดีใจ.mp3" },
+  { th: "เอาได้", syllables: ["เอา", "ได้"], zh: "可以拿", audio: "book/word/เอาได้.mp3" },
+  { th: "เตะ", syllables: ["เตะ"], zh: "踢", audio: "book/word/เตะ.mp3" },
+  { th: "ถู", syllables: ["ถู"], zh: "擦、抹", audio: "book/word/ถู.mp3" },
+  { th: "ปู่", syllables: ["ปู่"], zh: "爺爺", audio: "book/word/ปู่.mp3" },
+  { th: "เจอ", syllables: ["เจอ"], zh: "見、遇到", audio: "book/word/เจอ.mp3" },
+  { th: "ไปหาเขา", syllables: ["ไป", "หา", "เขา"], zh: "去找他", audio: "book/word/ไปหาเขา.mp3" },
+  { th: "เถอะ", syllables: ["เถอะ"], zh: "…吧！", audio: "book/word/เถอะ.mp3" },
+  { th: "เสือ", syllables: ["เสือ"], zh: "老虎", audio: "book/word/เสือ.mp3" },
+  { th: "มา", syllables: ["มา"], zh: "來", audio: "book/word/มา.mp3" },
+  { th: "ตามา", syllables: ["ตา", "มา"], zh: "外公來", audio: "book/word/ตามา.mp3" },
+  { th: "มี", syllables: ["มี"], zh: "有", audio: "book/word/มี.mp3" },
+  { th: "มือ", syllables: ["มือ"], zh: "手", audio: "book/word/มือ.mp3" },
+  { th: "ยา", syllables: ["ยา"], zh: "藥", audio: "book/word/ยา.mp3" },
+  { th: "เสียใจ", syllables: ["เสีย", "ใจ"], zh: "傷心", audio: "book/word/เสียใจ.mp3" }
 ];

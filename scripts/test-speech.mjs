@@ -44,7 +44,7 @@ for (const w of CLASS_WORDS) {
   else assert.ok(board.find(x => x.syl === w.th).audio, w.th + ' has its board clip');
 }
 assert.equal(new Set(CLASS_WORDS.map(w => w.th)).size, CLASS_WORDS.length, 'no duplicate class words');
-for (const dir of ['book', 'book/tone', 'aom']) {
+for (const dir of ['book', 'book/tone', 'book/word', 'aom']) {
   const files = new Set((await readdir(new URL(`audio/${dir}/`, root), { withFileTypes: true })).filter(f => f.isFile()).map(f => `${dir}/${f.name}`));
   for (const f of needed) if (f.slice(0, f.lastIndexOf('/')) === dir) assert.ok(files.has(f), 'missing audio/' + f);
   for (const f of files) assert.ok(needed.has(f), 'unused audio/' + f);
