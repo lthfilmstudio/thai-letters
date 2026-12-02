@@ -46,6 +46,7 @@ TRIPLE = {'อา', 'เก', 'เป'}
 # 2026-11-10 class (ย ว, เ◌ียะ เ◌ีย ◌ัวะ ◌ัว): eleven_v3 retakes picked by pitch (mid < 3, rising >= 5, high >= 6):
 # เวาะ มัวะ งัวะ เวือะ แยะ เวอะ นัวะ วิ วุ ยัวะ เวียะ เนียะ แวะ ยู เวอ ตัว ฎัว วู เยอ ยี เขีย เผีย ขัว เถีย สัว เหีย เฉีย ถัว เสีย;
 # eleven_v3 reading a colloquial tone mark: วะ "ว๊ะ", วึ "วึ๊", เงียะ "เงี๊ยะ", เยือะ "เยื๊อะ", ยิ "ยิ๊", เฝีย "เฝี๋ย".
+# 2026-12-01 class: อั๊ว fell with v4 (high tone ~ should rise); eleven_v3 take picked by pitch (tail >= 6 above the lowest point).
 
 
 def middle_take(path):

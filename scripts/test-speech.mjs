@@ -18,16 +18,21 @@ assert.equal(new Set(combos.map(x => x.syl)).size, 672, '24 consonants x 28 vowe
 for (const { syl, audio } of combos) { assert.ok(!syl.includes('◌'), syl + ' is fully built'); if (audio) needed.add(audio); }
 assert.deepEqual(combos.filter(x => !x.audio).map(x => x.syl), ['โขะ', 'หะ', 'หี', 'โหะ'], 'only these combos are muted');
 for (const w of Object.keys(COMBO_WORDS)) assert.ok(combos.some(x => x.syl === w), w + ' is on the board');
-// 聲調（2026-11-17、11-24 課）：ก จ ด ต บ ป อ × 15 個母音 × 4 個符號；課本 CD 有的 9 個母音有音檔，其他 6 個不出聲
+// 聲調（2026-11-17、11-24 課）：ก จ ด ต บ ป อ × 16 個母音 × 4 個符號；課本 CD 有的 9 個母音有音檔，其他不出聲
+// 2026-12-01 課：高字音 ข ฉ ถ ฝ ห × 16 個母音 × ◌่ ◌้；◌ัว 加入聲調母音（課本沒有，不出聲）
 const toned = allTonedCombos();
-assert.equal(new Set(toned.map(x => x.syl)).size, 420, '7 consonants x 15 vowels x 4 tone marks, all distinct');
-const silentVowels = ['◌ู', 'แ◌', '◌ือ', 'เ◌อ', 'เ◌ือ', 'เ◌ีย'];
-for (const { syl, v, audio } of toned) {
-  if (silentVowels.includes(v)) { assert.equal(audio, null, syl + ' has no book clip'); continue; }
+assert.equal(new Set(toned.map(x => x.syl)).size, 7 * 16 * 4 + 5 * 16 * 2, 'mid x4 marks + high x2 marks, all distinct');
+for (const x of toned.filter(x => 'ขฉถฝห'.includes(x.c))) assert.ok('่้'.includes(x.mark), x.syl + ': high consonants take only ่ ้');
+const midSilent = ['◌ู', 'แ◌', '◌ือ', 'เ◌อ', 'เ◌ือ', 'เ◌ีย', '◌ัว'];
+const highBook = { ข: 9, ฝ: 10, ถ: 11, ฉ: 11, ห: 11 };
+for (const { syl, c, v, audio } of toned) {
+  if (!(c in highBook) && midSilent.includes(v)) { assert.equal(audio, null, syl + ' has no book clip'); continue; }
+  if (!audio) continue;
   assert.match(audio, /^book\/tone\/.+\.mp3$/, syl + ' book clip');
   needed.add(audio);
 }
-assert.equal(toned.filter(x => x.audio).length, 252, '7 x 9 x 4 toned cells have a book clip');
+assert.equal(toned.filter(x => !(x.c in highBook) && x.audio).length, 252, '7 x 9 x 4 mid toned cells have a book clip');
+for (const [c, n] of Object.entries(highBook)) assert.equal(toned.filter(x => x.c === c && x.audio).length, n * 2, c + ' book clips');
 const board = allBoard();
 const { WORDS } = await load('data/words.js');
 for (const w of WORDS) {

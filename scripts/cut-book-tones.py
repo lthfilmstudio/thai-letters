@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Cut audio/book/tone/*.mp3 (mid consonant + tone mark) from the textbook CD 拼音練習 tracks.
+"""Cut audio/book/tone/*.mp3 (mid or high consonant + tone mark) from the textbook CD 拼音練習 tracks.
 
 2026-11-17 class (聲調), extended 2026-11-24: the tone tables of Lessons 1-7 read every row as five clips in tone
 order 平 ่ ้ ๊ ๋. Only the four marked clips are kept; the plain board keeps its Aom clips.
@@ -30,6 +30,23 @@ ROWS = {
                  (70, 'จ', 'เ◌')]),
     '036': (81, [(46, 'ก', 'โ◌'), (51, 'จ', 'โ◌'), (56, 'ด', 'โ◌'), (61, 'ต', 'โ◌'), (66, 'บ', 'โ◌'), (71, 'ป', 'โ◌'),
                  (76, 'อ', 'โ◌')]),
+}
+# 2026-12-01 class: high consonants take only ่ and ้. The rows below give the segment of the ่ clip; ้ is the next one.
+# Lesson 9 ข (first half of 036) reads ่ ้ then plain; segments 5-8 are ขะ ขิ เขะ โขะ, 18 is a lone clip between the
+# ไ เา ำ rows and the long-vowel rows (not a triplet; skipped). Lessons 10-13 (041 ฝ, 045 ถ, 049 ฉ, 052 ห) read
+# table 1 (ไ ำ เา) as plain ่ ้, then table 2 rows as short-vowel, plain ่ ้ (row order as printed, matched by the
+# 2026-12-01 class video of the pages and by pitch: rising, low, falling).
+HIGH_ROWS = {
+    '036': (81, [(9, 'ข', 'ไ◌'), (12, 'ข', 'เ◌า'), (15, 'ข', '◌ำ'), (19, 'ข', 'เ◌'), (22, 'ข', '◌า'), (25, 'ข', '◌ี'),
+                 (28, 'ข', '◌อ'), (31, 'ข', 'โ◌')]),
+    '041': (40, [(5, 'ฝ', 'ไ◌'), (8, 'ฝ', '◌ำ'), (11, 'ฝ', 'เ◌า'), (18, 'ฝ', '◌า'), (22, 'ฝ', '◌ี'), (26, 'ฝ', 'เ◌'),
+                 (30, 'ฝ', 'แ◌'), (34, 'ฝ', '◌อ'), (38, 'ฝ', 'โ◌')]),
+    '045': (44, [(5, 'ถ', 'ไ◌'), (8, 'ถ', '◌ำ'), (11, 'ถ', 'เ◌า'), (18, 'ถ', '◌า'), (22, 'ถ', '◌ี'), (26, 'ถ', 'เ◌'),
+                 (30, 'ถ', 'แ◌'), (34, 'ถ', '◌อ'), (38, 'ถ', 'โ◌'), (42, 'ถ', '◌ู')]),
+    '049': (114, [(5, 'ฉ', 'ไ◌'), (8, 'ฉ', '◌ำ'), (11, 'ฉ', 'เ◌า'), (18, 'ฉ', '◌า'), (22, 'ฉ', '◌ี'), (26, 'ฉ', 'เ◌'),
+                  (30, 'ฉ', 'แ◌'), (34, 'ฉ', '◌อ'), (38, 'ฉ', 'โ◌'), (42, 'ฉ', '◌ู')]),
+    '052': (43, [(5, 'ห', 'ไ◌'), (8, 'ห', '◌ำ'), (11, 'ห', 'เ◌า'), (17, 'ห', '◌า'), (21, 'ห', '◌ู'), (25, 'ห', 'เ◌'),
+                 (29, 'ห', 'เ◌อ'), (33, 'ห', '◌อ'), (37, 'ห', 'แ◌'), (41, 'ห', 'โ◌')]),
 }
 
 
@@ -67,6 +84,14 @@ def main():
         for first, c, v in rows:
             for k, mark in enumerate(MARKS, start=1):
                 a, b = segs[first + k]
+                cut(SRC / f'{track}.mp3', a, b, OUT / f'{toned(c, v, mark)}.mp3')
+                done.add(toned(c, v, mark))
+    for track, (count, rows) in HIGH_ROWS.items():
+        segs = segments(SRC / f'{track}.mp3')
+        assert len(segs) == count, f'{track}: {len(segs)} segments, expected {count}'
+        for low, c, v in rows:
+            for k, mark in enumerate('่้'):
+                a, b = segs[low + k]
                 cut(SRC / f'{track}.mp3', a, b, OUT / f'{toned(c, v, mark)}.mp3')
                 done.add(toned(c, v, mark))
     print(f'{len(done)} toned clips -> {OUT}')

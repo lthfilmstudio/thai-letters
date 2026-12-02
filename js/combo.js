@@ -1,4 +1,4 @@
-import { COMBO_CONSONANTS, comboRow, TONE_MARKS, TONE_CONSONANTS, tonedRow } from "../data/combos.js";
+import { COMBO_CONSONANTS, comboRow, TONE_MARKS, toneMarksFor, tonedRow } from "../data/combos.js";
 import { playFile } from "./audio.js";
 import { startQuick, stopQuick, stuckCount } from "./quick.js";
 
@@ -32,23 +32,25 @@ export function renderCombo() {
     }
   });
 
-  // 聲調符號：已教聲調的中字音（ก จ ด ต บ ป อ）才能切換，其他子音維持不加
-  const toneOk = TONE_CONSONANTS.includes(current);
-  if (!toneOk) mark = "";
+  // 聲調符號：已教聲調的中字音（ก จ ด ต บ ป อ）四種都能切；高字音（ข ฉ ถ ฝ ห）只能加 ◌่ ◌้；其他子音維持不加
+  const marks = toneMarksFor(current).map(t => t.m);
+  const toneOk = marks.length > 0;
+  if (!marks.includes(mark)) mark = "";
   const tones = document.getElementById("combo-tones");
   tones.innerHTML = '<span class="words-hide-label">聲調</span>';
   [{ m: "", label: "不加" }, ...TONE_MARKS.map(t => ({ m: t.m, label: "◌" + t.m }))].forEach(({ m, label }) => {
     const btn = document.createElement("button");
     btn.className = "words-hide-btn tone-btn" + (m === mark ? " active" : "");
     btn.textContent = label;
-    btn.disabled = !toneOk && m !== "";
+    btn.disabled = m !== "" && !marks.includes(m);
     btn.onclick = () => { mark = m; renderCombo(); };
     tones.appendChild(btn);
   });
   const hint = document.createElement("span");
   hint.className = "tone-hint";
-  hint.textContent = !toneOk ? "這個子音的聲調還沒練（教了 ก จ ด ต บ ป อ）"
-    : mark ? "◌ู แ◌ ◌ือ เ◌อ เ◌ือ เ◌ีย 課本沒有音檔，點了不出聲" : "";
+  const silent = mark ? tonedRow(current, mark).filter(x => !x.audio).map(x => x.v).join(" ") : "";
+  hint.textContent = !toneOk ? "這個子音的聲調還沒練（教了 ก จ ด ต บ ป อ、高字音 ข ฉ ถ ฝ ห）"
+    : [marks.length === 2 ? "高字音只能加 ◌่ ◌้" : "", silent ? silent + " 課本沒有音檔，點了不出聲" : ""].filter(Boolean).join("；");
   tones.appendChild(hint);
   document.querySelectorAll(".tone-ex").forEach(btn => { btn.onclick = () => playFile(btn.dataset.audio); });
 
