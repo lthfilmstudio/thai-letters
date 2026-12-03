@@ -6,6 +6,8 @@ are cut here. Every 例字 track opens with a two-reading header, then reads eac
 The reading numbers below were matched against the pages by hand (syllable count vs. reading length,
 long sentences as anchors); the middle of the three readings is kept. Not in git (copyright).
 ใต้ and เป๋า are not here: the board already plays them from the book's tone tables.
+2026-12-03: Nalin heard the CD read multi-syllable words syllable by syllable; those now use Aom (one connected
+reading, audio/aom/), so only single-syllable words are cut here.
 Usage: python3 scripts/cut-book-words.py
 """
 import re, subprocess
@@ -15,15 +17,13 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC, OUT = ROOT / 'audio' / '課本音檔', ROOT / 'audio' / 'book' / 'word'
 # (track, expected reading count, reading index, word)
 CLIPS = [
-    ('012', 51, 36, 'ติ'), ('012', 51, 43, 'ไก่ตีเต่า'),
-    ('015', 29, 18, 'กี่ปี'),
-    ('022', 54, 27, 'ตีเบาเบา'), ('022', 54, 46, 'ใต้เก้าอี้'),
-    ('028', 129, 31, 'อาดีใจ'), ('028', 129, 49, 'เอาได้'), ('028', 129, 124, 'เตะ'),
+    ('012', 51, 36, 'ติ'),
+    ('028', 129, 124, 'เตะ'),
     ('047', 120, 9, 'ถู'), ('047', 120, 22, 'ปู่'),
-    ('054', 101, 12, 'เจอ'), ('054', 101, 25, 'ไปหาเขา'), ('054', 101, 96, 'เถอะ'),
+    ('054', 101, 12, 'เจอ'), ('054', 101, 96, 'เถอะ'),
     ('063', 147, 3, 'เสือ'),
-    ('073', 121, 3, 'มา'), ('073', 121, 6, 'ตามา'), ('073', 121, 31, 'มี'), ('073', 121, 37, 'มือ'),
-    ('077', 194, 24, 'ยา'), ('077', 194, 85, 'เสียใจ'),
+    ('073', 121, 3, 'มา'), ('073', 121, 31, 'มี'), ('073', 121, 37, 'มือ'),
+    ('077', 194, 24, 'ยา'),
 ]
 
 
