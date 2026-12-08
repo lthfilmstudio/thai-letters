@@ -82,7 +82,7 @@
 
 .letter-char-sarabun {
   font-family: "Sarabun", sans-serif;
-  font-size: 48px;
+  font-size: calc(48px * var(--fit, 1));
   font-weight: 500;
   color: var(--text);
   line-height: 1;
@@ -90,7 +90,7 @@
 
 .letter-char-noto {
   font-family: "Noto Sans Thai", serif;
-  font-size: 24px;
+  font-size: calc(24px * var(--fit, 1));
   font-weight: 400;
   color: var(--text-mute);
   line-height: 1;

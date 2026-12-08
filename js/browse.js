@@ -12,6 +12,18 @@ export function renderCatTabs(containerId, categories, state, onChange) {
   });
 }
 
+// 長母音（แ◌ะ、เ◌อะ）大字＋小字會超出卡片：量實際寬度，超過就整組等比縮小
+function fitChars(el) {
+  el.style.setProperty("--fit", 1);
+  const avail = el.clientWidth;
+  if (!avail) return; // 分頁沒顯示時量不到，等 ResizeObserver 再叫
+  const kids = [...el.children].map(c => c.getBoundingClientRect());
+  const used = Math.max(...kids.map(r => r.right)) - Math.min(...kids.map(r => r.left));
+  if (used > avail) el.style.setProperty("--fit", (avail / used * 0.95).toFixed(3));
+}
+const fitObserver = new ResizeObserver(entries => entries.forEach(e => fitChars(e.target)));
+document.fonts.ready.then(() => document.querySelectorAll(".letter-chars").forEach(fitChars));
+
 export function renderBrowse(categories, state) {
   renderCatTabs("cat-tabs", categories, state, () => {
     state.toneFilter = "all";
@@ -55,6 +67,7 @@ export function renderBrowse(categories, state) {
       `;
       card.onclick = () => openModal(item);
       grid.appendChild(card);
+      fitObserver.observe(card.querySelector(".letter-chars"));
     });
   }
 
