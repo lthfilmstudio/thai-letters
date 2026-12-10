@@ -1,5 +1,5 @@
-// Every letter, vowel and tone mark has audio for both play buttons, every combo-board syllable
-// has its clip, and nothing extra ships.
+// Every letter, vowel and tone mark has audio for both play buttons, every word has its clip,
+// the plain combo board is silent, and nothing extra ships.
 import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
 const root = new URL('../', import.meta.url);
@@ -16,7 +16,7 @@ const { allCombos, COMBO_WORDS, allTonedCombos, allBoard, wordAudio } = await lo
 const combos = allCombos();
 assert.equal(new Set(combos.map(x => x.syl)).size, 672, '24 consonants x 28 vowels, all distinct');
 for (const { syl, audio } of combos) { assert.ok(!syl.includes('◌'), syl + ' is fully built'); if (audio) needed.add(audio); }
-assert.deepEqual(combos.filter(x => !x.audio).map(x => x.syl), ['โขะ', 'หะ', 'หี', 'โหะ'], 'only these combos are muted');
+assert.ok(combos.every(x => !x.audio), 'plain board is silent (2026-12-10)');
 for (const w of Object.keys(COMBO_WORDS)) assert.ok(combos.some(x => x.syl === w), w + ' is on the board');
 // 聲調（2026-11-17、11-24 課）：ก จ ด ต บ ป อ × 16 個母音 × 4 個符號；課本 CD 有的 9 個母音有音檔，其他不出聲
 // 2026-12-01 課：高字音 ข ฉ ถ ฝ ห × 16 個母音 × ◌่ ◌้；◌ัว 加入聲調母音（課本沒有，不出聲）
@@ -45,8 +45,7 @@ const { CLASS_WORDS } = await load('data/class-words.js');
 for (const w of CLASS_WORDS) {
   assert.equal(w.syllables.join(''), w.th, w.th + ' syllables spell the class word');
   for (const s of w.syllables) assert.ok(board.some(x => x.syl === s), w.th + ': ' + s + ' is on the board');
-  if (w.syllables.length > 1) needed.add('aom/' + w.th + '.mp3');
-  else assert.ok(board.find(x => x.syl === w.th).audio, w.th + ' has its board clip');
+  needed.add(wordAudio(w));
 }
 assert.equal(new Set(CLASS_WORDS.map(w => w.th)).size, CLASS_WORDS.length, 'no duplicate class words');
 for (const dir of ['book', 'book/tone', 'book/word', 'aom']) {

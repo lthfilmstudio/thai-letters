@@ -87,7 +87,8 @@
   color: var(--text);
 }
 .word-part:hover { border-color: var(--gold-dim); }
-.word-part:disabled { cursor: default; opacity: 0.7; }
+.word-part:disabled { cursor: default; }
+.word-part:disabled:hover { border-color: var(--border); }
 .wp-c, .wp-v { font-family: "Sarabun", sans-serif; font-size: 22px; line-height: 1.5; }
 .wp-c { color: var(--tone-high); }
 .wp-v { color: var(--tone-low); }

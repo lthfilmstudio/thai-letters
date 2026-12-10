@@ -67,7 +67,7 @@ function card(w) {
   head.className = "word-head";
   head.append(th);
 
-  // 拆字：每個音節 = 子音 + 母音，點了念拼字盤那一格；遮泰文時一起遮，翻開泰文才出現
+  // 拆字：每個音節 = 子音 + 母音，只有課本 CD 有念的格子點了會出聲；遮泰文時一起遮，翻開泰文才出現
   const parts = document.createElement("div");
   parts.className = "word-parts" + (hide === "th" ? " covered" : "");
   w.syllables.forEach(s => {

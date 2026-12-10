@@ -2,7 +2,8 @@
 // 紀錄記在字母上（24 子音＋28 母音），不記在拼字盤 672 格上：
 // 每個字母存「答對過的日期」與「最近一次認錯的日期」，在不同天答對兩次就算亮；認錯就熄掉重來。
 // 出題：認錯過的字母先出，再來是還沒亮的，最後混幾個已經亮的；每題的子音都不一樣。
-import { COMBO_CONSONANTS, COMBO_VOWELS, comboRow, allTonedCombos } from "../data/combos.js";
+import { COMBO_CONSONANTS, COMBO_VOWELS, comboRow, allTonedCombos, toned, wordAudio } from "../data/combos.js";
+import { WORDS } from "../data/words.js";
 
 export const ROUND_SIZE = 12;
 const MIX_LIT = 3;          // 每輪混進幾個已經亮的字母
@@ -26,7 +27,8 @@ const BOARD = new Map();   // "子音|母音" → 拼字盤那一格
 for (const c of CONSONANT_LETTERS) for (const item of comboRow(c)) BOARD.set(c + "|" + item.v, item);
 const cell = (c, v) => BOARD.get(c + "|" + v);
 const BOARD_BY_SYL = new Map([...BOARD.values(), ...allTonedCombos()].map(item => [item.syl, item]));
-const playable = item => item.audio && !item.carrier;
+// 聽單字選字用的單字：要有整詞音檔；Aom 單念的單音節字不用（2026-12-10 起音節不出聲，課本 CD 念的可以）
+const LISTEN_WORDS = WORDS.filter(w => !(w.syllables.length === 1 && wordAudio(w).startsWith("aom/")));
 
 export const emptyState = () => ({ letters: {}, days: {}, confuse: {} });
 
@@ -70,20 +72,53 @@ export function buildRound(state, date, rnd = Math.random) {
   const round = [];
   for (const letter of focus) {
     const kind = isConsonant(letter) ? "c" : "v";
+    if (round.length % 2) {
+      const q = pickWord(letter, kind, usedSyl, usedLetter, rnd);
+      if (q) { round.push(q); continue; }   // 找不到含這個字母的單字就改成看字念音
+    }
     const make = partner => kind === "c" ? cell(letter, partner) : cell(partner, letter);
     const partners = byRank(kind === "c" ? VOWEL_LETTERS : CONSONANT_LETTERS)
-      .filter(p => playable(make(p)) && !usedSyl.has(make(p).syl));
+      .filter(p => !usedSyl.has(make(p).syl));
     // 搭配的另一半盡量挑這輪還沒出現過的字母，同一個子音才不會連著出
     const partner = partners.find(p => !usedLetter.has(p)) || partners[0];
     if (!partner) continue;
     const item = make(partner);
     usedSyl.add(item.syl);
     usedLetter.add(partner);
-    const q = { type: round.length % 2 ? "pick" : "read", focus: letter, kind, item };
-    if (q.type === "pick") q.options = pickOptions(q, l => kind === "c" ? cell(l, partner) : cell(partner, l), rnd);
-    round.push(q);
+    round.push({ type: "read", focus: letter, kind, item });
   }
   return round;
+}
+
+// 聽單字選字：播一個含這個字母的單字，選項只換那個音節裡的這個字母（換完還要在拼字盤上）
+function pickWord(letter, kind, usedSyl, usedLetter, rnd) {
+  const other = kind === "c" ? "v" : "c";
+  const tries = shuffle(LISTEN_WORDS, rnd)
+    .flatMap(w => w.syllables.map((s, i) => ({ w, i, cell: BOARD_BY_SYL.get(s) })))
+    .filter(t => t.cell[kind] === letter && !usedLetter.has(t.cell[other]) && !usedSyl.has(t.w.th));
+  for (const t of tries) {
+    const item = {
+      syl: t.w.th, c: t.cell.c, v: t.cell.v, roma: t.cell.roma, audio: wordAudio(t.w), zh: t.w.zh,
+      wordRoma: t.w.syllables.map(s => BOARD_BY_SYL.get(s).roma).join(" ")
+    };
+    const q = { type: "pick", focus: letter, kind, item };
+    q.options = pickOptions(q, l => swapLetter(t, kind, l), rnd);
+    if (q.options.length < 4) continue;
+    usedSyl.add(item.syl);
+    usedLetter.add(item[other]);
+    return q;
+  }
+  return null;
+}
+
+function swapLetter({ w, i, cell }, kind, l) {
+  const { c, v, mark } = cell;
+  const syl = kind === "c" ? (mark ? toned(l, v, mark) : v.replace("◌", l)) : (mark ? toned(c, l, mark) : l.replace("◌", c));
+  const swapped = BOARD_BY_SYL.get(syl);
+  if (!swapped) return null;
+  const parts = [...w.syllables];
+  parts[i] = syl;
+  return { syl: parts.join(""), c: swapped.c, v: swapped.v, roma: swapped.roma, audio: null };
 }
 
 // 聽音選字的選項：只換這題要認的那個字母，另一半不變；讀音相同的（ส ศ ษ、ไ ใ…）不放在一起
@@ -95,7 +130,7 @@ function pickOptions(q, withLetter, rnd) {
   for (const l of others) {
     if (options.length === 4) break;
     const item = withLetter(l);
-    if (!options.some(o => o.roma === item.roma)) options.push(item);
+    if (item && !options.some(o => o.roma === item.roma)) options.push(item);
   }
   return shuffle(options, rnd);
 }
@@ -125,7 +160,7 @@ export function applyAnswer(state, q, answer, date) {
 export function pickClassWords(words, n = 2, rnd = Math.random) {
   return shuffle(words, rnd).slice(0, n).map(word => ({
     type: "word", word,
-    audio: word.syllables.length > 1 ? "aom/" + word.th + ".mp3" : BOARD_BY_SYL.get(word.th).audio,
+    audio: wordAudio(word),
     roma: word.syllables.map(s => BOARD_BY_SYL.get(s).roma).join(" ")
   }));
 }

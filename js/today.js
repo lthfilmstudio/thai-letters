@@ -1,4 +1,4 @@
-// 「今天」分頁：一顆按鈕開始一輪 12 題，看字念音與聽音選字交錯；出題與紀錄規則在 today-logic.js。
+// 「今天」分頁：一顆按鈕開始一輪 12 題，看字念音（不出聲，看拼音）與聽單字選字交錯；出題與紀錄規則在 today-logic.js。
 // 沒有欠題、沒有分數；做完一輪記一天，字母地圖顯示哪些字母已經在不同天答對兩次。
 import {
   ROUND_SIZE, CONSONANT_LETTERS, VOWEL_LETTERS, LETTERS, emptyState, buildRound, applyAnswer,
@@ -93,7 +93,7 @@ async function renderStreak() {
 }
 
 function head() {
-  return `<div class="quick-head"><span class="quick-title">${{ read: "看字念音", pick: "聽音選字", word: "會話課的字" }[round[index].type]}</span><span class="quick-count">${index + 1} / ${round.length}</span><button class="quick-exit">結束</button></div>`;
+  return `<div class="quick-head"><span class="quick-title">${{ read: "看字念音", pick: "聽單字選字", word: "會話課的字" }[round[index].type]}</span><span class="quick-count">${index + 1} / ${round.length}</span><button class="quick-exit">結束</button></div>`;
 }
 
 function renderQuestion() {
@@ -107,8 +107,8 @@ function renderQuestion() {
     panel.querySelector(".quick-main").onclick = () => revealWord(q);
   } else if (q.type === "read") {
     panel.innerHTML = `${head()}
-      <div class="quick-card"><div class="quick-syl">${q.item.syl}</div><div class="quick-answer"><span class="quick-hint">先自己念，再聽答案</span></div></div>
-      <div class="quick-actions"><button class="quick-main">聽答案</button></div>`;
+      <div class="quick-card"><div class="quick-syl">${q.item.syl}</div><div class="quick-answer"><span class="quick-hint">先自己念，再看答案</span></div></div>
+      <div class="quick-actions"><button class="quick-main">看答案</button></div>`;
     panel.querySelector(".quick-main").onclick = () => revealRead(q);
   } else {
     panel.innerHTML = `${head()}
@@ -129,7 +129,7 @@ function play(item) {
     if (audio !== playing) return;
     panel.querySelector(".quick-actions").innerHTML = `<p class="quick-error">音檔播不出來（可能是網路斷了或登入過期）</p>
       <div class="quick-row"><button class="quick-sub" data-act="retry">重試</button><button class="quick-sub" data-act="skip">跳過</button></div>`;
-    panel.querySelector('[data-act="retry"]').onclick = () => { const q = round[index]; renderQuestion(); if (q.type === "read") revealRead(q); if (q.type === "word") revealWord(q); };
+    panel.querySelector('[data-act="retry"]').onclick = () => { const q = round[index]; renderQuestion(); if (q.type === "word") revealWord(q); };
     panel.querySelector('[data-act="skip"]').onclick = next;
   };
 }
@@ -146,9 +146,8 @@ function revealWord(q) {
 function revealRead(q) {
   panel.querySelector(".quick-answer").innerHTML =
     `<span class="quick-roma">${q.item.roma}</span><span class="quick-parts">${q.item.c} ＋ ${q.item.v}</span>`;
-  panel.querySelector(".quick-actions").innerHTML = `<button class="quick-sub quick-replay">↺ 再聽一次</button>
-    <div class="quick-row">${RATINGS.map(r => `<button class="quick-rate" data-rate="${r.id}">${r.label}</button>`).join("")}</div>`;
-  panel.querySelector(".quick-replay").onclick = () => play(q.item);
+  panel.querySelector(".quick-actions").innerHTML =
+    `<div class="quick-row">${RATINGS.map(r => `<button class="quick-rate" data-rate="${r.id}">${r.label}</button>`).join("")}</div>`;
   panel.querySelectorAll(".quick-rate").forEach(btn => {
     btn.onclick = () => {
       if (applyAnswer(state, q, btn.dataset.rate, today()) === false) { missed.add(q.item.c); missed.add(q.item.v); }
@@ -156,7 +155,6 @@ function revealRead(q) {
       next();
     };
   });
-  play(q.item);
 }
 
 function answerPick(q, syl) {
@@ -168,7 +166,7 @@ function answerPick(q, syl) {
     else if (btn.dataset.syl === syl) btn.classList.add("wrong");
   });
   if (correct) {
-    panel.querySelector(".quick-answer").innerHTML = `<span class="quick-roma">${q.item.roma}</span>`;
+    panel.querySelector(".quick-answer").innerHTML = `<span class="quick-roma">${q.item.wordRoma}</span><span class="quick-zh">${q.item.zh}</span>`;
     const at = index;
     setTimeout(() => { if (round && index === at && panel.querySelector(".today-option.right")) next(); }, 700);
     return;
@@ -183,7 +181,7 @@ function answerPick(q, syl) {
       <span class="today-side-part${q.kind === "v" ? " today-tile-v" : ""}">${part(o)}</span><span class="quick-roma">${o.roma}</span></button>`;
   panel.querySelector(".today-options").outerHTML =
     `<div class="today-compare">${side(q.item, "答案")}${side(picked, "你選的")}</div>`;
-  panel.querySelector(".quick-card").outerHTML = `<p class="quick-note today-compare-hint">點兩邊聽聽看差在哪</p>`;
+  panel.querySelector(".quick-card").outerHTML = `<p class="quick-note today-compare-hint">${q.item.zh}・點答案再聽一次</p>`;
   panel.querySelectorAll(".today-side").forEach(btn => { if (btn.dataset.audio) btn.onclick = () => playFile(btn.dataset.audio); });
   panel.querySelector(".quick-actions").innerHTML = `<button class="quick-main">下一題</button>`;
   panel.querySelector(".quick-main").onclick = next;

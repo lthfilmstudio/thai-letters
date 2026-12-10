@@ -1,7 +1,7 @@
-// 看字快讀：只看組好的泰文音節，自己先念，再按「聽答案」核對、自評。
-// 題庫是拼字盤上有自己音檔的音節；改念整個單字（carrier）與不出聲的格子不出題。
+// 看字快讀：只看組好的泰文音節，自己先念，再按「看答案」核對拼音、自評（音節不出聲，2026-12-10 起）。
+// 題庫是拼字盤上不加符號的音節。
 // 卡住的（想了一下／還不會）在整輪結束後一起再練。
-// 單字分頁也能快讀：只看整個單字，聽答案後才顯示拼音與中文。
+// 單字分頁也能快讀：只看整個單字，聽答案（整詞音檔）後才顯示拼音與中文。
 // 跨日續練：卡住的音節／單字記在這台裝置（localStorage），下次可以先練「上次卡住的」；
 // 要隔天以後答「直接念出」才從清單拿掉，當天答對不算記住。
 import { COMBO_CONSONANTS, COMBO_VOWELS, comboRow, allCombos, allBoard, wordAudio } from "../data/combos.js";
@@ -14,7 +14,6 @@ const RATINGS = [
   { id: "slow", label: "想了一下" },
   { id: "miss", label: "還不會" }
 ];
-const playable = x => x.audio && !x.carrier;
 
 let panel, host, back, title, items, index, counts, stuck, revealed, failed, playing;
 const HOSTS = { combo: ["quick", "combo-board", "回拼字盤"], word: ["quick-words", "words-board", "回單字"] };
@@ -36,7 +35,7 @@ function remember(syl, rate) {
 function savedStuck(kind) {
   const keys = Object.keys(loadStuck()[kind] || {});
   if (kind === "word") return WORDS.filter(w => keys.includes(w.th)).map(wordItem);
-  return keys.map(k => BOARD.get(k)).filter(x => x && playable(x));
+  return keys.map(k => BOARD.get(k)).filter(Boolean);
 }
 export const stuckCount = kind => savedStuck(kind).length;
 const mixCons = new Set(COMBO_CONSONANTS.map(x => x.c));
@@ -75,12 +74,12 @@ export function startQuick(kind, consonant, onExit) {
     const pool = WORDS.filter(w => consonant === "all" || w.syllables.some(s => BOARD.get(s).c === consonant));
     return beginRound(shuffle(pool).slice(0, MIX_SIZE).map(wordItem), "單字快讀");
   }
-  const row = comboRow(consonant).filter(playable);
+  const row = comboRow(consonant);
   beginRound(kind === "row" ? row : shuffle(row), consonant + " 這排・" + (kind === "row" ? "照順序" : "打亂"));
 }
 
 function renderSetup() {
-  const pool = allCombos().filter(x => playable(x) && mixCons.has(x.c) && mixVows.has(x.v));
+  const pool = allCombos().filter(x => mixCons.has(x.c) && mixVows.has(x.v));
   const chip = (group, value, label) =>
     `<button class="quick-chip${group === "v" ? " quick-chip-v" : ""}${(group === "c" ? mixCons : mixVows).has(value) ? " active" : ""}" data-group="${group}" data-value="${value}">${label}</button>`;
   panel.innerHTML = `
@@ -91,7 +90,7 @@ function renderSetup() {
     <div class="quick-chips">${COMBO_VOWELS.map(({ v }) => chip("v", v, v)).join("")}</div>
     <p class="quick-note">${pool.length
       ? `範圍內有 ${pool.length} 個音節，這輪隨機出 ${Math.min(MIX_SIZE, pool.length)} 題`
-      : "這個範圍沒有可以練的音節（不出聲或改念單字的格子不出題），請多選幾個"}</p>
+      : "這個範圍沒有音節，請多選幾個"}</p>
     <button class="quick-main" ${pool.length ? "" : "disabled"}>開始</button>`;
   panel.querySelectorAll(".quick-chip").forEach(btn => {
     btn.onclick = () => {
@@ -134,9 +133,10 @@ function renderActions() {
   const item = items[index];
   const answer = panel.querySelector(".quick-answer"), actions = panel.querySelector(".quick-actions");
   if (!revealed) {
-    answer.innerHTML = `<span class="quick-hint">先自己念，再聽答案</span>`;
-    actions.innerHTML = `<button class="quick-main">聽答案</button>`;
-    actions.querySelector(".quick-main").onclick = () => { revealed = true; play(); };
+    const verb = item.audio ? "聽" : "看";
+    answer.innerHTML = `<span class="quick-hint">先自己念，再${verb}答案</span>`;
+    actions.innerHTML = `<button class="quick-main">${verb}答案</button>`;
+    actions.querySelector(".quick-main").onclick = () => { revealed = true; item.audio ? play() : renderActions(); };
     return;
   }
   answer.innerHTML = item.word
@@ -149,9 +149,9 @@ function renderActions() {
     actions.querySelector('[data-act="skip"]').onclick = next;   // 跳過不算自評
     return;
   }
-  actions.innerHTML = `<button class="quick-sub quick-replay">↺ 再聽一次</button>
+  actions.innerHTML = `${item.audio ? `<button class="quick-sub quick-replay">↺ 再聽一次</button>` : ""}
     <div class="quick-row">${RATINGS.map(r => `<button class="quick-rate" data-rate="${r.id}">${r.label}</button>`).join("")}</div>`;
-  actions.querySelector(".quick-replay").onclick = play;
+  if (item.audio) actions.querySelector(".quick-replay").onclick = play;
   actions.querySelectorAll(".quick-rate").forEach(btn => {
     btn.onclick = () => {
       counts[btn.dataset.rate]++;

@@ -1,7 +1,7 @@
 // 拼字盤：老師目前教到的中字音、高字音、低字音 × 母音（2026-10-27 加 ผ ฝ ส ศ ษ 與 ◌ึ ◌ือ แ◌ะ แ◌；2026-11-03 加 ฉ、低字音 ม น ง 與 เ◌อะ เ◌อ เ◌ือะ เ◌ือ；2026-11-10 加低字音 ย ว 與 เ◌ียะ เ◌ีย ◌ัวะ ◌ัว）（還沒教聲調符號）。
 // 讀音照老師投影片寫法（ḅ ḍ、短 ะ å、ˇ 低聲調、ā 長音）；投影片還沒出現的母音是照同一套規則推的。
 // 聲調：短母音（死音節）中、高字音 ˇ 低聲調、低字音 ~ 高聲調（老師手畫的「~」）；長母音中、低字音不標、高字音加 ˊ 上聲（老師手畫的「/」）。
-// 音檔是 Aom 念的 audio/aom/<音節>.mp3（scripts/gen-aom-audio.py 產生）。
+// 不加符號的格子不出聲（2026-12-10 Nalin 拍板：Aom 單念音節常念錯，拼字盤只看拼音與聲調，發音以單字為主）。
 export const COMBO_CONSONANTS = [
   { c: "ก", roma: "g" }, { c: "จ", roma: "j" }, { c: "ด", roma: "ḍ" },
   { c: "ต", roma: "d" }, { c: "ฎ", roma: "ḍ" }, { c: "ฏ", roma: "d" },
@@ -193,10 +193,7 @@ export const COMBO_WORDS = {
   "นัว": "很夠味"
 };
 
-// 發音完全相同、共用音檔（Aom 念單獨的 ใก 會念錯）
-const SAME_AUDIO = { "ใก": "ไก", "ใข": "ไข", "ใถ": "ไถ", "ให": "ไห", "ใฉ": "ไฉ", "ใม": "ไม", "ไน": "ใน", "ใง": "ไง", "ไย": "ใย", "ใว": "ไว" };
-
-// Aom 單念聲調一直念錯的音節：點了改念含這個音節的整個單字（查證來源見 docs/combo-words.md）
+// 含這個音節的單字，點格子時顯示在下面（原本是 Aom 單念念錯時改念的整詞；查證來源見 docs/combo-words.md）
 const CARRIER_WORDS = {
   "โข": { word: "มากโข", zh: "很多" },
   "เหะ": { word: "เมาเหะ", zh: "爛醉" },
@@ -206,20 +203,14 @@ const CARRIER_WORDS = {
   "สู": { word: "สูสี", zh: "不相上下" }
 };
 
-// 念不準、又找不到含這個音節的單字：點了不出聲（Nalin 2026-10-20 拍板）
-const MUTED = new Set(["หะ", "หี", "โหะ", "โขะ"]);
-
 export function comboRow(c) {
   const con = COMBO_CONSONANTS.find(x => x.c === c);
   return COMBO_VOWELS.map(({ v, roma, dead }) => {
     const syl = v.replace("◌", c);
     const tone = dead ? (con.low ? "~" : "ˇ") : con.high ? "ˊ" : "";
-    // ฐ 跟 ถ 同音（送氣 t、高字音），Aom 念罕用的 ฐ 常念錯，整排用 ถ 的音檔；ศ ษ 同理用 ส
-    const asThor = syl.replace("ฐ", "ถ").replace(/[ศษ]/, "ส");
-    const spoken = SAME_AUDIO[asThor] || asThor;
-    const carrier = CARRIER_WORDS[spoken];
-    const audio = MUTED.has(spoken) ? null : "aom/" + (carrier ? carrier.word : spoken) + ".mp3";
-    return { syl, c, v, roma: con.roma + roma + tone, audio,
+    // ฐ 跟 ถ 同音、ศ ษ 跟 ส 同音，共用同一個單字
+    const carrier = CARRIER_WORDS[syl.replace("ฐ", "ถ").replace(/[ศษ]/, "ส")];
+    return { syl, c, v, roma: con.roma + roma + tone, audio: null,
              zh: COMBO_WORDS[syl] || "", carrier };
   });
 }

@@ -13,18 +13,26 @@ test('52 letters, lookalike table only names letters on the board', () => {
   for (const pair of LOOKALIKE) for (const l of pair) assert.ok(LETTERS.includes(l), l);
 });
 
-test('a round is 12 playable questions, alternating types, no repeated syllable or consonant', () => {
+test('a round is 12 questions: silent syllables to read, words to listen to, no repeated syllable or consonant', () => {
+  let picks = 0;
   for (let seed = 1; seed <= 200; seed++) {
     const round = buildRound(emptyState(), '2026-11-13', rng(seed));
     assert.equal(round.length, ROUND_SIZE);
     assert.equal(new Set(round.map(q => q.item.syl)).size, ROUND_SIZE);
     assert.equal(new Set(round.map(q => q.item.c)).size, ROUND_SIZE, 'every question has a different consonant');
     round.forEach((q, i) => {
-      assert.ok(q.item.audio && !q.item.carrier, q.item.syl + ' has its own clip');
-      assert.equal(q.type, i % 2 ? 'pick' : 'read');
+      if (q.type === 'read') assert.equal(q.item.audio, null, q.item.syl + ' (read) is silent');
+      else {
+        assert.equal(i % 2, 1, 'listening questions sit in the odd slots');
+        assert.ok(q.item.audio, q.item.syl + ' (listen) has its word clip');
+        assert.ok(q.item.zh && q.item.wordRoma, q.item.syl + ' shows its meaning');
+        picks++;
+      }
       assert.ok(q.focus === q.item.c || q.focus === q.item.v);
     });
   }
+  // 有些字母還沒有含它的單字（或只有 Aom 單念的單音節字），那一題改成看字念音；2026-12-10 約 79%
+  assert.ok(picks >= 200 * 6 * 0.75, `most odd slots find a word to listen to (${picks} of 1200)`);
 });
 
 test('pick options: four choices, the answer among them, none sound alike, only the focus letter varies', () => {
@@ -123,7 +131,7 @@ test('lastDays also lights days another device came', () => {
   assert.deepEqual(days.map(d => d.done), [false, false, false, false, false, true, false]);
 });
 
-test('class words: two per round, single syllables use the board clip, the rest their own', () => {
+test('class words: two per round, each plays its whole-word clip', () => {
   const words = [
     { th: 'ดี', syllables: ['ดี'], zh: '好' },
     { th: 'ใจดี', syllables: ['ใจ', 'ดี'], zh: '心地好' },
