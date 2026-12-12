@@ -9,7 +9,9 @@ import json, os, re, subprocess, sys, time
 from pathlib import Path
 from urllib import request, error
 
-VOICE, MODEL = 'nealpwJT5tCyJFKDzEq8', 'eleven_v4'  # Aom - Gentle, Confident, Smooth
+# 2026-12-12 Aom 即將下架，全部改用 Mali（同 thai-review）。資料夾名稱 audio/aom/ 保留不改；舊 Aom 檔在 git 歷史裡。
+# 下面 SPOKEN／TRIPLE 與 v3 重錄紀錄是 Aom 時期的，Mali 版 436 檔是一次全部重生（沒有 TRIPLE）。
+VOICE, MODEL = '7XW5JhaNn90bnFojQ5DA', 'eleven_v4'  # Mali - Natural & Clear Thai
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / 'audio' / 'aom'
 
