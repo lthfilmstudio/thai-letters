@@ -91,7 +91,7 @@
 .word-part:disabled:hover { border-color: var(--border); }
 .wp-c, .wp-v { font-family: "Sarabun", sans-serif; font-size: 22px; line-height: 1.5; }
 .wp-c { color: var(--tone-high); }
-.wp-v { color: var(--tone-low); }
+.wp-v { font-family: "Noto Sans Thai", sans-serif; color: var(--tone-low); }
 .wp-plus { font-size: 13px; color: var(--text-mute); }
 .wp-roma { font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--gold); margin-left: 4px; }
 
@@ -106,7 +106,27 @@
 .word-tones strong { color: var(--gold); font-weight: 500; }
 .word-tones summary strong { margin-left: 6px; }
 .word-tones [lang="th"] { font: 20px/1.5 "Sarabun", sans-serif; color: var(--text); }
-.word-tones div { padding: 4px 0; border-top: 1px solid var(--border); }
+.tone-start { color: var(--gold); border-color: var(--gold-dim); }
+.tone-step { padding: 10px 0 6px; border-top: 1px solid var(--border); }
+.tone-step p { font-family: "Noto Sans Thai", "Noto Sans TC", sans-serif; color: var(--text); margin: 3px 0 8px; }
+.wp-mark, .tone-step .tone-symbol { font: 20px "Noto Sans Thai", sans-serif; color: var(--text); }
+.tone-step strong { white-space: nowrap; }
+.tone-listen { font-size: 13px; margin-bottom: 5px; }
+.tone-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.tone-pair button {
+  background: var(--panel);
+  color: var(--text-dim);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 1px;
+  cursor: pointer;
+  font: 13px/1.6 "Noto Sans TC", sans-serif;
+}
+.tone-pair [lang="th"] { display: block; font-size: 24px; }
+.tone-pair [lang="th"]::before { content: "▶"; font: 12px sans-serif; margin-right: 6px; color: var(--gold); }
+.tone-pair button:hover, .tone-pair button.playing { border-color: var(--gold); }
+.tone-pair button.playing { background: var(--gold-soft); }
+.tone-step [role="status"] { color: var(--danger); }
 
 @media (max-width: 760px) {
   .words-list { grid-template-columns: 1fr; }

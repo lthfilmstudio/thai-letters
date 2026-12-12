@@ -8,6 +8,7 @@ import { COMBO_CONSONANTS, COMBO_VOWELS, comboRow, allCombos, wordAudio } from "
 import { BOARD, wordTones } from "./word-tones.js";
 import { WORDS } from "../data/words.js";
 import { playFile, stopSpeaking } from "./audio.js";
+import { startToneQuiz } from "./tone-quiz.js";
 
 const MIX_SIZE = 12;
 const RATINGS = [
@@ -62,6 +63,12 @@ export function stopQuick() {
   playing = null;
   stopSpeaking();
   show(null);
+}
+
+export function openToneQuiz(which) {
+  stopSpeaking();
+  show(which);
+  startToneQuiz(panel, stopQuick);
 }
 
 // kind：row／row-shuffle／mix／stuck（拼字盤）、words／words-stuck（單字；consonant 是單字頁的篩選）
@@ -142,7 +149,7 @@ function renderActions() {
   answer.innerHTML = item.word
     ? `<span class="quick-roma">${item.word.syllables.map(s => BOARD.get(s).roma).join(" ")}</span><span class="quick-parts">${item.word.syllables.join(" ・ ")}</span><span class="quick-zh">${item.word.zh}</span>`
     : `<span class="quick-roma">${item.roma}</span><span class="quick-parts">${item.c} ＋ ${item.v}</span>`;
-  if (item.word) answer.insertAdjacentHTML("beforeend", wordTones(item.word.syllables));
+  if (item.word) answer.appendChild(wordTones(item.word.syllables));
   if (failed) {
     actions.innerHTML = `<p class="quick-error">音檔播不出來（可能是網路斷了或登入過期）</p>
       <div class="quick-row"><button class="quick-sub" data-act="retry">重試</button><button class="quick-sub" data-act="skip">跳過</button></div>`;

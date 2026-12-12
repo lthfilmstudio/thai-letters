@@ -22,7 +22,7 @@ export function renderWords() {
       picker.appendChild(btn);
     });
 
-  document.querySelectorAll(".words-hide-btn").forEach(btn => {
+  document.querySelectorAll(".words-hide-btn[data-hide]").forEach(btn => {
     btn.classList.toggle("active", btn.dataset.hide === hide);
     btn.onclick = () => { hide = btn.dataset.hide; renderWords(); };
   });
@@ -74,13 +74,14 @@ function card(w) {
     const b = BOARD.get(s);
     const chip = document.createElement("button");
     chip.className = "word-part";
-    chip.innerHTML = `<span class="wp-c">${b.c}</span><span class="wp-plus">+</span><span class="wp-v">${b.v}</span><span class="wp-roma">${b.roma}</span>`;
+    const mark = b.mark ? `<span class="wp-plus">+</span><span class="wp-mark">◌${b.mark}</span>` : "";
+    chip.innerHTML = `<span class="wp-c">${b.c}</span><span class="wp-plus">+</span><span class="wp-v">${b.v}</span>${mark}<span class="wp-roma">${b.roma}</span>`;
     if (b.audio) chip.onclick = () => playFile(b.audio);
     else chip.disabled = true;
     parts.appendChild(chip);
   });
 
-  parts.insertAdjacentHTML("beforeend", wordTones(w.syllables));
+  parts.appendChild(wordTones(w.syllables));
   el.append(head, zh, parts);
   return el;
 }

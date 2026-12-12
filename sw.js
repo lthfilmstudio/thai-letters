@@ -1,4 +1,4 @@
-const CACHE = "thai-letters-v72";
+const CACHE = "thai-letters-v73";
 
 const PRECACHE = [
   "./",
@@ -11,6 +11,7 @@ const PRECACHE = [
   "./css/combo.css",
   "./css/words.css",
   "./css/quick.css",
+  "./css/tone-quiz.css",
   "./css/today.css",
   "./data/consonants.js",
   "./data/vowels.js",
@@ -18,6 +19,7 @@ const PRECACHE = [
   "./data/combos.js",
   "./js/combo.js",
   "./js/quick.js",
+  "./js/tone-quiz.js",
   "./js/today.js",
   "./js/today-logic.js",
   "./js/cloud.js",

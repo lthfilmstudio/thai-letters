@@ -6,7 +6,8 @@ import { initModal }    from "./modal.js";
 import { renderCombo }  from "./combo.js";
 import { renderWords }  from "./words.js";
 import { renderToday }  from "./today.js";
-import { stopSpeaking } from "./audio.js";
+import { playFile, stopSpeaking } from "./audio.js";
+import { openToneQuiz } from "./quick.js";
 
 const CATEGORIES = [
   { id: "consonant", label: "子音",   count: CONSONANTS.length, data: CONSONANTS },
@@ -24,6 +25,25 @@ const state = {
 try { localStorage.removeItem("thai-letters-v1"); } catch {}
 
 initModal();
+
+document.querySelectorAll("[data-quiz]").forEach(btn => {
+  btn.onclick = () => openToneQuiz(btn.dataset.quiz);
+});
+
+// 單字、快讀與測驗共用同一組比較音。換音或離開時清除播放標示。
+document.querySelector(".app").addEventListener("click", event => {
+  const btn = event.target.closest("[data-tone-clip]");
+  if (!btn) return;
+  const status = btn.closest(".tone-step").querySelector('[role="status"]');
+  status.textContent = "";
+  const audio = playFile(btn.dataset.toneClip);
+  audio.onplaying = () => btn.classList.add("playing");
+  audio.onpause = audio.onended = () => btn.classList.remove("playing");
+  audio.onerror = () => {
+    btn.classList.remove("playing");
+    status.textContent = "播放失敗，請確認網路或重新登入。";
+  };
+});
 
 document.querySelectorAll(".mode-btn").forEach(btn => {
   btn.onclick = () => {

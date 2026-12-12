@@ -1,10 +1,20 @@
 import { COMBO_CONSONANTS, comboRow, TONE_MARKS, toneMarksFor, tonedRow } from "../data/combos.js";
 import { playFile } from "./audio.js";
 import { startQuick, stopQuick, stuckCount } from "./quick.js";
+import { groupName, labels, mnemonic } from "./word-tones.js";
 
 let current = COMBO_CONSONANTS[0].c;
 let hideRoma = false;
 let mark = "";   // "" = 不加聲調符號（原本的拼字盤）
+
+export function toneHint({ c, mark, tone }, hidden) {
+  const marks = toneMarksFor(c).map(t => "◌" + t.m);
+  const group = `${c} 是${groupName(c)}`;
+  const options = marks.length ? "可練 " + marks.join(" ") : "還沒練加調號";
+  if (hidden) return `${group}，${options}。`;
+  const detail = mark ? `加 ◌${mark} 念${labels.get(tone)}` : options;
+  return `${group}，${detail}。${mnemonic(mark || "")}`;
+}
 
 export function renderCombo() {
   stopQuick();
@@ -32,12 +42,11 @@ export function renderCombo() {
     }
   });
 
-  // 聲調符號：已教聲調的中字音（ก จ ด ต บ ป อ）四種都能切；高字音（ข ฉ ถ ฝ ห）只能加 ◌่ ◌้；其他子音維持不加
   const marks = toneMarksFor(current).map(t => t.m);
-  const toneOk = marks.length > 0;
   if (!marks.includes(mark)) mark = "";
+  const row = mark ? tonedRow(current, mark) : comboRow(current);
   const tones = document.getElementById("combo-tones");
-  tones.innerHTML = '<span class="words-hide-label">聲調</span>';
+  tones.innerHTML = '<span class="words-hide-label">調號</span>';
   [{ m: "", label: "不加" }, ...TONE_MARKS.map(t => ({ m: t.m, label: "◌" + t.m }))].forEach(({ m, label }) => {
     const btn = document.createElement("button");
     btn.className = "words-hide-btn tone-btn" + (m === mark ? " active" : "");
@@ -48,10 +57,13 @@ export function renderCombo() {
   });
   const hint = document.createElement("span");
   hint.className = "tone-hint";
-  const silent = mark ? tonedRow(current, mark).filter(x => !x.audio).map(x => x.v).join(" ") : "";
-  hint.textContent = !toneOk ? "這個子音的聲調還沒練（教了 ก จ ด ต บ ป อ、高字音 ข ฉ ถ ฝ ห）"
-    : [marks.length === 2 ? "高字音只能加 ◌่ ◌้" : "", silent ? silent + " 課本沒有音檔，點了不出聲" : ""].filter(Boolean).join("；");
+  hint.textContent = toneHint(row[0], hideRoma);
+  const silent = mark && row.filter(x => !x.audio).map(x => x.v).join(" ");
+  if (silent) hint.append(document.createElement("br"), silent + " 課本沒有音檔，點了不出聲。");
   tones.appendChild(hint);
+  document.querySelectorAll(".tone-guide [data-mark]").forEach(el => {
+    el.textContent = mnemonic(el.dataset.mark);
+  });
   document.querySelectorAll(".tone-ex").forEach(btn => { btn.onclick = () => playFile(btn.dataset.audio); });
 
   const word = document.getElementById("combo-word");
@@ -60,7 +72,7 @@ export function renderCombo() {
   const grid = document.getElementById("combo-grid");
   grid.classList.toggle("hide-roma", hideRoma);
   grid.innerHTML = "";
-  (mark ? tonedRow(current, mark) : comboRow(current)).forEach(item => {
+  row.forEach(item => {
     const cell = document.createElement("button");
     cell.className = "combo-cell";
     cell.innerHTML = `<span class="combo-syl">${item.syl}</span><span class="combo-roma">${item.roma}</span>`;

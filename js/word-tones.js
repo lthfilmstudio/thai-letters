@@ -1,24 +1,78 @@
 import { allBoard, COMBO_CONSONANTS, COMBO_VOWELS, TONE_MARKS } from "../data/combos.js";
+import { WORDS } from "../data/words.js";
 
 export const BOARD = new Map(allBoard().map(x => [x.syl, x]));
-const labels = new Map(TONE_MARKS.map(t => [t.sign, t.label + " " + t.sign]));
-labels.set("", "平聲");
+export const labels = new Map([["", "平聲"], ...TONE_MARKS.map(t => [t.sign, t.label + " " + t.sign])]);
+const consonants = new Map(COMBO_CONSONANTS.map(c => [c.c, c]));
+const dead = new Set(COMBO_VOWELS.filter(v => v.dead).map(v => v.v));
+
+export function groupName(c) {
+  const con = consonants.get(c);
+  return con.low ? "低字音" : con.high ? "高字音" : "中字音";
+}
+
+export function mnemonic(mark) {
+  if (!mark) return "無調號，活音找高，死音找低。";
+  if (mark === "๊" || mark === "๋") return "中字音，三、四照號念。";
+  return "有 ◌่、◌้，中高照號，低加一。";
+}
 
 function rule({ c, v, mark }) {
-  const con = COMBO_CONSONANTS.find(x => x.c === c);
-  const group = con.low ? "低字音" : con.high ? "高字音" : "中字音";
-  if (mark) return `${group}＋<span lang="th">◌${mark}</span>`;
-  const dead = COMBO_VOWELS.find(x => x.v === v).dead;
-  const type = dead ? "短母音（死音節）"
-    : ["ไ◌", "ใ◌", "เ◌า", "◌ำ"].includes(v) ? "活音節" : "長母音";
+  const group = groupName(c);
+  if (mark) return `${group}＋<span class="tone-symbol">◌${mark}</span>`;
+  const type = dead.has(v) ? "短母音（死音節）"
+    : ["ไ◌", "ใ◌", "เ◌า", "◌ำ"].includes(v) ? "活音節" : "長母音（活音節）";
   return group + "＋" + type + "，無調號";
+}
+
+// 只用課本格或有整詞錄音的單音節字，不從多音節詞臆造音檔。
+const clips = new Map([...BOARD.values()].filter(b => b.audio).map(b => [b.syl, b.audio]));
+for (const w of WORDS) {
+  if (w.syllables.length === 1 && w.th === w.syllables[0] && !clips.has(w.th))
+    clips.set(w.th, w.audio || "aom/" + w.th + ".mp3");
+}
+const recorded = [...clips.keys()].map(s => BOARD.get(s));
+
+export function comparison(b) {
+  // 三、四調號只有中字音，固定聲母和母音改聽另一個調號。
+  const changeMark = b.mark === "๊" || b.mark === "๋";
+  const other = recorded.find(x => x.v === b.v && x.tone !== b.tone &&
+    (changeMark ? x.c === b.c && x.mark === (b.mark === "๊" ? "๋" : "๊")
+      : x.mark === b.mark && consonants.get(x.c).roma === consonants.get(b.c).roma))
+    || recorded.find(x => !changeMark && x.v === b.v && x.tone !== b.tone && x.mark === b.mark);
+  if (clips.has(b.syl) && other) return [b, other];
+  // 缺錄音時，明確標示為另一組例子，保留本題的判調條件。
+  const examples = { "่": ["ไก่", "ไข่", "ไม่"], "้": ["ป้า", "ผ้า", "ช้า"], "๊": ["ก๊า", "ก๋า"], "๋": ["ก๋า", "ก๊า"] };
+  const row = examples[b.mark] || (dead.has(b.v) ? ["กะ", "เหาะ", "นะ"] : ["กา", "ขา", "มา"]);
+  const choices = row.map(s => BOARD.get(s));
+  return [choices.find(x => groupName(x.c) === groupName(b.c)), choices.find(x => x.tone !== b.tone)];
+}
+
+export function toneExplanation(b) {
+  const pair = comparison(b);
+  const title = pair[0] !== b ? "同規則例音" : pair[0].mark !== pair[1].mark ? "換調號聽聽" : "換子音聽聽";
+  return `<section class="word-tones tone-step">
+    <div><span lang="th">${b.syl}</span>　${rule(b)} → <strong>${labels.get(b.tone)}</strong></div>
+    <p>${mnemonic(b.mark)}${consonants.get(b.c).low && b.mark ? "加一指聲調編號。" : ""}</p>
+    <div class="tone-listen">${title}</div>
+    <div class="tone-pair">${pair.map(x => `<button type="button" data-tone-clip="${clips.get(x.syl)}">
+      <span lang="th">${x.syl}</span><span>${groupName(x.c)} · ${labels.get(x.tone)}</span>
+    </button>`).join("")}</div>
+    <span role="status"></span>
+  </section>`;
 }
 
 export function wordTones(syllables) {
   const parts = syllables.map(s => BOARD.get(s));
   const tones = parts.map(b => labels.get(b.tone));
-  return `<details class="word-tones">
-    <summary>聲調規則 <strong>${tones.join(" · ")}</strong></summary>
-    ${parts.map((b, i) => `<div><span lang="th">${b.syl}</span> ${rule(b)} → <strong>${tones[i]}</strong></div>`).join("")}
-  </details>`;
+  const details = document.createElement("details");
+  details.className = "word-tones";
+  details.innerHTML = `<summary>聲調規則 <strong>${tones.join(" · ")}</strong></summary>`;
+  // 400 張卡只在首次展開時建立比較按鈕。
+  details.ontoggle = () => {
+    if (!details.open) return;
+    details.insertAdjacentHTML("beforeend", parts.map(toneExplanation).join(""));
+    details.ontoggle = null;
+  };
+  return details;
 }

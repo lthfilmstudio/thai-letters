@@ -95,10 +95,10 @@
 /* 聲調（2026-11-17） */
 .combo-tones { margin: -4px 0 16px; flex-wrap: wrap; align-items: center; }
 /* Sarabun 的 ◌ 加聲調符號會變方框，符號改用 Noto Sans Thai */
-.words-hide-btn.tone-btn, .tone-table td.tone-mark { font-family: "Noto Sans Thai", "Noto Sans TC", sans-serif; }
+.words-hide-btn.tone-btn, .tone-table td.tone-mark, .tone-hint, .tone-guide p, .tone-guide ul { font-family: "Noto Sans Thai", "Noto Sans TC", sans-serif; }
 .tone-btn { min-width: 44px; }
 .tone-btn:disabled { opacity: 0.35; cursor: default; }
-.tone-hint { font-size: 13px; color: var(--text-dim); margin-left: 8px; }
+.tone-hint { flex-basis: 100%; font-size: 14px; line-height: 1.65; color: var(--text-dim); }
 
 .tone-guide {
   margin-top: 24px;
@@ -108,7 +108,9 @@
   padding: 12px 16px;
 }
 .tone-guide summary { cursor: pointer; color: var(--gold); font-size: 16px; }
-.tone-guide p { color: var(--text-dim); font-size: 14px; margin: 12px 0 8px; }
+.tone-guide p, .tone-guide ul { color: var(--text-dim); font-size: 14px; line-height: 1.7; margin: 12px 0 8px; }
+.tone-guide ul { padding-left: 1.5em; margin-top: 0; }
+.tone-guide strong { color: var(--text); }
 .tone-table { border-collapse: collapse; width: 100%; font-size: 14px; }
 .tone-table th, .tone-table td {
   border: 1px solid var(--border);
@@ -129,6 +131,7 @@
   cursor: pointer;
 }
 @media (max-width: 760px) {
+  .tone-ex { padding: 2px 5px; font-size: 16px; }
   .tone-table th, .tone-table td { padding: 4px; font-size: 12px; }
   .tone-table td { font-size: 15px; }
 }

@@ -1,0 +1,24 @@
+.tone-options {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.tone-options .quick-rate {
+  flex: 1 0 80px;
+  min-width: 0;
+  padding: 14px 4px;
+}
+.tone-options .quick-error { width: 100%; }
+.tone-response { display: grid; gap: 8px; color: var(--text-dim); }
+.tone-right { color: var(--gold); }
+.tone-wrong { color: var(--danger); }
+
+@media (max-width: 760px) {
+  .app:has(.view.active .quick:not([hidden]) .tone-quiz-title) {
+    padding: 16px 16px 24px;
+  }
+  .app:has(.view.active .quick:not([hidden]) .tone-quiz-title) header { display: none; }
+  .app:has(.view.active .quick:not([hidden]) .tone-quiz-title) .modes { margin: 0 auto 18px; }
+  .tone-options .quick-rate { flex-basis: 28%; }
+}
