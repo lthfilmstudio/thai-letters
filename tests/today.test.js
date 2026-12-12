@@ -8,8 +8,8 @@ import {
 // deterministic rng so a failure reproduces
 const rng = (seed = 1) => () => (seed = (seed * 1664525 + 1013904223) % 4294967296) / 4294967296;
 
-test('52 letters, lookalike table only names letters on the board', () => {
-  assert.equal(LETTERS.length, 52);
+test('54 letters (2026-12-08 ช ซ), lookalike table only names letters on the board', () => {
+  assert.equal(LETTERS.length, 54);
   for (const pair of LOOKALIKE) for (const l of pair) assert.ok(LETTERS.includes(l), l);
 });
 
