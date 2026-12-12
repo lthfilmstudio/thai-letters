@@ -13,6 +13,7 @@ export const LETTER_WORDS = {
     {"th":"กบ","zh":"青蛙","lesson":"初 4-6","audio":"class/b05afd0283339ab1.mp3"},
     {"th":"กู","zh":"我（親密朋友間）","lesson":"初 4-7","audio":"class/3925aef0471208a4.mp3"},
     {"th":"แก","zh":"你 (朋友、平輩間用)","lesson":"中 1-7","audio":"class/f26389dcb3ba91a0.mp3"},
+    {"th":"ชก","zh":"用拳頭打","lesson":"中 2-3","audio":"class/b06ed9c7203864d5.mp3"},
     {"th":"กิน","zh":"吃 / 不吃","lesson":"初 1","audio":"class/5e1ddfdd9c3bdc4d.mp3"},
     {"th":"ออก","zh":"出、出來","lesson":"初 2-1","audio":"class/ec865822e74a229e.mp3"},
     {"th":"ยาก","zh":"難","lesson":"初 2-1","audio":"class/4d968749ac0cf2d9.mp3"},
@@ -30,21 +31,23 @@ export const LETTER_WORDS = {
     {"th":"จาก","zh":"從","lesson":"初 3-2","audio":"class/ff97318dfc89ffff.mp3"},
     {"th":"แกง","zh":"辣湯 / 咖哩","lesson":"初 3-5","audio":"class/902dcf32539329f2.mp3"},
     {"th":"ดึก","zh":"深夜 / 晚","lesson":"初 3-5","audio":"class/c346b5d6b8f0a6bd.mp3"},
-    {"th":"ปอก","zh":"剝","lesson":"初 3-7","audio":"class/8dccff8e15a71e44.mp3"},
-    {"th":"แขก","zh":"客人","lesson":"初 4-1","audio":"class/7838eaf0d45e9388.mp3"}
+    {"th":"ปอก","zh":"剝","lesson":"初 3-7","audio":"class/8dccff8e15a71e44.mp3"}
   ],
   "อ": [
     {"th":"ขอ","zh":"請、要","lesson":"初 2-1","audio":"class/147f9fc1cdfd7aa3.mp3"},
     {"th":"อก","zh":"胸部（可單獨使用）","lesson":"初 2-3","audio":"class/22f02fd8bb246e39.mp3"},
     {"th":"อบ","zh":"烤/烘","lesson":"初 3-6","audio":"class/585e80a9b4f31a5d.mp3"},
     {"th":"อด","zh":"忍耐 / 挨餓","lesson":"初 5-7","audio":"class/bb446b24a9e4d291.mp3"},
+    {"th":"ไอ","zh":"咳嗽","lesson":"中 1-實體2","audio":"class/ef46dac07298e524.mp3"},
     {"th":"หอม","zh":"香","lesson":"初 1","audio":"class/1af5995721cab2b2.mp3"},
     {"th":"เอา","zh":"要 / 不要","lesson":"初 1","audio":"class/917024eaa7d5e3d5.mp3"},
+    {"th":"ชอบ","zh":"喜歡 / 不喜歡","lesson":"初 1","audio":"class/2f42311ee29fb7b7.mp3"},
     {"th":"สอง","zh":"2","lesson":"初 1","audio":"class/44e9a099665bf562.mp3"},
     {"th":"ออก","zh":"出、出來","lesson":"初 2-1","audio":"class/ec865822e74a229e.mp3"},
     {"th":"ต่อ","zh":"繼續","lesson":"初 2-1","audio":"class/e893f2832b41e88e.mp3"},
     {"th":"นอน","zh":"睡覺","lesson":"初 2-1","audio":"class/813030b7a466c479.mp3"},
     {"th":"ของ","zh":"的","lesson":"初 2-1","audio":"class/39962ceca7cb4e19.mp3"},
+    {"th":"ซอย","zh":"巷子","lesson":"初 2-3","audio":"class/d9d5b07d5e756234.mp3"},
     {"th":"มือ","zh":"手","lesson":"初 2-3","audio":"class/7100e1646bb00958.mp3"},
     {"th":"ถือ","zh":"提、拿","lesson":"初 2-3","audio":"class/68148c150bb1888c.mp3"},
     {"th":"ข้อ","zh":"關節","lesson":"初 2-3","audio":"class/18982d6662ff9af2.mp3"},
@@ -60,10 +63,7 @@ export const LETTER_WORDS = {
     {"th":"ห่อ","zh":"裹/包","lesson":"初 3-7","audio":"class/d445d2ad01127769.mp3"},
     {"th":"บอก","zh":"告訴/說","lesson":"初 4-2","audio":"class/ad91f5b576dabf56.mp3"},
     {"th":"จอด","zh":"停車、靠岸（交通工具停靠）","lesson":"初 4-3","audio":"class/30f4e0c0bd086455.mp3"},
-    {"th":"ยอม","zh":"願意","lesson":"初 4-4","audio":"class/ba0894fac618f294.mp3"},
-    {"th":"มอง","zh":"看/望","lesson":"初 4-4","audio":"class/4fb874a38a295631.mp3"},
-    {"th":"ตอน","zh":"時候 / 當...","lesson":"初 4-5","audio":"class/c769d082b8fd50da.mp3"},
-    {"th":"อาจ","zh":"也許 / 或許","lesson":"初 4-7","audio":"class/27c95b60829f5e5f.mp3"}
+    {"th":"ยอม","zh":"願意","lesson":"初 4-4","audio":"class/ba0894fac618f294.mp3"}
   ],
   "ย": [
     {"th":"ยา","zh":"藥","lesson":"初 2-1","audio":"class/2f6448b7a62427cf.mp3"},
@@ -74,6 +74,8 @@ export const LETTER_WORDS = {
     {"th":"ยาก","zh":"難","lesson":"初 2-1","audio":"class/4d968749ac0cf2d9.mp3"},
     {"th":"ย่า","zh":"奶奶","lesson":"初 2-1","audio":"class/0764bd22151329d9.mp3"},
     {"th":"ยาย","zh":"外婆","lesson":"初 2-1","audio":"class/69f86e5576718827.mp3"},
+    {"th":"ชาย","zh":"男","lesson":"初 2-1","audio":"class/f5f801ec9dd0ace0.mp3"},
+    {"th":"ซอย","zh":"巷子","lesson":"初 2-3","audio":"class/d9d5b07d5e756234.mp3"},
     {"th":"ยาว","zh":"長的","lesson":"初 2-4","audio":"class/8971f32a43903105.mp3"},
     {"th":"กาย","zh":"身體 (文言)","lesson":"初 2-4","audio":"class/804174c79ea2b97f.mp3"},
     {"th":"ถอย","zh":"退後","lesson":"初 3-1","audio":"class/1fffe1c7ad042875.mp3"},
@@ -85,17 +87,15 @@ export const LETTER_WORDS = {
     {"th":"ขยะ","zh":"垃圾","lesson":"初 4-4","audio":"class/54e6125a2f4a8a6e.mp3"},
     {"th":"ยุง","zh":"蚊子","lesson":"初 4-6","audio":"class/4f7d49e590955292.mp3"},
     {"th":"หวย","zh":"樂透 / 彩券","lesson":"初 5-2","audio":"class/4e2e0669b0bceb78.mp3"},
+    {"th":"ซวย","zh":"倒霉","lesson":"初 5-2","audio":"class/d009e97deb913098.mp3"},
     {"th":"เฉย","zh":"無動於衷 / 還好 / 沒反應","lesson":"初 5-2","audio":"class/782971c3b2d88704.mp3"},
     {"th":"แย่","zh":"糟糕","lesson":"初 5-3","audio":"class/76fb30d198186942.mp3"},
     {"th":"อาย","zh":"害羞","lesson":"初 5-4","audio":"class/dc0fc51a90d2400d.mp3"},
+    {"th":"เชย","zh":"俗氣","lesson":"初 5-7","audio":"class/68baf16a44d69462.mp3"},
     {"th":"ยาม","zh":"警衛 / 保全","lesson":"中 1-7","audio":"class/4edb635bcb0e873c.mp3"},
     {"th":"ขาย","zh":"賣","lesson":"中 1-8","audio":"class/313f93b8bd228563.mp3"},
     {"th":"มวย","zh":"拳擊","lesson":"中 2-3","audio":"class/707f6fd7b9eed3df.mp3"},
-    {"th":"นาย","zh":"先生（男性稱謂前綴）","lesson":"中 2-3","audio":"class/0cd114f7177ab46c.mp3"},
-    {"th":"อยาก","zh":"想 / 不想","lesson":"初 1","audio":"class/4c691439a210b00b.mp3"},
-    {"th":"ย่าง","zh":"烤（中火）","lesson":"初 1","audio":"class/f69e2f9b04836702.mp3"},
-    {"th":"เมีย","zh":"老婆 (口語)","lesson":"初 2-1","audio":"class/a2f023b78ea1b543.mp3"},
-    {"th":"น้อย","zh":"小、少","lesson":"初 2-1","audio":"class/50a76ae1e023b34b.mp3"}
+    {"th":"นาย","zh":"先生（男性稱謂前綴）","lesson":"中 2-3","audio":"class/0cd114f7177ab46c.mp3"}
   ],
   "ว": [
     {"th":"วะ","zh":"啊/啦 (語氣助詞，平輩用)","lesson":"中 1-7","audio":"class/f05f32535e4305e9.mp3"},
@@ -118,6 +118,7 @@ export const LETTER_WORDS = {
     {"th":"ไหว","zh":"行、有辦法、撐得住","lesson":"初 4-7","audio":"class/e3a62c8c7fc7e750.mp3"},
     {"th":"ว่า","zh":"說 / 是指 (that)","lesson":"初 4-8","audio":"class/c59a04bd292d0ecd.mp3"},
     {"th":"หวย","zh":"樂透 / 彩券","lesson":"初 5-2","audio":"class/4e2e0669b0bceb78.mp3"},
+    {"th":"ซวย","zh":"倒霉","lesson":"初 5-2","audio":"class/d009e97deb913098.mp3"},
     {"th":"ดวง","zh":"顆 (量詞)","lesson":"初 5-5","audio":"class/e6296604a1f2f9a8.mp3"},
     {"th":"วัด","zh":"寺廟","lesson":"初 5-7","audio":"class/6d62efdd3a7544e5.mp3"},
     {"th":"ไว้","zh":"著（置於動詞後）","lesson":"中 1-2","audio":"class/af7574fb25d03c6a.mp3"},
@@ -126,8 +127,7 @@ export const LETTER_WORDS = {
     {"th":"หวาน","zh":"甜","lesson":"初 1","audio":"class/9444b90f8487c35a.mp3"},
     {"th":"ข้าว","zh":"飯","lesson":"初 1","audio":"class/a882a267dc95cf62.mp3"},
     {"th":"หนาว","zh":"冷、寒冷","lesson":"初 2-1","audio":"class/18816ddbeb9844cc.mp3"},
-    {"th":"ตั๋ว","zh":"票","lesson":"初 2-2","audio":"class/23415445953a1703.mp3"},
-    {"th":"อ้วน","zh":"胖","lesson":"初 2-2","audio":"class/37df2e4a1aa8a5d2.mp3"}
+    {"th":"ตั๋ว","zh":"票","lesson":"初 2-2","audio":"class/23415445953a1703.mp3"}
   ],
   "จ": [
     {"th":"จำ","zh":"記","lesson":"初 2-2","audio":"class/d19246706fba7460.mp3"},
@@ -150,6 +150,7 @@ export const LETTER_WORDS = {
     {"th":"เจ็บ","zh":"痛","lesson":"初 2-4","audio":"class/77c4ff8e180671b4.mp3"},
     {"th":"ตกใจ","zh":"嚇到","lesson":"初 5-4","audio":"class/8f428b4d66b7a5ce.mp3"},
     {"th":"จ่าย","zh":"付 / 支付","lesson":"中 1-2","audio":"class/2712c0d4eafede93.mp3"},
+    {"th":"แจ้ง","zh":"報（案）；通知","lesson":"中 1-實體2","audio":"class/2d5051b25222eab4.mp3"},
     {"th":"มาจาก","zh":"來自","lesson":"初 2-2","audio":"class/0ccf6f9eb59fe23c.mp3"},
     {"th":"จำได้","zh":"記得","lesson":"初 2-2","audio":"class/6116c9432252a6c7.mp3"},
     {"th":"หัวใจ","zh":"心臟","lesson":"初 2-3","audio":"class/4a72978b98413434.mp3"},
@@ -158,8 +159,7 @@ export const LETTER_WORDS = {
     {"th":"หาเจอ","zh":"找到","lesson":"初 2-5","audio":"class/4ed7d07fe7cf3c1c.mp3"},
     {"th":"ติดใจ","zh":"印象深刻/念念不忘","lesson":"初 3-2","audio":"class/5186b6756d6e4e41.mp3"},
     {"th":"นอกใจ","zh":"劈腿","lesson":"初 3-3","audio":"class/0633918fb4179981.mp3"},
-    {"th":"หายใจ","zh":"呼吸","lesson":"初 3-4","audio":"class/365f0d268caa5d26.mp3"},
-    {"th":"จะกิน","zh":"將要吃","lesson":"初 4-1","audio":"class/256dd3aa3dfaf578.mp3"}
+    {"th":"หายใจ","zh":"呼吸","lesson":"初 3-4","audio":"class/365f0d268caa5d26.mp3"}
   ],
   "ด": [
     {"th":"ดี","zh":"好","lesson":"初 1","audio":"class/445ce797a2ba5165.mp3"},
@@ -185,13 +185,13 @@ export const LETTER_WORDS = {
     {"th":"ปิด","zh":"關","lesson":"初 3-4","audio":"class/3307fef91601eb3f.mp3"},
     {"th":"ดึก","zh":"深夜 / 晚","lesson":"初 3-5","audio":"class/c346b5d6b8f0a6bd.mp3"},
     {"th":"ผิด","zh":"錯","lesson":"初 4-2","audio":"class/af1915c91812b25e.mp3"},
+    {"th":"ชัด","zh":"清楚","lesson":"初 4-2","audio":"class/ebee03c043746cfb.mp3"},
     {"th":"แดด","zh":"陽光","lesson":"初 4-2","audio":"class/9bf7fa342037f380.mp3"},
     {"th":"จอด","zh":"停車、靠岸（交通工具停靠）","lesson":"初 4-3","audio":"class/30f4e0c0bd086455.mp3"},
+    {"th":"ชิด","zh":"靠、靠近","lesson":"初 4-4","audio":"class/8b515a6f1c8cdbdd.mp3"},
     {"th":"มืด","zh":"暗","lesson":"初 5-2","audio":"class/0a862dfb417649c4.mp3"},
     {"th":"โดน","zh":"被（被動）","lesson":"初 5-4","audio":"class/abb527153edbbb24.mp3"},
-    {"th":"ดวง","zh":"顆 (量詞)","lesson":"初 5-5","audio":"class/e6296604a1f2f9a8.mp3"},
-    {"th":"วัด","zh":"寺廟","lesson":"初 5-7","audio":"class/6d62efdd3a7544e5.mp3"},
-    {"th":"ดึง","zh":"拉","lesson":"中 1-3","audio":"class/823b3c4fb73a49a9.mp3"}
+    {"th":"ดวง","zh":"顆 (量詞)","lesson":"初 5-5","audio":"class/e6296604a1f2f9a8.mp3"}
   ],
   "ต": [
     {"th":"ตา","zh":"外公","lesson":"初 2-1","audio":"class/9c0f6ec31a90412d.mp3"},
@@ -220,10 +220,10 @@ export const LETTER_WORDS = {
     {"th":"ฝนตก","zh":"下雨","lesson":"初 2-6","audio":"class/89b6f327425afa2b.mp3"},
     {"th":"เติม","zh":"加","lesson":"初 3-1","audio":"class/bc8ad9227d215498.mp3"},
     {"th":"เต็ม","zh":"滿","lesson":"初 3-1","audio":"class/2ed05a9d65556d50.mp3"},
+    {"th":"ชาติ","zh":"輩子/ชาติ","lesson":"初 3-4","audio":"class/f1169d2bdd8aedc9.mp3"},
     {"th":"ตื่น","zh":"醒來、起床","lesson":"初 4-3","audio":"class/d89c3088861a3342.mp3"},
     {"th":"เต้น","zh":"跳舞","lesson":"初 4-3","audio":"class/d0ebc232b12ec9f4.mp3"},
-    {"th":"เต่า","zh":"烏龜","lesson":"初 4-6","audio":"class/2f045a373e864424.mp3"},
-    {"th":"ต่าง","zh":"不同 / 差異","lesson":"初 4-7","audio":"class/fff2d595b88fefdb.mp3"}
+    {"th":"เต่า","zh":"烏龜","lesson":"初 4-6","audio":"class/2f045a373e864424.mp3"}
   ],
   "ฎ": [
     {"th":"กฎหมาย","zh":"法律","lesson":"中 2-2","audio":"class/ab134e067b333b35.mp3"},
@@ -236,6 +236,7 @@ export const LETTER_WORDS = {
     {"th":"อบ","zh":"烤/烘","lesson":"初 3-6","audio":"class/585e80a9b4f31a5d.mp3"},
     {"th":"กบ","zh":"青蛙","lesson":"初 4-6","audio":"class/b05afd0283339ab1.mp3"},
     {"th":"งบ","zh":"預算","lesson":"中 2-2","audio":"class/9731ac61ab7c4a4f.mp3"},
+    {"th":"ชอบ","zh":"喜歡 / 不喜歡","lesson":"初 1","audio":"class/2f42311ee29fb7b7.mp3"},
     {"th":"สิบ","zh":"10","lesson":"初 1","audio":"class/5e0ab647c8a1d8de.mp3"},
     {"th":"กับ","zh":"和、跟、與","lesson":"初 2-2","audio":"class/eaa6b2ff370120b8.mp3"},
     {"th":"แบน","zh":"扁","lesson":"初 2-3","audio":"class/cd529c47b2246857.mp3"},
@@ -255,12 +256,11 @@ export const LETTER_WORDS = {
     {"th":"บ้าง","zh":"一些 (用於問句句尾)","lesson":"初 3-4","audio":"class/f6adab20a4efca39.mp3"},
     {"th":"บ่าย","zh":"下午","lesson":"初 3-5","audio":"class/ecf050b1d70297c8.mp3"},
     {"th":"บ๊วย","zh":"梅子/李子","lesson":"初 3-6","audio":"class/2fed5ab89c75a63b.mp3"},
+    {"th":"ใบชา","zh":"茶葉","lesson":"初 3-7","audio":"class/6dd781badd248a1a.mp3"},
     {"th":"เก็บ","zh":"收、存","lesson":"初 4-5","audio":"class/fafb9b86807e03c8.mp3"},
     {"th":"หยิบ","zh":"拿","lesson":"中 1-3","audio":"class/c44671e1a61bfcaf.mp3"},
     {"th":"แป๊บ","zh":"一下下 / 一些些","lesson":"中 1-7","audio":"class/6b3e7d3349cd5b81.mp3"},
-    {"th":"สบู่","zh":"肥皂","lesson":"中 2-8","audio":"class/45ec76d83babfea6.mp3"},
-    {"th":"หกสิบ","zh":"六十","lesson":"初 1","audio":"class/8dc0a21f330dafcd.mp3"},
-    {"th":"สิบหก","zh":"16","lesson":"初 1","audio":"class/7b1ff9fe3a731c26.mp3"}
+    {"th":"สบู่","zh":"肥皂","lesson":"中 2-8","audio":"class/45ec76d83babfea6.mp3"}
   ],
   "ป": [
     {"th":"ปี","zh":"年","lesson":"初 1","audio":"class/7c9902e3e40c99aa.mp3"},
@@ -288,11 +288,11 @@ export const LETTER_WORDS = {
     {"th":"ไปไหม","zh":"去嗎？","lesson":"初 1","audio":"class/2ab6835feed0b3a6.mp3"},
     {"th":"ไปไหน","zh":"去哪？","lesson":"初 1","audio":"class/3583c570c42bde44.mp3"},
     {"th":"ไข่ปู","zh":"蟹黃","lesson":"初 1","audio":"class/bf77b22cce97d413.mp3"},
+    {"th":"ไชโป๊","zh":"菜脯","lesson":"初 1","audio":"class/7dd127866022ac01.mp3"},
     {"th":"ปวดใจ","zh":"心痛","lesson":"初 2-4","audio":"class/c7942cf0481d6821.mp3"},
     {"th":"ปวดตา","zh":"眼睛痠","lesson":"初 2-5","audio":"class/0f602eeb426486b3.mp3"},
     {"th":"ปีไหน","zh":"哪一年","lesson":"初 2-5","audio":"class/bf9f75a9763ef357.mp3"},
-    {"th":"ปากกา","zh":"筆","lesson":"初 2-5","audio":"class/04b646785a2fac95.mp3"},
-    {"th":"ไปวัด","zh":"去寺廟","lesson":"初 3-3","audio":"class/6fa8ba86e69b1e13.mp3"}
+    {"th":"ปากกา","zh":"筆","lesson":"初 2-5","audio":"class/04b646785a2fac95.mp3"}
   ],
   "ข": [
     {"th":"ขอ","zh":"請、要","lesson":"初 2-1","audio":"class/147f9fc1cdfd7aa3.mp3"},
@@ -323,8 +323,8 @@ export const LETTER_WORDS = {
     {"th":"ข่าว","zh":"新聞/消息","lesson":"初 4-4","audio":"class/a97e7b894f072d1b.mp3"},
     {"th":"ขยัน","zh":"勤奮 / 勤勞","lesson":"初 5-2","audio":"class/9f092c1d9a6a4964.mp3"},
     {"th":"ขนตา","zh":"睫毛","lesson":"初 5-6","audio":"class/af50609869aaa283.mp3"},
-    {"th":"แข่ง","zh":"比賽","lesson":"中 2-3","audio":"class/30633f9f7cf147c8.mp3"},
-    {"th":"ไข่ปู","zh":"蟹黃","lesson":"初 1","audio":"class/bf77b22cce97d413.mp3"}
+    {"th":"ขาวๆ","zh":"白白的","lesson":"中 1-實體2","audio":"class/e475096ec9be9aa2.mp3"},
+    {"th":"แข่ง","zh":"比賽","lesson":"中 2-3","audio":"class/30633f9f7cf147c8.mp3"}
   ],
   "ถ": [
     {"th":"ถ้า","zh":"如果","lesson":"初 2-3","audio":"class/25dc5b57ddf081e3.mp3"},
@@ -410,17 +410,17 @@ export const LETTER_WORDS = {
     {"th":"ผมขาว","zh":"白髮","lesson":"初 2-3","audio":"class/9e2b7b370abb1859.mp3"},
     {"th":"ผิวดำ","zh":"皮膚黑","lesson":"初 2-3","audio":"class/af48a1bf04342fd3.mp3"},
     {"th":"ตัดผม","zh":"剪頭髮","lesson":"初 2-5","audio":"class/a42ee48b10468735.mp3"},
+    {"th":"ผักชี","zh":"香菜","lesson":"初 3-總複習","audio":"class/bebf05a80bf24f0f.mp3"},
     {"th":"ดูผิด","zh":"看錯","lesson":"初 4-2","audio":"class/21afd4b878c2401b.mp3"},
     {"th":"จำผิด","zh":"記錯","lesson":"初 4-4","audio":"class/09592aaf9a15b8ef.mp3"},
     {"th":"หวีผม","zh":"梳頭髮","lesson":"初 5-6","audio":"class/374e229b5482b9c9.mp3"},
+    {"th":"ผู้ชาย","zh":"男生","lesson":"初 2-1","audio":"class/ac5e0a6e81213ba2.mp3"},
     {"th":"ผมสั้น","zh":"短髮","lesson":"初 2-3","audio":"class/55430597c91229d7.mp3"},
     {"th":"ผิวขาว","zh":"皮膚白","lesson":"初 2-3","audio":"class/247efe6113057fbd.mp3"},
     {"th":"ผิวสวย","zh":"皮膚很漂亮","lesson":"初 2-3","audio":"class/424c92ce640d9678.mp3"},
     {"th":"กินผัก","zh":"吃菜","lesson":"初 2-5","audio":"class/046496b1038b8d12.mp3"},
     {"th":"บ้านผม","zh":"我的家","lesson":"初 2-5","audio":"class/c7f685dc3da0c41f.mp3"},
-    {"th":"หนังผี","zh":"鬼片","lesson":"初 2-5","audio":"class/a0fd37d6b2df2530.mp3"},
-    {"th":"สวนผัก","zh":"菜園","lesson":"初 4-1","audio":"class/8694174cfd72c48d.mp3"},
-    {"th":"ตัวผู้","zh":"公的（動物）","lesson":"初 4-6","audio":"class/576c9b50dde0a7c3.mp3"}
+    {"th":"หนังผี","zh":"鬼片","lesson":"初 2-5","audio":"class/a0fd37d6b2df2530.mp3"}
   ],
   "ฝ": [
     {"th":"ฝน","zh":"雨","lesson":"初 2-6","audio":"class/ebbb36aa53162c75.mp3"},
@@ -442,6 +442,7 @@ export const LETTER_WORDS = {
     {"th":"ฝนตกหนัก","zh":"下大雨","lesson":"初 2-7","audio":"class/c544924eba1b4a04.mp3"},
     {"th":"ขึ้นฝั่ง","zh":"上岸","lesson":"初 3-總複習","audio":"class/83d17d9a00d10280.mp3"},
     {"th":"ฝันไปเถอะ","zh":"做夢吧","lesson":"中 1-4","audio":"class/06a1e08a217bdb10.mp3"},
+    {"th":"ซื้อมาฝาก","zh":"買來送人 / 伴手禮","lesson":"中 1-5","audio":"class/8a1feaad02cf944d.mp3"},
     {"th":"ฝนอาจจะตก","zh":"可能會下雨","lesson":"中 2-5","audio":"class/13b6237888f6a45e.mp3"},
     {"th":"วันนี้ฝนตก","zh":"今天下雨","lesson":"初 2-7","audio":"class/2e345b437583eff3.mp3"},
     {"th":"ตอนนี้ฝนตก","zh":"現在下雨","lesson":"初 4-5","audio":"class/4c16d9f67fafbb32.mp3"},
@@ -451,14 +452,14 @@ export const LETTER_WORDS = {
     {"th":"วันนี้ฝันดี","zh":"今天祝有個好夢","lesson":"初 5-5","audio":"class/74c6a9b92c5ebff6.mp3"},
     {"th":"เมื่อวานฝนตก","zh":"昨天 下雨","lesson":"初 3-4","audio":"class/2800685060dc72d0.mp3"},
     {"th":"ถ้ามีไต้ฝุ่น","zh":"如果有颱風","lesson":"初 5-6","audio":"class/35f2e2b4cf71ca47.mp3"},
-    {"th":"ต้องไปหน้าฝน","zh":"必須在雨季去","lesson":"初 5-6","audio":"class/1605fc581b806098.mp3"},
-    {"th":"ฝนตกหนักขึ้น","zh":"雨變大了","lesson":"中 2-1","audio":"class/1beea3dccc9eedb3.mp3"}
+    {"th":"ต้องไปหน้าฝน","zh":"必須在雨季去","lesson":"初 5-6","audio":"class/1605fc581b806098.mp3"}
   ],
   "ส": [
     {"th":"สด","zh":"新鮮","lesson":"初 1","audio":"class/e423b3304fe48c02.mp3"},
     {"th":"สี","zh":"顏色","lesson":"初 2-5","audio":"class/61d8afba1fe6b8fc.mp3"},
     {"th":"สิ","zh":"啊/當然 (語氣助詞)","lesson":"中 1-7","audio":"class/3022ae8221f7bc20.mp3"},
     {"th":"สวย","zh":"美","lesson":"初 1","audio":"class/3c3e3b5510f29022.mp3"},
+    {"th":"ชีส","zh":"起士","lesson":"初 1","audio":"class/495d47a3050db306.mp3"},
     {"th":"สอง","zh":"2","lesson":"初 1","audio":"class/44e9a099665bf562.mp3"},
     {"th":"สาม","zh":"3","lesson":"初 1","audio":"class/734ec06f89c72b5a.mp3"},
     {"th":"สี่","zh":"4","lesson":"初 1","audio":"class/9f3a4670b418edbf.mp3"},
@@ -483,8 +484,7 @@ export const LETTER_WORDS = {
     {"th":"สเปน","zh":"西班牙","lesson":"初 1","audio":"class/6204799356a0add5.mp3"},
     {"th":"สามี","zh":"丈夫","lesson":"初 2-1","audio":"class/294351a45898b95d.mp3"},
     {"th":"เสีย","zh":"壞掉","lesson":"初 2-3","audio":"class/a4df62a0e27ba3a4.mp3"},
-    {"th":"สั่น","zh":"發抖、震動","lesson":"初 2-3","audio":"class/272e4543f006e1a6.mp3"},
-    {"th":"เสือ","zh":"老虎","lesson":"初 2-5","audio":"class/d694a50b7c27a0d5.mp3"}
+    {"th":"สั่น","zh":"發抖、震動","lesson":"初 2-3","audio":"class/272e4543f006e1a6.mp3"}
   ],
   "ศ": [
     {"th":"องศา","zh":"度","lesson":"初 5-5","audio":"class/4b0783ee8de22174.mp3"},
@@ -492,12 +492,16 @@ export const LETTER_WORDS = {
     {"th":"อากาศ","zh":"天氣","lesson":"初 5-3","audio":"class/6e91f86f562e58b9.mp3"},
     {"th":"นักศึกษา","zh":"大學生","lesson":"初 2-1","audio":"class/ffd7ce7c1c2f15b7.mp3"},
     {"th":"อากาศเย็น","zh":"天氣涼","lesson":"初 5-總複習","audio":"class/81006b3b7a352229.mp3"},
+    {"th":"อากาศแห้ง","zh":"天氣乾燥","lesson":"中 1-實體2","audio":"class/2a56e05423b15aee.mp3"},
+    {"th":"นักศึกษาชาย","zh":"男大學生","lesson":"初 2-2","audio":"class/f813ebe2b0022f3b.mp3"},
+    {"th":"อากาศชื้นไหม","zh":"天氣潮濕嗎？","lesson":"中 1-實體2","audio":"class/02b69f61694366d1.mp3"},
     {"th":"อากาศเย็นสบาย","zh":"天氣涼爽舒適","lesson":"初 5-3","audio":"class/06b9f34918e2439d.mp3"},
     {"th":"ไข้สูงกี่องศา","zh":"高燒幾度？","lesson":"中 1-1","audio":"class/c536044f8c4cdb2b.mp3"}
   ],
   "ษ": [
     {"th":"เมษายน","zh":"四月 (名稱)","lesson":"初 3-3","audio":"class/cda726fee70d658c.mp3"},
     {"th":"นักศึกษา","zh":"大學生","lesson":"初 2-1","audio":"class/ffd7ce7c1c2f15b7.mp3"},
+    {"th":"นักศึกษาชาย","zh":"男大學生","lesson":"初 2-2","audio":"class/f813ebe2b0022f3b.mp3"},
     {"th":"เดือนเมษายน","zh":"四月","lesson":"初 3-4","audio":"class/6f40bbcffd38a0a8.mp3"}
   ],
   "ฉ": [
@@ -516,21 +520,21 @@ export const LETTER_WORDS = {
     {"th":"ฉันกินเจ","zh":"我吃素","lesson":"初 1","audio":"class/f304dbd509dd2c7a.mp3"},
     {"th":"ฉันอกหัก","zh":"我失戀了","lesson":"初 2-3","audio":"class/2e5b3ddc1e26711d.mp3"},
     {"th":"ฉันไม่ดู","zh":"我不看","lesson":"初 2-6","audio":"class/5266a6eceb992228.mp3"},
+    {"th":"เชื่อฉัน","zh":"相信我","lesson":"初 4-2","audio":"class/647a220eee05bda2.mp3"},
     {"th":"อยู่เฉยๆ","zh":"乖乖待著 / 不要動","lesson":"初 5-2","audio":"class/d9783bac3679feaf.mp3"},
     {"th":"ฉันแน่ใจ","zh":"我確定","lesson":"初 5-6","audio":"class/3d9aeea2c1bbb6bc.mp3"},
     {"th":"นั่งเฉยๆ","zh":"坐著發呆／呆坐","lesson":"中 2-2","audio":"class/f2753f4b1ff52c03.mp3"},
     {"th":"แม่ของฉัน","zh":"我的媽媽","lesson":"初 2-2","audio":"class/f334a2a80d49aafb.mp3"},
     {"th":"เขาบอกฉัน","zh":"他告訴我","lesson":"初 4-3","audio":"class/5e3bff455c98046e.mp3"},
     {"th":"ฉันสบายดี","zh":"我很好","lesson":"初 5-5","audio":"class/ec3703e6bbfa839c.mp3"},
+    {"th":"ไม่ใช่ฉัน","zh":"不是我（女生說）","lesson":"中 2-8","audio":"class/567725750919debe.mp3"},
     {"th":"สามีของฉัน","zh":"我的先生","lesson":"初 2-1","audio":"class/8404c3d68bed8ab1.mp3"},
     {"th":"ฉันอ้วนมาก","zh":"我很胖","lesson":"初 2-2","audio":"class/44cc317b3456c760.mp3"},
+    {"th":"ฉันชื่อไก่","zh":"我叫Gai (雞)","lesson":"初 3-1","audio":"class/f91a8ff76af32e99.mp3"},
     {"th":"ถ้าฉันว่าง","zh":"如果我有空","lesson":"初 3-4","audio":"class/bd693a8325b5ebf8.mp3"},
     {"th":"ฉันกินก่อน","zh":"我先吃","lesson":"初 4-4","audio":"class/2f994d5af32e9f9a.mp3"},
     {"th":"ยุ่งกับฉัน","zh":"管我","lesson":"初 5-3","audio":"class/e8cf1ceccfca1b71.mp3"},
-    {"th":"ฉันหวังว่า","zh":"我希望（女性自稱）","lesson":"中 1-2","audio":"class/789bd69274b18b75.mp3"},
-    {"th":"ตายายของฉัน","zh":"我的外公外婆","lesson":"初 2-2","audio":"class/42cf77206f410d0a.mp3"},
-    {"th":"ฉันจำไม่ได้","zh":"我不記得了","lesson":"初 2-3","audio":"class/af938c82e4d7d5fa.mp3"},
-    {"th":"อย่าโกหกฉัน","zh":"別對我說謊","lesson":"初 4-2","audio":"class/f7698dc6523af97b.mp3"}
+    {"th":"ฉันหวังว่า","zh":"我希望（女性自稱）","lesson":"中 1-2","audio":"class/789bd69274b18b75.mp3"}
   ],
   "ม": [
     {"th":"ผม","zh":"我 (男性)","lesson":"初 2-1","audio":"class/4709526682be96be.mp3"},
@@ -627,5 +631,69 @@ export const LETTER_WORDS = {
     {"th":"ดึง","zh":"拉","lesson":"中 1-3","audio":"class/823b3c4fb73a49a9.mp3"},
     {"th":"นาง","zh":"太太（已婚女性稱謂前綴）","lesson":"中 2-3","audio":"class/459e13aa8f8734f1.mp3"},
     {"th":"เก่ง","zh":"棒","lesson":"初 1","audio":"class/772155cd4beb3241.mp3"}
+  ],
+  "ช": [
+    {"th":"ชา","zh":"茶","lesson":"初 1","audio":"class/7a74269a14be3f47.mp3"},
+    {"th":"ชก","zh":"用拳頭打","lesson":"中 2-3","audio":"class/b06ed9c7203864d5.mp3"},
+    {"th":"ชอบ","zh":"喜歡 / 不喜歡","lesson":"初 1","audio":"class/2f42311ee29fb7b7.mp3"},
+    {"th":"ชีส","zh":"起士","lesson":"初 1","audio":"class/495d47a3050db306.mp3"},
+    {"th":"ใช้","zh":"用、使用","lesson":"初 2-1","audio":"class/cd4c1413682c5995.mp3"},
+    {"th":"ชาย","zh":"男","lesson":"初 2-1","audio":"class/f5f801ec9dd0ace0.mp3"},
+    {"th":"ชัด","zh":"清楚","lesson":"初 4-2","audio":"class/ebee03c043746cfb.mp3"},
+    {"th":"ชิด","zh":"靠、靠近","lesson":"初 4-4","audio":"class/8b515a6f1c8cdbdd.mp3"},
+    {"th":"ช้า","zh":"慢","lesson":"初 5-1","audio":"class/2b6533641c3090aa.mp3"},
+    {"th":"ชิน","zh":"習慣","lesson":"初 5-3","audio":"class/1f77f8561e8c634e.mp3"},
+    {"th":"เชย","zh":"俗氣","lesson":"初 5-7","audio":"class/68baf16a44d69462.mp3"},
+    {"th":"แช่","zh":"浸泡","lesson":"初 5-7","audio":"class/b536c086fb1dfcd0.mp3"},
+    {"th":"ชู้","zh":"外遇／小三","lesson":"中 2-2","audio":"class/e8c343b6b80f4e47.mp3"},
+    {"th":"ชาม","zh":"碗","lesson":"中 2-4","audio":"class/5480d2e33ad855a1.mp3"},
+    {"th":"ชานม","zh":"奶茶","lesson":"初 1","audio":"class/ea149c6ad594c259.mp3"},
+    {"th":"ชิ้น","zh":"件／塊 / slice（某個部分）","lesson":"初 1","audio":"class/7b125099f2a4e533.mp3"},
+    {"th":"เช่า","zh":"租","lesson":"初 2-1","audio":"class/df287b394ad9b447.mp3"},
+    {"th":"ชื่อ","zh":"名字","lesson":"初 2-3","audio":"class/fb7e87fa24dd446b.mp3"},
+    {"th":"ชั้น","zh":"樓層","lesson":"初 3-1","audio":"class/c4fccbce989e21af.mp3"},
+    {"th":"ชาติ","zh":"輩子/ชาติ","lesson":"初 3-4","audio":"class/f1169d2bdd8aedc9.mp3"},
+    {"th":"เช้า","zh":"早上","lesson":"初 3-4","audio":"class/2ea6d8e0c4a36700.mp3"},
+    {"th":"ใบชา","zh":"茶葉","lesson":"初 3-7","audio":"class/6dd781badd248a1a.mp3"},
+    {"th":"ช้าง","zh":"象","lesson":"初 3-7","audio":"class/85f0cbdb19ca5b31.mp3"},
+    {"th":"ช่วง","zh":"時期 / 期間","lesson":"初 4-5","audio":"class/656723ff3eaf6478.mp3"},
+    {"th":"ช่อง","zh":"頻道","lesson":"初 4-7","audio":"class/4f16c18082df85fb.mp3"},
+    {"th":"ชื้น","zh":"潮濕","lesson":"初 5-5","audio":"class/ba83cbf1591599d6.mp3"},
+    {"th":"ใช่ๆ","zh":"是的是的","lesson":"初 5-7","audio":"class/e44d97a39ccdc568.mp3"},
+    {"th":"เช่น","zh":"例如","lesson":"中 1-7","audio":"class/8509e2a54f7492cf.mp3"},
+    {"th":"ช้าๆ","zh":"慢慢地 (二字)","lesson":"中 1-7","audio":"class/a21b2fca8dd0a4f6.mp3"},
+    {"th":"ช่วย","zh":"請 / 幫忙","lesson":"中 1-8","audio":"class/23f02c429198edfb.mp3"}
+  ],
+  "ซ": [
+    {"th":"ซอย","zh":"巷子","lesson":"初 2-3","audio":"class/d9d5b07d5e756234.mp3"},
+    {"th":"ซวย","zh":"倒霉","lesson":"初 5-2","audio":"class/d009e97deb913098.mp3"},
+    {"th":"ซื้อ","zh":"買","lesson":"初 2-1","audio":"class/d02cf4acc74c85f7.mp3"},
+    {"th":"ซ้าย","zh":"左邊","lesson":"初 3-1","audio":"class/f140c546f5bd0919.mp3"},
+    {"th":"ซื่อ","zh":"老實","lesson":"初 5-5","audio":"class/5b91757d45fd680f.mp3"},
+    {"th":"เซ็ง","zh":"掃興 / 鬱悶","lesson":"初 5-總複習","audio":"class/1f5094499ce89387.mp3"},
+    {"th":"ซ่อม","zh":"維修/修理","lesson":"中 1-1","audio":"class/a632c10ed0313b1b.mp3"},
+    {"th":"เซ็น","zh":"簽 / 簽名","lesson":"中 1-3","audio":"class/4510b27a682a9497.mp3"},
+    {"th":"ติ่มซำ","zh":"點心（港式）","lesson":"初 1","audio":"class/375162e0e5020320.mp3"},
+    {"th":"ซื้อยา","zh":"買藥","lesson":"初 2-1","audio":"class/ba0e923134f376bd.mp3"},
+    {"th":"ปากซอย","zh":"巷口","lesson":"初 2-3","audio":"class/b2706e71bdc7d9c6.mp3"},
+    {"th":"หูซ้าย","zh":"左耳","lesson":"初 3-1","audio":"class/1d10a9994fee89ea.mp3"},
+    {"th":"ซีอิ๊ว","zh":"醬油","lesson":"初 4-2","audio":"class/cf5d8e1af0533bbd.mp3"},
+    {"th":"เป๊ปซี่","zh":"百事可樂","lesson":"初 1","audio":"class/88401f044a274e10.mp3"},
+    {"th":"ซื้อไหม","zh":"買嗎？","lesson":"初 1","audio":"class/9e151c0e9b72e77b.mp3"},
+    {"th":"ซื้อน้ำ","zh":"買水","lesson":"初 2-1","audio":"class/d5ddae6a872b12bc.mp3"},
+    {"th":"ซื้อขนม","zh":"買點心","lesson":"初 2-1","audio":"class/f8d45e4cd2be160f.mp3"},
+    {"th":"ซื้อผัก","zh":"買菜","lesson":"初 2-2","audio":"class/d387c71909990161.mp3"},
+    {"th":"ซื้อของ","zh":"買東西","lesson":"初 2-2","audio":"class/96702afb8cd80b46.mp3"},
+    {"th":"ไม่ซื้อ","zh":"不買","lesson":"初 2-4","audio":"class/593a1e5a20dfe73c.mp3"},
+    {"th":"มือซ้าย","zh":"左手","lesson":"初 3-1","audio":"class/a651dd4c0e2dc8f4.mp3"},
+    {"th":"แขนซ้าย","zh":"左邊的手臂","lesson":"初 3-1","audio":"class/eb57bd0d12af841a.mp3"},
+    {"th":"ชิดซ้าย","zh":"靠左","lesson":"初 4-4","audio":"class/e4ef866d8569d04e.mp3"},
+    {"th":"เติมซุป","zh":"加湯","lesson":"初 4-5","audio":"class/0d8f196587a74570.mp3"},
+    {"th":"เซ็งมาก","zh":"很煩","lesson":"初 5-2","audio":"class/0040bae795ccb884.mp3"},
+    {"th":"น่าซื้อ","zh":"值得買","lesson":"初 5-4","audio":"class/64c3a30bcb159172.mp3"},
+    {"th":"ซื้อหวย","zh":"買彩券","lesson":"初 5-總複習","audio":"class/fcfd1547dfcd9ff7.mp3"},
+    {"th":"ซ่อมได้","zh":"可以修","lesson":"中 1-實體1","audio":"class/12453179204c2675.mp3"},
+    {"th":"ซ่อมเอง","zh":"自己修","lesson":"中 1-實體1","audio":"class/dd25b78a5839422b.mp3"},
+    {"th":"ต้องซื้อ","zh":"得買","lesson":"初 2-3","audio":"class/81d78b3ab0bd8a8c.mp3"}
   ]
 };

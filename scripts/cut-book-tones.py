@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Cut audio/book/tone/*.mp3 (mid or high consonant + tone mark) from the textbook CD 拼音練習 tracks.
 
-2026-11-17 class (聲調), extended 2026-11-24: the tone tables of Lessons 1-7 read every row as five clips in tone
+2026-11-17 class (聲調), extended 2026-11-24, 2026-12-01 (high) and 2026-12-08 (ผ ส, low ม ย ช ซ): the tone tables of Lessons 1-7 read every row as five clips in tone
 order 平 ่ ้ ๊ ๋. Only the four marked clips are kept; the plain board keeps its Aom clips.
 The segment numbers below were matched against the textbook pages by pitch contour
 (mid, low, falling, high, rising in each run of five). Not in git (copyright).
 Usage: python3 scripts/cut-book-tones.py
 """
-import re, subprocess
+import array, re, subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -48,6 +48,30 @@ HIGH_ROWS = {
     '052': (43, [(5, 'ห', 'ไ◌'), (8, 'ห', '◌ำ'), (11, 'ห', 'เ◌า'), (17, 'ห', '◌า'), (21, 'ห', '◌ู'), (25, 'ห', 'เ◌'),
                  (29, 'ห', 'เ◌อ'), (33, 'ห', '◌อ'), (37, 'ห', 'แ◌'), (41, 'ห', 'โ◌')]),
 }
+# 2026-12-08 class: ผ (057) and ส (061) as above; low consonants ม (071), ย (075) read table 1 as plain ่ ้ and table 2
+# rows as short-vowel, plain ่ ้ (low: ่ falling, ้ high). ช ซ (080, Lesson 19) read each row as ช plain ่ ้ then ซ plain ่ ้.
+# Same layout as HIGH_ROWS (segment of the ่ clip), but these tracks read faster: SILENCE gives a shorter silence for the
+# split, and SPLIT lists segments that still hold two syllables (cut at the quietest point of their middle 40%).
+# Checked by pitch (high: rising, low, falling; low: mid, falling, high) and, for 080, by matching each group's first
+# fricative against the CD's ฉ (049) and ส (061) clips (ช ซ alternate from group 3 on; 26 of 28 groups agree).
+CH_SO = ['ไ◌', 'เ◌า', '◌ำ', '◌า', '◌ี', 'เ◌ีย', '◌ือ', 'เ◌ือ', '◌ู', 'เ◌', 'แ◌', '◌อ', 'โ◌', 'เ◌อ']
+TABLE2 = {
+    'ผ': ['◌า', '◌ี', '◌ือ', '◌ู', 'เ◌', 'แ◌', '◌อ', 'โ◌'],
+    'ส': ['◌า', '◌ี', '◌ือ', '◌ู', 'เ◌', 'เ◌อ', 'แ◌', 'โ◌'],
+    'ม': ['◌า', '◌ี', '◌ือ', '◌ู', 'เ◌', 'แ◌', '◌อ', 'โ◌', 'เ◌ือ', 'เ◌อ'],
+    'ย': ['◌า', '◌ี', 'เ◌ีย', '◌ือ', 'เ◌ือ', '◌ู', 'เ◌', 'แ◌', '◌อ', 'โ◌', 'เ◌อ'],
+}
+def table_rows(c):
+    return [(5, c, 'ไ◌'), (8, c, '◌ำ'), (11, c, 'เ◌า')] + [(18 + 4 * i, c, v) for i, v in enumerate(TABLE2[c])]
+HIGH_ROWS.update({
+    '057': (48, table_rows('ผ')),
+    '061': (48, table_rows('ส')),
+    '071': (56, table_rows('ม')),
+    '075': (60, table_rows('ย')),
+    '080': (88, [(3 * g + 5, 'ชซ'[g % 2], CH_SO[g // 2]) for g in range(28)]),
+})
+SILENCE = {'061': 0.15, '075': 0.15, '080': 0.15}
+SPLIT = {'061': [17, 20, 23, 26, 29], '080': [5]}
 
 
 def toned(c, v, mark):
@@ -59,18 +83,33 @@ def toned(c, v, mark):
     return syl[:i] + mark + syl[i:]
 
 
-def segments(path):
-    err = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', str(path), '-af', 'silencedetect=noise=-35dB:d=0.3',
+def segments(path, d=0.3, split=()):
+    err = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', str(path), '-af', f'silencedetect=noise=-35dB:d={d}',
                           '-f', 'null', '-'], capture_output=True, text=True).stderr
     starts = [float(x) for x in re.findall(r'silence_start: ([\d.]+)', err)]
     ends = [float(x) for x in re.findall(r'silence_end: ([\d.]+)', err)]
     h, m, s = re.search(r'Duration: (\d+):(\d+):([\d.]+)', err).groups()
     dur = int(h) * 3600 + int(m) * 60 + float(s)
-    return [(a, b) for a, b in zip([0.0] + ends, starts + [dur]) if b - a > 0.12]
+    segs = [(a, b) for a, b in zip([0.0] + ends, starts + [dur]) if b - a > 0.12]
+    for i in sorted(split, reverse=True):
+        a, b = segs[i]
+        t = quietest(path, a + 0.3 * (b - a), a + 0.7 * (b - a))
+        segs[i:i + 1] = [(a, t), (t, b)]
+    return segs
 
 
-def cut(path, a, b, out):
-    a, b = max(0, a - 0.06), b + 0.12
+def quietest(path, a, b):
+    """Time of the lowest 20 ms RMS between a and b (for syllables read with no pause between them)."""
+    raw = subprocess.run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-ss', f'{a:.3f}', '-to', f'{b:.3f}', '-i', str(path),
+                          '-ac', '1', '-ar', '16000', '-f', 's16le', '-'], capture_output=True, check=True).stdout
+    x = array.array('h', raw)
+    n = 320
+    rms = [sum(v * v for v in x[k:k + n]) for k in range(0, len(x) - n, n // 2)]
+    return a + rms.index(min(rms)) * (n // 2) / 16000 + n / 32000
+
+
+def cut(path, a, b, out, tight_a=False, tight_b=False):
+    a, b = (a if tight_a else max(0, a - 0.06)), (b if tight_b else b + 0.12)
     subprocess.run(['ffmpeg', '-y', '-hide_banner', '-loglevel', 'error', '-ss', f'{a:.3f}', '-to', f'{b:.3f}', '-i', str(path),
                     '-af', f'afade=t=in:d=0.01,afade=t=out:st={b - a - 0.03:.3f}:d=0.03', '-ac', '1', '-b:a', '96k', str(out)], check=True)
 
@@ -87,12 +126,17 @@ def main():
                 cut(SRC / f'{track}.mp3', a, b, OUT / f'{toned(c, v, mark)}.mp3')
                 done.add(toned(c, v, mark))
     for track, (count, rows) in HIGH_ROWS.items():
-        segs = segments(SRC / f'{track}.mp3')
+        split = SPLIT.get(track, [])
+        segs = segments(SRC / f'{track}.mp3', SILENCE.get(track, 0.3), split)
         assert len(segs) == count, f'{track}: {len(segs)} segments, expected {count}'
+        # segment indices (after splitting) whose start / end is a split point, so padding would bleed into the neighbour
+        shifted = [i + k for k, i in enumerate(sorted(split))]
         for low, c, v in rows:
             for k, mark in enumerate('่้'):
-                a, b = segs[low + k]
-                cut(SRC / f'{track}.mp3', a, b, OUT / f'{toned(c, v, mark)}.mp3')
+                j = low + k
+                a, b = segs[j]
+                cut(SRC / f'{track}.mp3', a, b, OUT / f'{toned(c, v, mark)}.mp3',
+                    tight_a=(j - 1) in shifted, tight_b=j in shifted)
                 done.add(toned(c, v, mark))
     print(f'{len(done)} toned clips -> {OUT}')
 
