@@ -1,9 +1,9 @@
-import { COMBO_CONSONANTS, allBoard, wordAudio } from "../data/combos.js";
+import { COMBO_CONSONANTS, wordAudio } from "../data/combos.js";
+import { BOARD, wordTones } from "./word-tones.js";
 import { WORDS } from "../data/words.js";
 import { playFile } from "./audio.js";
 import { startQuick, stopQuick, stuckCount } from "./quick.js";
 
-const BOARD = new Map(allBoard().map(x => [x.syl, x]));
 let current = "all";
 let hide = "none"; // none | zh | th
 
@@ -80,6 +80,7 @@ function card(w) {
     parts.appendChild(chip);
   });
 
+  parts.insertAdjacentHTML("beforeend", wordTones(w.syllables));
   el.append(head, zh, parts);
   return el;
 }

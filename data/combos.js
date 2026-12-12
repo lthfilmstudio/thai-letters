@@ -216,7 +216,7 @@ export function comboRow(c) {
     const tone = dead ? (con.low ? "~" : "ˇ") : con.high ? "ˊ" : "";
     // ฐ 跟 ถ 同音、ศ ษ 跟 ส 同音，共用同一個單字
     const carrier = CARRIER_WORDS[syl.replace("ฐ", "ถ").replace(/[ศษ]/, "ส")];
-    return { syl, c, v, roma: con.roma + roma + tone, audio: null,
+    return { syl, c, v, tone, roma: con.roma + roma + tone, audio: null,
              zh: COMBO_WORDS[syl] || "", carrier };
   });
 }
@@ -309,10 +309,11 @@ export function tonedRow(c, m) {
   const book = TONE_BOOK_VOWELS[c] || MID_BOOK_VOWELS;
   return TONE_VOWELS.map(v => {
     const syl = toned(c, v, m);
-    const roma = con.roma + COMBO_VOWELS.find(x => x.v === v).roma + (con.low ? LOW_TONE_SIGN[m] : mark.sign);
+    const tone = con.low ? LOW_TONE_SIGN[m] : mark.sign;
+    const roma = con.roma + COMBO_VOWELS.find(x => x.v === v).roma + tone;
     const ai = c === "บ" ? (v === "ไ◌" ? "ใ◌" : v) : (v === "ใ◌" ? "ไ◌" : v);
     const audio = book.includes(v) ? "book/tone/" + toned(c, ai, m) + ".mp3" : null;
-    return { syl, c, v, mark: m, roma, audio, zh: TONED_WORDS[syl] || "" };
+    return { syl, c, v, mark: m, tone, roma, audio, zh: TONED_WORDS[syl] || "" };
   });
 }
 

@@ -4,7 +4,8 @@
 // 單字分頁也能快讀：只看整個單字，聽答案（整詞音檔）後才顯示拼音與中文。
 // 跨日續練：卡住的音節／單字記在這台裝置（localStorage），下次可以先練「上次卡住的」；
 // 要隔天以後答「直接念出」才從清單拿掉，當天答對不算記住。
-import { COMBO_CONSONANTS, COMBO_VOWELS, comboRow, allCombos, allBoard, wordAudio } from "../data/combos.js";
+import { COMBO_CONSONANTS, COMBO_VOWELS, comboRow, allCombos, wordAudio } from "../data/combos.js";
+import { BOARD, wordTones } from "./word-tones.js";
 import { WORDS } from "../data/words.js";
 import { playFile, stopSpeaking } from "./audio.js";
 
@@ -17,7 +18,6 @@ const RATINGS = [
 
 let panel, host, back, title, items, index, counts, stuck, revealed, failed, playing;
 const HOSTS = { combo: ["quick", "combo-board", "回拼字盤"], word: ["quick-words", "words-board", "回單字"] };
-const BOARD = new Map(allBoard().map(x => [x.syl, x]));
 const wordItem = w => ({ syl: w.th, audio: wordAudio(w), word: w });
 
 const STORE = "thai-letters-stuck-v1";
@@ -142,6 +142,7 @@ function renderActions() {
   answer.innerHTML = item.word
     ? `<span class="quick-roma">${item.word.syllables.map(s => BOARD.get(s).roma).join(" ")}</span><span class="quick-parts">${item.word.syllables.join(" ・ ")}</span><span class="quick-zh">${item.word.zh}</span>`
     : `<span class="quick-roma">${item.roma}</span><span class="quick-parts">${item.c} ＋ ${item.v}</span>`;
+  if (item.word) answer.insertAdjacentHTML("beforeend", wordTones(item.word.syllables));
   if (failed) {
     actions.innerHTML = `<p class="quick-error">音檔播不出來（可能是網路斷了或登入過期）</p>
       <div class="quick-row"><button class="quick-sub" data-act="retry">重試</button><button class="quick-sub" data-act="skip">跳過</button></div>`;

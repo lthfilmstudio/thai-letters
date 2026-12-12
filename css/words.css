@@ -95,6 +95,19 @@
 .wp-plus { font-size: 13px; color: var(--text-mute); }
 .wp-roma { font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--gold); margin-left: 4px; }
 
+.word-tones {
+  width: 100%;
+  text-align: left;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--text-dim);
+}
+.word-tones summary { cursor: pointer; padding: 5px 0; }
+.word-tones strong { color: var(--gold); font-weight: 500; }
+.word-tones summary strong { margin-left: 6px; }
+.word-tones [lang="th"] { font: 20px/1.5 "Sarabun", sans-serif; color: var(--text); }
+.word-tones div { padding: 4px 0; border-top: 1px solid var(--border); }
+
 @media (max-width: 760px) {
   .words-list { grid-template-columns: 1fr; }
   .word-th { font-size: 34px; }
