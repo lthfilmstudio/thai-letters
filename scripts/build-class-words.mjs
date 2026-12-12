@@ -49,7 +49,9 @@ for (const lesson of data.lessons) {
     if (!syllables || leadingHo(syllables)) continue;
     seen.add(th);
     if (syllables.length === 1) {
-      if (!board.get(th).audio || board.get(th).carrier) { noAudio.push(th); continue; }
+      // 拼字盤不加符號的格子 2026-12-10 起不出聲，單音節詞改用 audio/aom/<詞>.mp3（js 的 wordAudio 也是這樣播）
+      const cell = board.get(th);
+      if (cell.carrier || !(cell.audio || await exists(new URL(`audio/aom/${th}.mp3`, root)))) { noAudio.push(th); continue; }
     } else {
       const target = new URL(`audio/aom/${th}.mp3`, root);
       if (!(await exists(target))) {
