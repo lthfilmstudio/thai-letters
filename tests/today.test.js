@@ -8,8 +8,8 @@ import {
 // deterministic rng so a failure reproduces
 const rng = (seed = 1) => () => (seed = (seed * 1664525 + 1013904223) % 4294967296) / 4294967296;
 
-test('54 letters (2026-12-08 ช ซ), lookalike table only names letters on the board', () => {
-  assert.equal(LETTERS.length, 54);
+test('58 letters (2026-12-15 ล พ ฟ ค), lookalike table only names letters on the board', () => {
+  assert.equal(LETTERS.length, 58);
   for (const pair of LOOKALIKE) for (const l of pair) assert.ok(LETTERS.includes(l), l);
 });
 
@@ -96,11 +96,11 @@ test('letters missed yesterday open the next round', () => {
 
 test('lit letters are mixed in but never crowd out the unlit ones; all lit still gives a full round', () => {
   const s = emptyState();
-  for (const l of LETTERS.slice(0, 45)) s.letters[l] = { ok: ['2026-11-01', '2026-11-02'], miss: null };
+  for (const l of LETTERS.slice(0, LETTERS.length - 9)) s.letters[l] = { ok: ['2026-11-01', '2026-11-02'], miss: null };
   for (let seed = 1; seed <= 100; seed++) {
     const round = buildRound(s, '2026-11-13', rng(seed));
     assert.equal(round.length, ROUND_SIZE);
-    const unlit = LETTERS.slice(45);
+    const unlit = LETTERS.slice(LETTERS.length - 9);
     for (const l of unlit) assert.ok(round.some(q => q.focus === l), l + ' is asked');
   }
   for (const l of LETTERS) s.letters[l] = { ok: ['2026-11-01', '2026-11-02'], miss: null };

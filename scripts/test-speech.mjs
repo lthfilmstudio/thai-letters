@@ -14,19 +14,20 @@ for (const { c } of items) {
 assert.equal(Object.keys(SPEECH).length, items.length, 'no audio for unknown items');
 const { allCombos, COMBO_WORDS, allTonedCombos, allBoard, wordAudio } = await load('data/combos.js');
 const combos = allCombos();
-assert.equal(new Set(combos.map(x => x.syl)).size, 728, '26 consonants x 28 vowels, all distinct (2026-12-08 ช ซ)');
+assert.equal(new Set(combos.map(x => x.syl)).size, 840, '30 consonants x 28 vowels, all distinct (2026-12-15 ล พ ฟ ค)');
 for (const { syl, audio } of combos) { assert.ok(!syl.includes('◌'), syl + ' is fully built'); if (audio) needed.add(audio); }
 assert.ok(combos.every(x => !x.audio), 'plain board is silent (2026-12-10)');
 for (const w of Object.keys(COMBO_WORDS)) assert.ok(combos.some(x => x.syl === w), w + ' is on the board');
 // 聲調（2026-11-17、11-24 課）：ก จ ด ต บ ป อ × 16 個母音 × 4 個符號；課本 CD 有的 9 個母音有音檔，其他不出聲
 // 2026-12-01 課：高字音 ข ฉ ถ ฝ ห × 16 個母音 × ◌่ ◌้；◌ัว 加入聲調母音（課本沒有，不出聲）
 // 2026-12-08 課：高字音 ผ ส、低字音 ม ย ช ซ × 16 個母音 × ◌่ ◌้（低字音 ◌่ 念 ˋ、◌้ 念 ~）
+// 2026-12-15 課：低字音 ง ล พ ฟ น ว ค × 16 個母音 × ◌่ ◌้
 const toned = allTonedCombos();
-assert.equal(new Set(toned.map(x => x.syl)).size, 7 * 16 * 4 + 11 * 16 * 2, 'mid x4 marks + high/low x2 marks, all distinct');
-for (const x of toned.filter(x => 'ขฉถฝหผสมยชซ'.includes(x.c))) assert.ok('่้'.includes(x.mark), x.syl + ': high and low consonants take only ่ ้');
-for (const x of toned.filter(x => 'มยชซ'.includes(x.c))) assert.ok(x.roma.endsWith(x.mark === '่' ? 'ˋ' : '~'), x.syl + ': low ่ is ˋ, ้ is ~');
+assert.equal(new Set(toned.map(x => x.syl)).size, 7 * 16 * 4 + 18 * 16 * 2, 'mid x4 marks + high/low x2 marks, all distinct');
+for (const x of toned.filter(x => 'ขฉถฝหผสมยชซงลพฟนวค'.includes(x.c))) assert.ok('่้'.includes(x.mark), x.syl + ': high and low consonants take only ่ ้');
+for (const x of toned.filter(x => 'มยชซงลพฟนวค'.includes(x.c))) assert.ok(x.roma.endsWith(x.mark === '่' ? 'ˋ' : '~'), x.syl + ': low ่ is ˋ, ้ is ~');
 const midSilent = ['◌ู', 'แ◌', '◌ือ', 'เ◌อ', 'เ◌ือ', 'เ◌ีย', '◌ัว'];
-const highBook = { ข: 9, ฝ: 10, ถ: 11, ฉ: 11, ห: 11, ผ: 12, ส: 12, ม: 14, ย: 15, ช: 15, ซ: 15 };
+const highBook = { ข: 9, ฝ: 10, ถ: 11, ฉ: 11, ห: 11, ผ: 12, ส: 12, ม: 14, ย: 15, ช: 15, ซ: 15, ง: 15, ล: 15, พ: 15, ฟ: 15, น: 4, ว: 11, ค: 13 };
 for (const { syl, c, v, audio } of toned) {
   if (!(c in highBook) && midSilent.includes(v)) { assert.equal(audio, null, syl + ' has no book clip'); continue; }
   if (!audio) continue;
