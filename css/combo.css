@@ -202,3 +202,20 @@
   .tone-table th, .tone-table td { padding: 4px; font-size: 12px; }
   .tone-table td { font-size: 15px; }
 }
+
+/* 四列選擇的字放大兩倍（2026-12-22） */
+.combo-pick-btn { font-size: 30px; line-height: 1.4; }
+.combo-pick-btn [lang="th"] { font-size: 40px; line-height: 1.6; }
+.combo-pick-btn::after { font-size: 22px; }
+#combo-consonants .combo-con { font-size: 40px; line-height: 1.6; width: auto; min-width: 76px; padding: 2px 10px; }
+#combo-consonants .words-all { font-size: 28px; }
+.combo-tones .words-hide-label, .combo-tones .words-hide-btn { font-size: 28px; }
+.combo-tones .tone-btn { min-width: 76px; line-height: 1.6; }
+@media (max-width: 760px) {
+  .combo-pick-btn { font-size: 20px; padding: 6px 2px; white-space: nowrap; }
+  .combo-pick-btn [lang="th"] { font-size: 34px; }
+  .combo-pick-btn::after { font-size: 14px; }
+  #combo-consonants .combo-con { min-width: calc((100% - 24px) / 4); padding: 2px 4px; }
+  .combo-tones .words-hide-btn { padding: 4px 12px; }
+  .combo-tones .tone-btn { min-width: 60px; }
+}
