@@ -1,10 +1,10 @@
 // 看字快讀：只看組好的泰文音節，自己先念，再按「看答案」核對拼音、自評（音節不出聲，2026-12-10 起）。
-// 題庫是拼字盤上不加符號的音節。
+// 題庫是拼字盤上不加符號的音節；拼字盤選了尾音時，「這排」改考那一排有尾音的（跟著選的調號）。
 // 卡住的（想了一下／還不會）在整輪結束後一起再練。
 // 單字分頁也能快讀：只看整個單字，聽答案（整詞音檔）後才顯示拼音與中文。
 // 跨日續練：卡住的音節／單字記在這台裝置（localStorage），下次可以先練「上次卡住的」；
 // 要隔天以後答「直接念出」才從清單拿掉，當天答對不算記住。
-import { COMBO_CONSONANTS, COMBO_VOWELS, comboRow, allCombos, wordAudio } from "../data/combos.js";
+import { COMBO_CONSONANTS, COMBO_VOWELS, comboRow, allCombos, FINAL_FORMS, finalRow, wordAudio } from "../data/combos.js";
 import { BOARD, wordTones } from "./word-tones.js";
 import { WORDS } from "../data/words.js";
 import { playFile, stopSpeaking } from "./audio.js";
@@ -72,7 +72,7 @@ export function openToneQuiz(which) {
 }
 
 // kind：row／row-shuffle／mix／stuck（拼字盤）、words／words-stuck（單字；consonant 是單字頁的篩選）
-export function startQuick(kind, consonant, onExit) {
+export function startQuick(kind, consonant, onExit, final = "", mark = "") {
   back = onExit;
   show(kind.startsWith("words") ? "word" : "combo");
   if (kind === "mix") return renderSetup();
@@ -81,8 +81,8 @@ export function startQuick(kind, consonant, onExit) {
     const pool = WORDS.filter(w => consonant === "all" || w.syllables.some(s => BOARD.get(s).c === consonant));
     return beginRound(shuffle(pool).slice(0, MIX_SIZE).map(wordItem), "單字快讀");
   }
-  const row = comboRow(consonant);
-  beginRound(kind === "row" ? row : shuffle(row), consonant + " 這排・" + (kind === "row" ? "照順序" : "打亂"));
+  const row = final ? finalRow(consonant, final, mark) : comboRow(consonant);
+  beginRound(kind === "row" ? row : shuffle(row), consonant + (final ? "＋" + final : "") + " 這排・" + (kind === "row" ? "照順序" : "打亂"));
 }
 
 function renderSetup() {
@@ -136,6 +136,12 @@ function renderQuestion() {
   renderActions();
 }
 
+// 拆法：子音 ＋ 母音（◌ะ 加尾音會變形）＋ 尾音 ＋ 調號
+function partsText({ c, v, final, mark }) {
+  const vowel = final && FINAL_FORMS[v] ? `${v}→${FINAL_FORMS[v]}` : v;
+  return [c, vowel, final, final && mark && "◌" + mark].filter(Boolean).join(" ＋ ");
+}
+
 function renderActions() {
   const item = items[index];
   const answer = panel.querySelector(".quick-answer"), actions = panel.querySelector(".quick-actions");
@@ -148,8 +154,8 @@ function renderActions() {
   }
   answer.innerHTML = item.word
     ? `<span class="quick-roma">${item.word.syllables.map(s => BOARD.get(s).roma).join(" ")}</span><span class="quick-parts">${item.word.syllables.join(" ・ ")}</span><span class="quick-zh">${item.word.zh}</span>`
-    : `<span class="quick-roma">${item.roma}</span><span class="quick-parts">${item.c} ＋ ${item.v}</span>`;
-  if (item.word) answer.appendChild(wordTones(item.word.syllables));
+    : `<span class="quick-roma">${item.roma}</span><span class="quick-parts">${partsText(item)}</span>`;
+  if (item.word || item.final) answer.appendChild(wordTones(item.word ? item.word.syllables : [item.syl]));
   if (failed) {
     actions.innerHTML = `<p class="quick-error">音檔播不出來（可能是網路斷了或登入過期）</p>
       <div class="quick-row"><button class="quick-sub" data-act="retry">重試</button><button class="quick-sub" data-act="skip">跳過</button></div>`;

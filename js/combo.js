@@ -36,7 +36,8 @@ export function renderCombo() {
     btn.onclick = () => { hideRoma = btn.dataset.roma === "hide"; renderCombo(); };
   });
   document.querySelectorAll(".quick-btn").forEach(btn => {
-    btn.onclick = () => startQuick(btn.dataset.quick, current, renderCombo);
+    btn.onclick = () => startQuick(btn.dataset.quick, current, renderCombo, final, mark);
+    if (btn.dataset.quick.startsWith("row")) btn.textContent = `這排${final ? "＋" + final : ""}${btn.dataset.quick === "row" ? "照順序" : "打亂"}`;
     if (btn.dataset.quick === "stuck") {
       const n = stuckCount("combo");
       btn.hidden = !n;
