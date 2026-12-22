@@ -92,10 +92,15 @@
 .combo-tools .words-hide { margin: 0 0 16px; flex-wrap: wrap; }
 .combo-grid.hide-roma .combo-roma { visibility: hidden; }
 
+/* 尾音（2026-12-22）：上排小字是沒加尾音的樣子 */
+.combo-before { font-family: "Sarabun", sans-serif; font-size: 20px; line-height: 1.6; color: var(--text-mute); }
+.combo-before .combo-roma { font-size: 12px; color: var(--text-mute); }
+.combo-final, .wp-f { color: var(--tone-mid); }
+
 /* 聲調（2026-11-17） */
 .combo-tones { margin: -4px 0 16px; flex-wrap: wrap; align-items: center; }
-/* Sarabun 的 ◌ 加聲調符號會變方框，符號改用 Noto Sans Thai */
-.words-hide-btn.tone-btn, .tone-table td.tone-mark, .tone-hint, .tone-guide p, .tone-guide ul { font-family: "Noto Sans Thai", "Noto Sans TC", sans-serif; }
+/* Sarabun 的 ◌ 加聲調符號會變方框，符號改用 Noto Sans Thai；要用有圈的 Looped，無圈的 น 小字看起來像英文 u */
+.tone-table th, .words-hide-btn.tone-btn, .tone-table td.tone-mark, .tone-hint, .tone-guide p, .tone-guide ul { font-family: "Noto Sans Thai Looped", "Noto Sans Thai", "Noto Sans TC", sans-serif; }
 .tone-btn { min-width: 44px; }
 .tone-btn:disabled { opacity: 0.35; cursor: default; }
 .tone-hint { flex-basis: 100%; font-size: 14px; line-height: 1.65; color: var(--text-dim); }

@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#0F1814" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans+Thai:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500&family=Sarabun:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans+Thai:wght@400;500;600;700&family=Noto+Sans+Thai+Looped:wght@400;500&family=Noto+Sans+TC:wght@400;500&family=Sarabun:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="./css/tokens.css" />
 <link rel="stylesheet" href="./css/base.css" />
 <link rel="stylesheet" href="./css/browse.css" />
@@ -85,6 +85,7 @@
           <button class="words-hide-btn tone-start" data-quiz="combo">看字猜聲調・混合 10 題</button>
         </div>
       </div>
+      <div class="words-hide combo-tones" id="combo-finals"></div>
       <div class="words-hide combo-tones" id="combo-tones"></div>
       <div class="combo-grid" id="combo-grid"></div>
       <div class="combo-word" id="combo-word"></div>
@@ -92,10 +93,11 @@
         <summary>聲調怎麼看</summary>
         <p>泰文有 4 個調號、5 個聲調。調號是寫在字上的符號，聲調是實際念出來的音。</p>
         <p><strong data-mark="่"></strong>「加一」指老師的聲調編號。例如 สี่ 念一聲，ซี่ 念二聲。中字音還能加 ◌๊ 念三聲、◌๋ 念四聲。</p>
-        <p><strong data-mark=""></strong>下面只看拼字盤目前的單子音拼法。</p>
+        <p><strong data-mark=""></strong>下面看拼字盤目前教過的拼法。</p>
         <ul>
           <li>長母音和 ไ◌、ใ◌、เ◌า、◌ำ 都算活音節。高字音念四聲，其餘念平聲。</li>
-          <li>這裡的死音節都是短母音。低字音念三聲，其餘念一聲。</li>
+          <li>死音節是短母音，後面沒有尾音。低字音念三聲，其餘念一聲。</li>
+          <li>清尾音目前教了 น。短母音加了清尾音就變活音節，聲調跟長母音一樣：ติ 念一聲，ติน 念平聲。有調號時照調號念。</li>
         </ul>
         <p><strong>以中字音 ก 配長母音 ◌า 為例</strong>，點例字聽發音。中文僅供近似記憶，泰語三聲是高調，照原來的母音長度念。</p>
         <table class="tone-table">
@@ -106,15 +108,18 @@
           <tr><td>三聲</td><td class="tone-mark">◌๊</td><td>ไม้ตรี</td><td>—</td><td><button class="tone-ex" data-audio="book/tone/ก๊า.mp3">ก๊า gā~</button></td></tr>
           <tr><td>四聲</td><td class="tone-mark">◌๋</td><td>ไม้จัตวา</td><td>二聲 ˊ</td><td><button class="tone-ex" data-audio="book/tone/ก๋า.mp3">ก๋า gāˊ</button></td></tr>
         </table>
-        <p>換子音比較看看。下表依實際聲調排列，長母音用 ◌า，短母音用 ◌ะ。</p>
+        <p>換子音比較看看。下表依實際聲調排列，長母音用 ◌า，短母音用 ◌ะ，加尾音 น 時 ◌ะ 改寫成 ◌ั。</p>
         <table class="tone-table">
           <tr><th></th><th>平聲</th><th>一聲</th><th>二聲</th><th>三聲</th><th>四聲</th></tr>
           <tr><th>中字音＋長母音</th><td>กา</td><td>ก่า</td><td>ก้า</td><td>ก๊า</td><td>ก๋า</td></tr>
           <tr><th>中字音＋短母音</th><td></td><td>กะ</td><td></td><td></td><td></td></tr>
+          <tr><th>中字音＋短母音＋น</th><td>กัน</td><td>กั่น</td><td>กั้น</td><td>กั๊น</td><td>กั๋น</td></tr>
           <tr><th>高字音＋長母音</th><td></td><td>ข่า</td><td>ข้า</td><td></td><td>ขา</td></tr>
           <tr><th>高字音＋短母音</th><td></td><td>ขะ</td><td></td><td></td><td></td></tr>
+          <tr><th>高字音＋短母音＋น</th><td></td><td>ขั่น</td><td>ขั้น</td><td></td><td>ขัน</td></tr>
           <tr><th>低字音＋長母音</th><td>มา</td><td></td><td>ม่า</td><td>ม้า</td><td></td></tr>
           <tr><th>低字音＋短母音</th><td></td><td></td><td></td><td>มะ</td><td></td></tr>
+          <tr><th>低字音＋短母音＋น</th><td>มัน</td><td></td><td>มั่น</td><td>มั้น</td><td></td></tr>
         </table>
       </details>
     </div>

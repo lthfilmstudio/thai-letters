@@ -1,7 +1,8 @@
 import { WORDS } from "../data/words.js";
+import { CLASS_WORDS } from "../data/class-words.js";
 import { wordAudio } from "../data/combos.js";
 import { playFile, stopSpeaking } from "./audio.js";
-import { BOARD, labels, toneExplanation } from "./word-tones.js";
+import { BOARD, isDead, labels, toneExplanation } from "./word-tones.js";
 
 const tones = [...labels.keys()];
 
@@ -14,15 +15,31 @@ function shuffle(items) {
   return result;
 }
 
-// 每聲兩題，能搭配時各出一題有調號、一題無調號。
+// 尾音對照題：同子音同短母音，差一個清尾音，聲調就不一樣（กะ／กัน）。兩個都要有音檔；
+// 課本念的音節（จัน ปัน）不一定是常用字，沒有中文就標明只練念法。
+export const FINAL_PAIRS = WORDS.filter(w => w.syllables.length === 1 && !BOARD.get(w.th).mark && isDead(BOARD.get(w.th)))
+  .flatMap(bare => {
+    const b = BOARD.get(bare.th);
+    return [...BOARD.values()].filter(x => x.final && !x.mark && x.c === b.c && x.v === b.v).map(x =>
+      WORDS.find(w => w.th === x.syl) || CLASS_WORDS.find(w => w.th === x.syl) ||
+      (x.audio && { th: x.syl, syllables: [x.syl], zh: "（只練念法）" }))
+      .filter(Boolean).map(live => [bare, live]);
+  });
+
+// 每聲兩題，能搭配時各出一題有調號、一題無調號；其中兩題是連著出的尾音對照題。
 export function toneRound() {
   const pool = shuffle(WORDS.filter(w => w.syllables.length === 1));
-  return shuffle(tones.flatMap(tone => {
-    const words = pool.filter(w => BOARD.get(w.th).tone === tone);
+  const pair = shuffle(shuffle(FINAL_PAIRS)[0]);
+  const rest = shuffle(tones.flatMap(tone => {
+    const fixed = pair.find(w => BOARD.get(w.th).tone === tone);
+    const words = pool.filter(w => BOARD.get(w.th).tone === tone && !pair.includes(w));
+    if (fixed) return [words.find(w => BOARD.get(w.th).mark) || words[0]];
     const first = words[0];
     const other = words.find(w => !!BOARD.get(w.th).mark !== !!BOARD.get(first.th).mark);
     return [first, other || words[1]];
   }));
+  rest.splice(Math.floor(Math.random() * (rest.length + 1)), 0, ...pair);
+  return rest;
 }
 
 export function startToneQuiz(panel, onExit) {

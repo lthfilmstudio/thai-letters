@@ -1,4 +1,4 @@
-import { COMBO_CONSONANTS, wordAudio } from "../data/combos.js";
+import { COMBO_CONSONANTS, FINAL_FORMS, wordAudio } from "../data/combos.js";
 import { BOARD, wordTones } from "./word-tones.js";
 import { WORDS } from "../data/words.js";
 import { playFile } from "./audio.js";
@@ -67,7 +67,7 @@ function card(w) {
   head.className = "word-head";
   head.append(th);
 
-  // 拆字：每個音節 = 子音 + 母音，只有課本 CD 有念的格子點了會出聲；遮泰文時一起遮，翻開泰文才出現
+  // 拆字：每個音節 = 子音 + 母音（+ 尾音），只有課本 CD 有念的格子點了會出聲；遮泰文時一起遮，翻開泰文才出現
   const parts = document.createElement("div");
   parts.className = "word-parts" + (hide === "th" ? " covered" : "");
   w.syllables.forEach(s => {
@@ -75,7 +75,9 @@ function card(w) {
     const chip = document.createElement("button");
     chip.className = "word-part";
     const mark = b.mark ? `<span class="wp-plus">+</span><span class="wp-mark">◌${b.mark}</span>` : "";
-    chip.innerHTML = `<span class="wp-c">${b.c}</span><span class="wp-plus">+</span><span class="wp-v">${b.v}</span>${mark}<span class="wp-roma">${b.roma}</span>`;
+    const vowel = b.final && FINAL_FORMS[b.v] ? `${b.v}→${FINAL_FORMS[b.v]}` : b.v;
+    const final = b.final ? `<span class="wp-plus">+</span><span class="wp-f">${b.final}</span>` : "";
+    chip.innerHTML = `<span class="wp-c">${b.c}</span><span class="wp-plus">+</span><span class="wp-v">${vowel}</span>${final}${mark}<span class="wp-roma">${b.roma}</span>`;
     if (b.audio) chip.onclick = () => playFile(b.audio);
     else chip.disabled = true;
     parts.appendChild(chip);

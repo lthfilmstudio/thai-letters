@@ -89,7 +89,7 @@
 .word-part:hover { border-color: var(--gold-dim); }
 .word-part:disabled { cursor: default; }
 .word-part:disabled:hover { border-color: var(--border); }
-.wp-c, .wp-v { font-family: "Sarabun", sans-serif; font-size: 22px; line-height: 1.5; }
+.wp-c, .wp-v, .wp-f { font-family: "Sarabun", sans-serif; font-size: 22px; line-height: 1.5; }
 .wp-c { color: var(--tone-high); }
 .wp-v { font-family: "Noto Sans Thai", sans-serif; color: var(--tone-low); }
 .wp-plus { font-size: 13px; color: var(--text-mute); }
@@ -108,7 +108,7 @@
 .word-tones [lang="th"] { font: 20px/1.5 "Sarabun", sans-serif; color: var(--text); }
 .tone-start { color: var(--gold); border-color: var(--gold-dim); }
 .tone-step { padding: 10px 0 6px; border-top: 1px solid var(--border); }
-.tone-step p { font-family: "Noto Sans Thai", "Noto Sans TC", sans-serif; color: var(--text); margin: 3px 0 8px; }
+.tone-step p { font-family: "Noto Sans Thai Looped", "Noto Sans Thai", "Noto Sans TC", sans-serif; color: var(--text); margin: 3px 0 8px; }
 .wp-mark, .tone-step .tone-symbol { font: 20px "Noto Sans Thai", sans-serif; color: var(--text); }
 .tone-step strong { white-space: nowrap; }
 .tone-listen { font-size: 13px; margin-bottom: 5px; }

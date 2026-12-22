@@ -88,7 +88,20 @@ HIGH_ROWS.update({
     '109': (162, [(5 + 6 * i, 'ค', v) for i, v in enumerate(LOW_AI)]
                  + [(27 + 4 * i, 'ค', v) for i, v in enumerate(['◌ัว', '◌ี', 'เ◌ีย', 'เ◌ือ', 'เ◌', 'แ◌', '◌ู', '◌อ', 'โ◌'])]),
 })
-SILENCE = {'061': 0.15, '075': 0.15, '080': 0.15, '083': 0.15, '087': 0.15, '091': 0.15, '095': 0.15, '102': 0.15,
+# 2026-12-22 class (Lesson 27 ร = 114, ท = 119): table 1 interleaves -าย -าว -าม rows like 102 and 109.
+HIGH_ROWS.update({
+    '114': (64, [(4 + 6 * i, 'ร', v) for i, v in enumerate(LOW_AI)]
+                + [(26 + 4 * i, 'ร', v) for i, v in enumerate(['◌ี', 'เ◌ีย', 'เ◌ือ', 'เ◌', 'แ◌', '◌ู', '◌อ', 'โ◌', 'เ◌อ', '◌ัว'])]),
+    '119': (65, [(5 + 6 * i, 'ท', v) for i, v in enumerate(LOW_AI)]
+                + [(27 + 4 * i, 'ท', v) for i, v in enumerate(['◌ี', 'เ◌ีย', 'เ◌ือ', '◌ู', 'เ◌', 'แ◌', '◌อ', 'โ◌', 'เ◌อ', '◌ัว'])]),
+})
+# Same class, final น (Lessons 3 and 4, table 3): rows of five clips, plain then ่ ้ ๊ ๋, all five kept.
+# ◌ะ is written ◌ั before a final. Output: audio/book/final/. Pitch matches the row pattern of ROWS on all 40 clips.
+FINAL_ROWS = {
+    '011': (85, [(64, 'จ', '◌ั'), (69, 'ก', '◌ิ'), (75, 'จ', '◌า'), (80, 'ต', '◌ี')]),
+    '014': (81, [(60, 'ป', '◌ั'), (65, 'ป', '◌ิ'), (71, 'ป', '◌า'), (76, 'ป', '◌ี')]),
+}
+SILENCE = {'114': 0.15, '119': 0.15, '061': 0.15, '075': 0.15, '080': 0.15, '083': 0.15, '087': 0.15, '091': 0.15, '095': 0.15, '102': 0.15,
            '109': 0.15}
 # segment index -> number of syllables it holds (2 if given as a plain list)
 SPLIT = {'061': [17, 20, 23, 26, 29], '080': [5], '083': [51], '087': [5], '095': [11, 14], '102': {4: 3, 5: 2},
@@ -173,6 +186,17 @@ def main():
                     tight_a=j in joined, tight_b=(j + 1) in joined)
                 done.add(toned(c, v, mark))
     print(f'{len(done)} toned clips -> {OUT}')
+    final_out = OUT.parent / 'final'
+    final_out.mkdir(exist_ok=True)
+    n = 0
+    for track, (count, rows) in FINAL_ROWS.items():
+        segs = segments(SRC / f'{track}.mp3')
+        assert len(segs) == count, f'{track}: {len(segs)} segments, expected {count}'
+        for first, c, v in rows:
+            for k, mark in enumerate(('',) + tuple(MARKS)):
+                cut(SRC / f'{track}.mp3', *segs[first + k], final_out / f'{toned(c, v, mark)}น.mp3')
+                n += 1
+    print(f'{n} final clips -> {final_out}')
 
 
 if __name__ == '__main__':

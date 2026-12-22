@@ -2,19 +2,34 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { WORDS } from "../data/words.js";
 import { BOARD, labels } from "../js/word-tones.js";
-import { toneRound, startToneQuiz } from "../js/tone-quiz.js";
+import { CLASS_WORDS } from "../data/class-words.js";
+import { allBoard } from "../data/combos.js";
+import { FINAL_PAIRS, toneRound, startToneQuiz } from "../js/tone-quiz.js";
 
 test("十個相異單音節單字，每聲兩題，混合有無調號", () => {
+  const known = [...WORDS, ...CLASS_WORDS];
   for (let i = 0; i < 50; i++) {
     const words = toneRound();
     assert.equal(words.length, 10);
     assert.equal(new Set(words.map(w => w.th)).size, 10);
-    assert.ok(words.every(w => WORDS.includes(w) && w.syllables.length === 1));
+    assert.ok(words.every(w => (known.includes(w) || allBoard().some(b => b.syl === w.th && b.final && b.audio)) && w.syllables.length === 1));
     const parts = words.map(w => BOARD.get(w.th));
     for (const tone of ["", "ˇ", "ˋ", "~", "ˊ"]) {
       assert.equal(parts.filter(b => b.tone === tone).length, 2);
     }
     assert.equal(parts.filter(b => b.mark).length, 5);
+    // 每輪有一組連著出的尾音對照題
+    assert.ok(words.some((w, i) => i && FINAL_PAIRS.some(p => p.includes(w) && p.includes(words[i - 1]))));
+  }
+});
+
+test("尾音對照題：只差一個清尾音，聲調不同", () => {
+  assert.ok(FINAL_PAIRS.length >= 3);
+  for (const [bare, live] of FINAL_PAIRS) {
+    const [a, b] = [bare, live].map(w => BOARD.get(w.th));
+    assert.deepEqual([a.c, a.v, a.mark, a.final], [b.c, b.v, b.mark, undefined], bare.th);
+    assert.equal(b.final, "น");
+    assert.notEqual(a.tone, b.tone, bare.th + live.th);
   }
 });
 

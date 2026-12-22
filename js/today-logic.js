@@ -2,7 +2,7 @@
 // 紀錄記在字母上（24 子音＋28 母音），不記在拼字盤 672 格上：
 // 每個字母存「答對過的日期」與「最近一次認錯的日期」，在不同天答對兩次就算亮；認錯就熄掉重來。
 // 出題：認錯過的字母先出，再來是還沒亮的，最後混幾個已經亮的；每題的子音都不一樣。
-import { COMBO_CONSONANTS, COMBO_VOWELS, comboRow, allTonedCombos, toned, wordAudio } from "../data/combos.js";
+import { COMBO_CONSONANTS, COMBO_VOWELS, comboRow, allBoard, finalSyllable, toned, wordAudio } from "../data/combos.js";
 import { WORDS } from "../data/words.js";
 
 export const ROUND_SIZE = 12;
@@ -26,7 +26,7 @@ const lookalikes = letter => LOOKALIKE.filter(p => p.includes(letter)).map(p => 
 const BOARD = new Map();   // "子音|母音" → 拼字盤那一格
 for (const c of CONSONANT_LETTERS) for (const item of comboRow(c)) BOARD.set(c + "|" + item.v, item);
 const cell = (c, v) => BOARD.get(c + "|" + v);
-const BOARD_BY_SYL = new Map([...BOARD.values(), ...allTonedCombos()].map(item => [item.syl, item]));
+const BOARD_BY_SYL = new Map(allBoard().map(item => [item.syl, item]));
 // 聽單字選字用的單字：要有整詞音檔；Aom 單念的單音節字不用（2026-12-10 起音節不出聲，課本 CD 念的可以）
 const LISTEN_WORDS = WORDS.filter(w => !(w.syllables.length === 1 && wordAudio(w).startsWith("aom/")));
 
@@ -95,7 +95,8 @@ function pickWord(letter, kind, usedSyl, usedLetter, rnd) {
   const other = kind === "c" ? "v" : "c";
   const tries = shuffle(LISTEN_WORDS, rnd)
     .flatMap(w => w.syllables.map((s, i) => ({ w, i, cell: BOARD_BY_SYL.get(s) })))
-    .filter(t => t.cell[kind] === letter && !usedLetter.has(t.cell[other]) && !usedSyl.has(t.w.th));
+    .filter(t => t.cell[kind] === letter && !(kind === "v" && t.cell.final) &&   // 有尾音時母音會變形，不拿來考母音
+      !usedLetter.has(t.cell[other]) && !usedSyl.has(t.w.th));
   for (const t of tries) {
     const item = {
       syl: t.w.th, c: t.cell.c, v: t.cell.v, roma: t.cell.roma, audio: wordAudio(t.w), zh: t.w.zh,
@@ -112,8 +113,8 @@ function pickWord(letter, kind, usedSyl, usedLetter, rnd) {
 }
 
 function swapLetter({ w, i, cell }, kind, l) {
-  const { c, v, mark } = cell;
-  const syl = kind === "c" ? (mark ? toned(l, v, mark) : v.replace("◌", l)) : (mark ? toned(c, l, mark) : l.replace("◌", c));
+  const { c, v, mark, final } = cell;
+  const syl = final ? finalSyllable(l, v, mark, final) : kind === "c" ? (mark ? toned(l, v, mark) : v.replace("◌", l)) : (mark ? toned(c, l, mark) : l.replace("◌", c));
   const swapped = BOARD_BY_SYL.get(syl);
   if (!swapped) return null;
   const parts = [...w.syllables];

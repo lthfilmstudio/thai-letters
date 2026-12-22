@@ -1,10 +1,11 @@
 import { allBoard, COMBO_CONSONANTS, COMBO_VOWELS, TONE_MARKS } from "../data/combos.js";
 import { WORDS } from "../data/words.js";
+import { CLASS_WORDS } from "../data/class-words.js";
 
 export const BOARD = new Map(allBoard().map(x => [x.syl, x]));
 export const labels = new Map([["", "平聲"], ...TONE_MARKS.map(t => [t.sign, t.label + " " + t.sign])]);
 const consonants = new Map(COMBO_CONSONANTS.map(c => [c.c, c]));
-const dead = new Set(COMBO_VOWELS.filter(v => v.dead).map(v => v.v));
+const short = new Set(COMBO_VOWELS.filter(v => v.dead).map(v => v.v));
 
 export function groupName(c) {
   const con = consonants.get(c);
@@ -17,10 +18,15 @@ export function mnemonic(mark) {
   return "有 ◌่、◌้，中高照號，低加一。";
 }
 
-function rule({ c, v, mark }) {
+// 短母音沒有尾音才是死音節；加了清尾音就變活音節（2026-12-22 課）
+export const isDead = b => short.has(b.v) && !b.final;
+
+function rule(b) {
+  const { c, v, mark, final } = b;
   const group = groupName(c);
   if (mark) return `${group}＋<span class="tone-symbol">◌${mark}</span>`;
-  const type = dead.has(v) ? "短母音（死音節）"
+  const type = final ? `${short.has(v) ? "短母音" : "長母音"}＋清尾音 <span lang="th">${final}</span>（活音節）`
+    : isDead(b) ? "短母音（死音節）"
     : ["ไ◌", "ใ◌", "เ◌า", "◌ำ"].includes(v) ? "活音節" : "長母音（活音節）";
   return group + "＋" + type + "，無調號";
 }
@@ -31,29 +37,41 @@ for (const w of WORDS) {
   if (w.syllables.length === 1 && w.th === w.syllables[0] && !clips.has(w.th))
     clips.set(w.th, w.audio || "aom/" + w.th + ".mp3");
 }
+for (const w of CLASS_WORDS) {
+  if (w.syllables.length === 1 && BOARD.get(w.th).final && !clips.has(w.th)) clips.set(w.th, "aom/" + w.th + ".mp3");
+}
 const recorded = [...clips.keys()].map(s => BOARD.get(s));
 
+const isShortLive = b => b.final && !b.mark && short.has(b.v);
+
 export function comparison(b) {
+  if (b.final && clips.has(b.syl)) {
+    // 短母音沒有調號：拿掉尾音聲調就變，最值得對著聽；其他的換調號聽
+    const bare = isShortLive(b) && recorded.find(x => !x.final && x.c === b.c && x.v === b.v && !x.mark);
+    const other = bare || recorded.find(x => x.final === b.final && x.c === b.c && x.v === b.v && x.tone !== b.tone);
+    if (other) return [b, other];
+  }
   // 三、四調號只有中字音，固定聲母和母音改聽另一個調號。
   const changeMark = b.mark === "๊" || b.mark === "๋";
-  const other = recorded.find(x => x.v === b.v && x.tone !== b.tone &&
+  const plain = b.final ? [] : recorded.filter(x => !x.final);
+  const other = plain.find(x => x.v === b.v && x.tone !== b.tone &&
     (changeMark ? x.c === b.c && x.mark === (b.mark === "๊" ? "๋" : "๊")
       : x.mark === b.mark && consonants.get(x.c).roma === consonants.get(b.c).roma))
-    || recorded.find(x => !changeMark && x.v === b.v && x.tone !== b.tone && x.mark === b.mark);
+    || plain.find(x => !changeMark && x.v === b.v && x.tone !== b.tone && x.mark === b.mark);
   if (clips.has(b.syl) && other) return [b, other];
   // 缺錄音時，明確標示為另一組例子，保留本題的判調條件。
   const examples = { "่": ["ไก่", "ไข่", "ไม่"], "้": ["ป้า", "ผ้า", "ช้า"], "๊": ["ก๊า", "ก๋า"], "๋": ["ก๋า", "ก๊า"] };
-  const row = examples[b.mark] || (dead.has(b.v) ? ["กะ", "เหาะ", "นะ"] : ["กา", "ขา", "มา"]);
+  const row = examples[b.mark] || (isDead(b) ? ["กะ", "เหาะ", "นะ"] : ["กา", "ขา", "มา"]);
   const choices = row.map(s => BOARD.get(s));
   return [choices.find(x => groupName(x.c) === groupName(b.c)), choices.find(x => x.tone !== b.tone)];
 }
 
 export function toneExplanation(b) {
   const pair = comparison(b);
-  const title = pair[0] !== b ? "同規則例音" : pair[0].mark !== pair[1].mark ? "換調號聽聽" : "換子音聽聽";
+  const title = pair[0] !== b ? "同規則例音" : b.final && !pair[1].final ? "拿掉尾音聽聽" : pair[0].mark !== pair[1].mark ? "換調號聽聽" : "換子音聽聽";
   return `<section class="word-tones tone-step">
     <div><span lang="th">${b.syl}</span>　${rule(b)} → <strong>${labels.get(b.tone)}</strong></div>
-    <p>${mnemonic(b.mark)}${consonants.get(b.c).low && b.mark ? "加一指聲調編號。" : ""}</p>
+    <p>${mnemonic(b.mark)}${consonants.get(b.c).low && b.mark ? "加一指聲調編號。" : ""}${isShortLive(b) ? "短母音加清尾音，變活音。" : ""}</p>
     <div class="tone-listen">${title}</div>
     <div class="tone-pair">${pair.map(x => `<button type="button" data-tone-clip="${clips.get(x.syl)}">
       <span lang="th">${x.syl}</span><span>${groupName(x.c)} · ${labels.get(x.tone)}</span>
