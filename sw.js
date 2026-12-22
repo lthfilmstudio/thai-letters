@@ -1,4 +1,4 @@
-const CACHE = "thai-letters-v79";
+const CACHE = "thai-letters-v80";
 
 const PRECACHE = [
   "./",
@@ -46,8 +46,13 @@ const PRECACHE = [
 
 self.addEventListener("install", e => {
   e.waitUntil(
-    // reload: skip the browser HTTP cache so a new version never pins an old file
-    caches.open(CACHE).then(c => c.addAll(PRECACHE.map(u => new Request(u, { cache: "reload" }))))
+    // reload skips the browser HTTP cache; ?v= skips Cloudflare's edge cache, which can still hand out
+    // the previous file right after a deploy. Stored under the plain URL, so a new version never pins an old file.
+    caches.open(CACHE).then(c => Promise.all(PRECACHE.map(async u => {
+      const res = await fetch(u + "?v=" + CACHE, { cache: "reload" });
+      if (!res.ok) throw new Error(u + " " + res.status);
+      await c.put(u, res);
+    })))
   );
   self.skipWaiting();
 });
