@@ -7,6 +7,8 @@ html, body {
   min-height: 100vh;
   overflow-x: hidden;
 }
+/* html 和 body 都 hidden 會讓 body 變成捲動容器，position: sticky 就失效 */
+body { overflow-x: clip; }
 
 body {
   background:

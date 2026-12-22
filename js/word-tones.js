@@ -66,18 +66,27 @@ export function comparison(b) {
   return [choices.find(x => groupName(x.c) === groupName(b.c)), choices.find(x => x.tone !== b.tone)];
 }
 
+// 為什麼念這一聲：子音類別＋母音長短＋尾音＋調號 → 聲調，再加口訣
+export function toneReason(b) {
+  return `<div><span lang="th">${b.syl}</span>　${rule(b)} → <strong>${labels.get(b.tone)}</strong></div>
+    <p>${mnemonic(b.mark)}${consonants.get(b.c).low && b.mark ? "加一指聲調編號。" : ""}${isShortLive(b) ? "短母音加清尾音，變活音。" : ""}</p>`;
+}
+
 export function toneExplanation(b) {
+  return `<section class="word-tones tone-step">
+    ${toneReason(b)}
+    ${tonePair(b)}
+  </section>`;
+}
+
+export function tonePair(b) {
   const pair = comparison(b);
   const title = pair[0] !== b ? "同規則例音" : b.final && !pair[1].final ? "拿掉尾音聽聽" : pair[0].mark !== pair[1].mark ? "換調號聽聽" : "換子音聽聽";
-  return `<section class="word-tones tone-step">
-    <div><span lang="th">${b.syl}</span>　${rule(b)} → <strong>${labels.get(b.tone)}</strong></div>
-    <p>${mnemonic(b.mark)}${consonants.get(b.c).low && b.mark ? "加一指聲調編號。" : ""}${isShortLive(b) ? "短母音加清尾音，變活音。" : ""}</p>
-    <div class="tone-listen">${title}</div>
+  return `<div class="tone-listen">${title}</div>
     <div class="tone-pair">${pair.map(x => `<button type="button" data-tone-clip="${clips.get(x.syl)}">
       <span lang="th">${x.syl}</span><span>${groupName(x.c)} · ${labels.get(x.tone)}</span>
     </button>`).join("")}</div>
-    <span role="status"></span>
-  </section>`;
+    <span role="status"></span>`;
 }
 
 export function wordTones(syllables) {

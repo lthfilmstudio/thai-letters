@@ -65,15 +65,20 @@
 
 .combo-word {
   display: none;
+  position: sticky;
+  bottom: 12px;
+  z-index: 2;
   margin-top: 20px;
-  padding: 14px 18px;
+  padding: 10px 16px;
   border: 1px solid var(--gold-dim);
   border-radius: 8px;
   background: var(--panel);
-  align-items: baseline;
-  gap: 16px;
+  box-shadow: 0 -4px 20px #0006;
 }
-.combo-word.show { display: flex; }
+.combo-word.show { display: block; }
+.combo-word-head { display: flex; align-items: baseline; gap: 14px; }
+.combo-word-head .combo-word-zh { flex: 1; }
+.combo-word .tone-step { padding: 4px 0 0; border-top: 0; }
 .combo-word-thai {
   font-family: "Sarabun", sans-serif;
   font-size: 28px;
@@ -88,9 +93,50 @@
   .combo-con { width: calc((100% - 32px) / 5); }
 }
 
-.combo-tools { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: -8px; }
+.combo-tools { display: flex; flex-wrap: wrap; gap: 4px 24px; }
 .combo-tools .words-hide { margin: 0 0 16px; flex-wrap: wrap; }
-.combo-grid.hide-roma .combo-roma { visibility: hidden; }
+.combo-grid.hide-roma .combo-cell:not(.revealed) .combo-roma { visibility: hidden; }
+
+/* 四列選擇（2026-12-22）：子音、母音共用一塊，點哪個攤開哪個 */
+.combo-pick { display: flex; gap: 8px; margin-bottom: 12px; }
+.combo-pick-btn {
+  flex: 1;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text-dim);
+  font: 15px/1.6 "Noto Sans TC", sans-serif;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+.combo-pick-btn [lang="th"] { font-family: "Noto Sans Thai Looped", "Noto Sans TC", sans-serif; font-size: 20px; color: var(--text); margin-left: 6px; }
+.combo-pick-btn::after { content: "▾"; font-size: 11px; margin-left: 6px; }
+.combo-pick-btn.active::after { content: "▴"; }
+.combo-pick-btn.active { border-color: var(--gold); color: var(--gold); }
+.combo-con-v { font-family: "Noto Sans Thai Looped", "Noto Sans Thai", sans-serif; font-size: 20px; }
+
+.combo-cell { position: relative; }
+.combo-cell.has-audio::after { content: ""; position: absolute; top: 6px; right: 6px; width: 5px; height: 5px; border-radius: 50%; background: var(--gold); }
+.combo-cell.picked { border-color: var(--gold); }
+.combo-cell.blocked { background: transparent; border-style: dashed; color: var(--text-mute); font: 12px "Noto Sans TC", sans-serif; justify-content: center; cursor: default; }
+.combo-group { grid-column: 1 / -1; font-size: 14px; color: var(--gold); margin-top: 8px; }
+
+/* 兩列選「全部」：直的 × 橫的一張表 */
+.combo-grid.combo-table { grid-template-columns: 44px repeat(var(--cols), minmax(0, 1fr)); gap: 4px; max-width: 760px; }
+.combo-col, .combo-rowhead { font-family: "Noto Sans Thai Looped", "Noto Sans TC", sans-serif; color: var(--text-dim); display: flex; align-items: center; justify-content: center; }
+.combo-col { position: sticky; top: 0; z-index: 1; background: var(--bg); font-size: 15px; padding: 6px 0; }
+.combo-rowhead { font-size: 18px; white-space: nowrap; }
+.combo-consonants[hidden] { display: none; }
+.combo-table .combo-cell { padding: 8px 0 6px; gap: 1px; min-width: 0; }
+.combo-table .combo-syl { font-size: 24px; line-height: 1.6; }
+.combo-table .combo-roma { font-size: 11px; }
+.combo-table .combo-tone { font-family: "Noto Sans TC", sans-serif; color: var(--text-dim); }
+.combo-table .combo-cell.blocked { font-size: 11px; }
+@media (max-width: 760px) {
+  .combo-grid.combo-table { grid-template-columns: 34px repeat(var(--cols), minmax(0, 1fr)); }
+  .combo-table .combo-syl { font-size: 21px; }
+  .combo-table .combo-roma { font-size: 10px; }
+}
 
 /* 尾音（2026-12-22）：上排小字是沒加尾音的樣子 */
 .combo-before { font-family: "Sarabun", sans-serif; font-size: 20px; line-height: 1.6; color: var(--text-mute); }
@@ -98,7 +144,7 @@
 .combo-final, .wp-f { color: var(--tone-mid); }
 
 /* 聲調（2026-11-17） */
-.combo-tones { margin: -4px 0 16px; flex-wrap: wrap; align-items: center; }
+.combo-tones { margin: 0 0 12px; flex-wrap: wrap; align-items: center; }
 /* Sarabun 的 ◌ 加聲調符號會變方框，符號改用 Noto Sans Thai；要用有圈的 Looped，無圈的 น 小字看起來像英文 u */
 .tone-table th, .words-hide-btn.tone-btn, .tone-table td.tone-mark, .tone-hint, .tone-guide p, .tone-guide ul { font-family: "Noto Sans Thai Looped", "Noto Sans Thai", "Noto Sans TC", sans-serif; }
 .tone-btn { min-width: 44px; }
