@@ -66,6 +66,17 @@ function card(w) {
   const head = document.createElement("div");
   head.className = "word-head";
   head.append(th);
+  const practice = document.createElement("button");
+  practice.className = "quick-sub";
+  practice.textContent = "拆字練習";
+  practice.onclick = () => {
+    const top = window.scrollY;
+    startQuick("words", current, () => {
+      renderWords();
+      window.scrollTo(0, top);
+    }, [w]);
+  };
+  head.append(practice);
 
   // 拆字：每個音節 = 子音 + 母音（+ 尾音），只有課本 CD 有念的格子點了會出聲；遮泰文時一起遮，翻開泰文才出現
   const parts = document.createElement("div");

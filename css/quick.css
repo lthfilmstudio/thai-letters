@@ -80,7 +80,59 @@
 .quick-stat-num { font-family: "Cormorant Garamond", serif; font-size: 44px; color: var(--gold); line-height: 1; }
 .quick-stat-label { font-size: 14px; color: var(--text-dim); }
 
+/* 快讀先保留完整的字，提示只在字下方展開。 */
+.reading-card { container-type: inline-size; }
+.reading-card .quick-word { font-size: clamp(28px, 145cqi / var(--letters), 88px); }
+.reading-card .quick-roma { max-width: 100%; overflow-wrap: anywhere; }
+.reading-parts, .reading-compare { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.reading-parts button, .reading-compare > * {
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--text);
+  border-radius: 10px;
+  padding: 4px 12px;
+  text-align: center;
+}
+.reading-parts button { cursor: pointer; font: 500 28px/1.55 "Sarabun", sans-serif; }
+.reading-parts button[aria-pressed="true"], .reading-compare [aria-current] {
+  border-color: var(--gold);
+  background: var(--gold-soft);
+  color: var(--gold);
+}
+.reading-detail { width: 100%; }
+.reading-steps {
+  margin: 10px auto 4px;
+  font: 26px/1.65 "Noto Sans Thai Looped", "Noto Sans Thai", sans-serif;
+}
+.reading-steps span { color: var(--text-dim); font: 17px sans-serif; vertical-align: middle; }
+.reading-steps strong { color: var(--gold); font-weight: 500; }
+.reading-note {
+  color: var(--text-dim);
+  font: 16px/1.75 "Noto Sans Thai Looped", "Noto Sans TC", sans-serif;
+}
+.reading-card summary { padding: 10px 0; color: var(--gold); text-align: center; }
+.reading-card details { margin-top: 8px; border-top: 1px solid var(--border); }
+.reading-card .reading-review + .reading-review { margin-top: 0; }
+.reading-card .tone-listen { margin-top: 10px; }
+.reading-card .reading-extra summary { color: var(--text-dim); }
+.reading-compare > * { flex: 1 0 auto; font: 14px/1.6 "Noto Sans TC", sans-serif; padding: 4px 8px; }
+.reading-compare button { cursor: pointer; }
+.reading-compare [lang="th"] { display: block; font-size: 24px; }
+.reading-compare button [lang="th"]::before { content: "▶ "; color: var(--gold); font: 11px sans-serif; }
+.reading-compare button.playing { outline: 2px solid var(--gold); }
+@container (max-width: 390px) {
+  .reading-compare:has(> :nth-child(5)) > * { flex-basis: 29%; }
+  .reading-compare [lang="th"] { white-space: nowrap; font-size: 22px; }
+}
+
 @media (max-width: 760px) {
+  .app:has(.view.active .quick:not([hidden]) .reading-card) { padding: 16px 16px 24px; }
+  .app:has(.view.active .quick:not([hidden]) .reading-card) header { display: none; }
+  .app:has(.view.active .quick:not([hidden]) .reading-card) .modes { margin: 0 auto 18px; }
+  .reading-card { padding: 12px; margin-bottom: 14px; }
+  .reading-card .quick-word { font-size: clamp(26px, 145cqi / var(--letters), 68px); }
+  .reading-card .quick-roma { font-size: 19px; }
+  .reading-card + .quick-actions .quick-rate { font-size: 15px; padding-inline: 3px; }
   .quick-syl { font-size: 96px; }
   .quick-rate { flex: 1; min-width: 0; padding: 12px 8px; }
   .quick-row { width: 100%; }

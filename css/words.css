@@ -40,7 +40,8 @@
 }
 .word-card.playing { border-color: var(--gold); }
 
-.word-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.word-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.word-head .quick-sub { min-height: 40px; margin-left: auto; }
 
 .word-th, .word-zh {
   background: none;

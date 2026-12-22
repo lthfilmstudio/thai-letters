@@ -62,6 +62,10 @@ export function layout(s) {
   return { rowAxis, cols, rows };
 }
 
+export function quickCells({ rows }) {
+  return rows.flatMap(row => row.cells).filter(cell => !cell.blocked);
+}
+
 export function toneHint({ c, mark, tone, final }, hidden) {
   const marks = toneMarksFor(c).map(t => "◌" + t.m);
   const group = `${c} 是${groupName(c)}`;
@@ -74,6 +78,7 @@ export function toneHint({ c, mark, tone, final }, hidden) {
 
 function hintText({ rows, cols }) {
   const cells = rows.flatMap(r => r.cells);
+  if (!cells.length) return ["這組沒有可練的音節，請換個選擇。"];
   const lines = [];
   if (starred(sel).join() === "v") lines.push(toneHint(cells[0], hideRoma));
   else if (!starred(sel).length) lines.push("把其中一列改成「全部」，就會排成一張表。");
@@ -220,17 +225,19 @@ export function renderCombo() {
     btn.classList.toggle("active", (btn.dataset.roma === "hide") === hideRoma);
     btn.onclick = () => { hideRoma = btn.dataset.roma === "hide"; renderCombo(); };
   });
+  const cells = quickCells(board);
   document.querySelectorAll(".quick-btn").forEach(btn => {
-    btn.onclick = () => startQuick(btn.dataset.quick, sel.c, renderCombo, sel.f, sel.m);
     if (btn.dataset.quick.startsWith("row")) {
-      btn.hidden = starred(sel).join() !== "v";   // 「這排」只考一個子音配全部母音
-      btn.textContent = `這排${sel.f ? "＋" + sel.f : ""}${btn.dataset.quick === "row" ? "照順序" : "打亂"}`;
+      const shuffle = btn.dataset.quick === "row-shuffle";
+      btn.hidden = !cells.length || (shuffle && cells.length === 1);
+      btn.textContent = cells.length === 1 ? "練這一格" : `這張表${shuffle ? "打亂" : "照順序"} ${cells.length} 題`;
     }
     if (btn.dataset.quick === "stuck") {
       const n = stuckCount("combo");
       btn.hidden = !n;
       btn.textContent = `上次卡住的（${n}）`;
     }
+    btn.onclick = btn.hidden ? null : () => startQuick(btn.dataset.quick, sel.c, renderCombo, cells);
   });
   document.querySelectorAll(".tone-guide [data-mark]").forEach(el => {
     el.textContent = mnemonic(el.dataset.mark);

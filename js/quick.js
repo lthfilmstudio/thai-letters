@@ -1,11 +1,12 @@
-// 看字快讀：只看組好的泰文音節，自己先念，再按「看答案」核對拼音、自評（音節不出聲，2026-12-10 起）。
-// 題庫是拼字盤上不加符號的音節；拼字盤選了尾音時，「這排」改考那一排有尾音的（跟著選的調號）。
+// 看字快讀：先念完整泰文，需要時分步提示，揭答才顯示拼音、播放錄音和自評。
+// 表格快讀只用當前可練的格子。混合快讀另選子音和母音。
 // 卡住的（想了一下／還不會）在整輪結束後一起再練。
 // 單字分頁也能快讀：只看整個單字，聽答案（整詞音檔）後才顯示拼音與中文。
 // 跨日續練：卡住的音節／單字記在這台裝置（localStorage），下次可以先練「上次卡住的」；
 // 要隔天以後答「直接念出」才從清單拿掉，當天答對不算記住。
-import { COMBO_CONSONANTS, COMBO_VOWELS, comboRow, allCombos, FINAL_FORMS, finalRow, wordAudio } from "../data/combos.js";
-import { BOARD, wordTones } from "./word-tones.js";
+import { COMBO_CONSONANTS, COMBO_VOWELS, allCombos, wordAudio } from "../data/combos.js";
+import { BOARD } from "./word-tones.js";
+import { partsText, readingReview, showHint } from "./reading.js";
 import { WORDS } from "../data/words.js";
 import { playFile, stopSpeaking } from "./audio.js";
 import { startToneQuiz } from "./tone-quiz.js";
@@ -71,18 +72,20 @@ export function openToneQuiz(which) {
   startToneQuiz(panel, stopQuick);
 }
 
-// kind：row／row-shuffle／mix／stuck（拼字盤）、words／words-stuck（單字；consonant 是單字頁的篩選）
-export function startQuick(kind, consonant, onExit, final = "", mark = "") {
+// selection 是畫面上的有效格子，或單字卡選定的一個詞。
+export function startQuick(kind, consonant, onExit, selection = []) {
+  if (kind.startsWith("row") && !selection.length) return;
   back = onExit;
   show(kind.startsWith("words") ? "word" : "combo");
   if (kind === "mix") return renderSetup();
   if (kind === "stuck" || kind === "words-stuck") return beginRound(shuffle(savedStuck(host)).slice(0, MIX_SIZE), "上次卡住的");
   if (kind === "words") {
+    if (selection.length) return beginRound(selection.map(wordItem), "整詞練習");
     const pool = WORDS.filter(w => consonant === "all" || w.syllables.some(s => BOARD.get(s).c === consonant));
     return beginRound(shuffle(pool).slice(0, MIX_SIZE).map(wordItem), "單字快讀");
   }
-  const row = final ? finalRow(consonant, final, mark) : comboRow(consonant);
-  beginRound(kind === "row" ? row : shuffle(row), consonant + (final ? "＋" + final : "") + " 這排・" + (kind === "row" ? "照順序" : "打亂"));
+  beginRound(kind === "row" ? selection : shuffle(selection),
+    selection.length === 1 ? "單格練習" : "這張表・" + (kind === "row" ? "照順序" : "打亂"));
 }
 
 function renderSetup() {
@@ -127,19 +130,16 @@ function renderQuestion() {
   const item = items[index];
   panel.innerHTML = `
     <div class="quick-head"><span class="quick-title">${title}</span><span class="quick-count">${index + 1} / ${items.length}</span><button class="quick-exit">結束</button></div>
-    <div class="quick-card">
-      <div class="quick-syl${item.word ? " quick-word" : ""}">${item.syl}</div>
+    <div class="quick-card reading-card">
+      <div lang="th" class="quick-syl${item.word ? " quick-word" : ""}">${item.syl}</div>
       <div class="quick-answer"></div>
     </div>
     <div class="quick-actions"></div>`;
   panel.querySelector(".quick-exit").onclick = back;
+  // 長詞依佔寬字元縮小，疊在上下的母音與調號不另算一格。
+  if (item.word) panel.querySelector(".quick-word").style.setProperty("--letters", item.syl.replace(/[ัิ-ฺ็-๎]/g, "").length);
   renderActions();
-}
-
-// 拆法：子音 ＋ 母音（◌ะ 加尾音會變形）＋ 尾音 ＋ 調號
-function partsText({ c, v, final, mark }) {
-  const vowel = final && FINAL_FORMS[v] ? `${v}→${FINAL_FORMS[v]}` : v;
-  return [c, vowel, final, final && mark && "◌" + mark].filter(Boolean).join(" ＋ ");
+  if (panel.getBoundingClientRect().top < 0) panel.scrollIntoView();
 }
 
 function renderActions() {
@@ -148,14 +148,25 @@ function renderActions() {
   if (!revealed) {
     const verb = item.audio ? "聽" : "看";
     answer.innerHTML = `<span class="quick-hint">先自己念，再${verb}答案</span>`;
-    actions.innerHTML = `<button class="quick-main">${verb}答案</button>`;
+    actions.innerHTML = `<div class="quick-row"><button class="quick-sub">給我提示</button>
+      <button class="quick-main">${verb}答案</button></div>`;
+    const hint = actions.querySelector(".quick-sub");
+    hint.onclick = () => {
+      showHint(answer, item);
+      hint.textContent = "合起來念";
+      hint.onclick = () => {
+        renderActions();
+        actions.querySelector(".quick-main").focus({ preventScroll: true });
+        if (panel.getBoundingClientRect().top < 0) panel.scrollIntoView();
+      };
+    };
     actions.querySelector(".quick-main").onclick = () => { revealed = true; item.audio ? play() : renderActions(); };
     return;
   }
   answer.innerHTML = item.word
     ? `<span class="quick-roma">${item.word.syllables.map(s => BOARD.get(s).roma).join(" ")}</span><span class="quick-parts">${item.word.syllables.join(" ・ ")}</span><span class="quick-zh">${item.word.zh}</span>`
     : `<span class="quick-roma">${item.roma}</span><span class="quick-parts">${partsText(item)}</span>`;
-  if (item.word || item.final) answer.appendChild(wordTones(item.word ? item.word.syllables : [item.syl]));
+  answer.insertAdjacentHTML("beforeend", readingReview(item.word?.syllables || [item.syl]));
   if (failed) {
     actions.innerHTML = `<p class="quick-error">音檔播不出來（可能是網路斷了或登入過期）</p>
       <div class="quick-row"><button class="quick-sub" data-act="retry">重試</button><button class="quick-sub" data-act="skip">跳過</button></div>`;
