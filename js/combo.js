@@ -1,9 +1,9 @@
 // 拼字盤：子音、母音、尾音、調號各選一個或「全部」。
 // 一列選「全部」排成格子，兩列選「全部」排成一張表（直的 × 橫的）；點一格看為什麼念這一聲。
-import { COMBO_CONSONANTS, COMBO_VOWELS, FINALS, TONE_MARKS, toneMarksFor } from "../data/combos.js";
+import { COMBO_CONSONANTS, COMBO_VOWELS, FINALS, TONE_MARKS, toneMarksFor, wordAudio } from "../data/combos.js";
 import { playFile } from "./audio.js";
 import { startQuick, stopQuick, stuckCount } from "./quick.js";
-import { BOARD, groupName, labels, mnemonic, toneReason, tonePair } from "./word-tones.js";
+import { BOARD, groupName, labels, mnemonic, toneReason, tonePair, wordExamples } from "./word-tones.js";
 
 export const ALL = "*";
 const VALUES = {
@@ -166,9 +166,23 @@ function open(cell, item) {
     const audio = playFile(item.audio);
     audio.onended = audio.onerror = () => cell.classList.remove("playing");
   }
+  const { same, items } = wordExamples(item);
+  const zh = items.some(i => i.word.th === item.syl) ? "" : item.zh || "";   // 下面單字有寫意思就不重複
   const word = document.getElementById("combo-word");
-  word.innerHTML = `<div class="combo-word-head"><span class="combo-word-thai">${item.syl}</span><span class="quick-roma">${item.roma}</span><span class="combo-word-zh">${item.zh || ""}</span><button class="quick-exit">關閉</button></div>
+  word.innerHTML = `<div class="combo-word-head"><span class="combo-word-thai">${item.syl}</span><span class="quick-roma">${item.roma}</span><span class="combo-word-zh">${zh}</span><button class="quick-exit">關閉</button></div>
     <div class="word-tones tone-step">${toneReason(item)}<details><summary>聽對照</summary>${tonePair(item)}</details></div>`;
+  if (items.length) {
+    const list = document.createElement("div");
+    list.className = "combo-examples";
+    list.innerHTML = `<span class="words-hide-label">${same ? "學過的字" : "同樣規則的字"}</span>`;
+    for (const { word: w, syl } of items) {
+      const i = w.syllables.indexOf(syl);
+      const btn = button("combo-example", "", () => playFile(wordAudio(w)));
+      btn.innerHTML = `<span lang="th">${w.syllables.map((s, n) => n === i ? `<b>${s}</b>` : s).join("")}</span> ${w.zh}`;
+      list.appendChild(btn);
+    }
+    word.querySelector("details").before(list);
+  }
   word.querySelector(".quick-exit").onclick = () => { word.classList.remove("show"); cell.classList.remove("picked"); };
   word.classList.add("show");
 }

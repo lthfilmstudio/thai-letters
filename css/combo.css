@@ -79,6 +79,22 @@
 .combo-word-head { display: flex; align-items: baseline; gap: 14px; }
 .combo-word-head .combo-word-zh { flex: 1; }
 .combo-word .tone-step { padding: 4px 0 0; border-top: 0; }
+.combo-examples { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 4px 0; }
+.combo-example {
+  max-width: 100%;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text-dim);
+  font: 13px/1.5 "Noto Sans TC", sans-serif;
+  padding: 2px 10px;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.combo-example:hover { border-color: var(--gold-dim); }
+.combo-example b { color: var(--gold); font-weight: 500; }
 .combo-word-thai {
   font-family: "Sarabun", sans-serif;
   font-size: 28px;

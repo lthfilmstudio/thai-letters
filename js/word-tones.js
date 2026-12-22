@@ -89,6 +89,25 @@ export function tonePair(b) {
     <span role="status"></span>`;
 }
 
+// 學過的單字（單字頁＋會話課）：音節 → 用到它的字，短的先出
+const LEARNED = [...new Map([...CLASS_WORDS, ...WORDS].map(w => [w.th, w])).values()].sort((a, b) => a.syllables.length - b.syllables.length);
+const USES = new Map();
+for (const w of LEARNED) for (const s of new Set(w.syllables)) USES.set(s, [...(USES.get(s) || []), w]);
+const ruleKey = b => [groupName(b.c), b.mark || (isDead(b) ? "死" : "活"), b.final || ""].join("|");
+
+// 這一格的單字範例；沒有學過的字用到這個音節，就找判調規則一樣的（同母音優先）
+export function wordExamples(b, max = 3) {
+  const exact = USES.get(b.syl);
+  if (exact) return { same: true, items: exact.slice(0, max).map(word => ({ word, syl: b.syl })) };
+  const like = [...USES.keys()].map(s => BOARD.get(s)).filter(x => ruleKey(x) === ruleKey(b));
+  const items = [];
+  for (const x of [...like.filter(x => x.v === b.v), ...like.filter(x => x.v !== b.v)]) {
+    const word = USES.get(x.syl)[0];
+    if (items.length < max && !items.some(i => i.word === word)) items.push({ word, syl: x.syl });
+  }
+  return { same: false, items };
+}
+
 export function wordTones(syllables) {
   const parts = syllables.map(s => BOARD.get(s));
   const tones = parts.map(b => labels.get(b.tone));

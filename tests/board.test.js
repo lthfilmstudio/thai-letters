@@ -1,7 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { ALL, cellAt, layout, pick, starred } from "../js/combo.js";
-import { BOARD, tonePair, toneReason } from "../js/word-tones.js";
+import { BOARD, groupName, isDead, tonePair, toneReason, wordExamples } from "../js/word-tones.js";
+import { WORDS } from "../data/words.js";
+import { CLASS_WORDS } from "../data/class-words.js";
 import { COMBO_CONSONANTS, COMBO_VOWELS, comboRow, finalRow, tonedRow } from "../data/combos.js";
 
 const START = { c: "ก", v: ALL, f: "", m: "" };
@@ -60,4 +62,20 @@ test("空格分清楚：不能加、還沒教", () => {
 
 test("整個拼字盤每一格都講得出理由和對照", () => {
   for (const b of BOARD.values()) assert.doesNotMatch(toneReason(b) + tonePair(b), /undefined|null/, b.syl);
+});
+
+test("單字範例都是學過的字：有用到這個音節就列它，沒有才列同規則、同聲調的", () => {
+  const learned = new Set([...WORDS, ...CLASS_WORDS].map(w => w.th));
+  const used = new Set([...WORDS, ...CLASS_WORDS].flatMap(w => w.syllables));
+  for (const b of BOARD.values()) {
+    const { same, items } = wordExamples(b);
+    assert.equal(same, used.has(b.syl), b.syl);
+    assert.ok(items.length <= 3 && new Set(items.map(i => i.word.th)).size === items.length, b.syl);
+    for (const { word, syl } of items) {
+      const x = BOARD.get(syl);
+      assert.ok(learned.has(word.th) && word.syllables.includes(syl), word.th);
+      if (same) assert.equal(syl, b.syl);
+      else assert.deepEqual([groupName(x.c), x.mark, x.final, x.tone, b.mark ? 0 : isDead(x)], [groupName(b.c), b.mark, b.final, b.tone, b.mark ? 0 : isDead(b)], b.syl + " ~ " + syl);
+    }
+  }
 });
