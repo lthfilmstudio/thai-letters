@@ -70,3 +70,26 @@
 .today-streak { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; }
 .today-streak-num { font-size: 17px; color: var(--gold); }
 .today-class { margin-top: 14px; }
+
+/* 首頁放大：字母 42px、說明 18px 起；練習中的畫面不變 */
+#today:has(.today-map) { max-width: 960px; }
+#today:has(.today-map) .today-status { font-size: 32px; }
+#today:has(.today-map) .quick-main { font-size: 26px; padding: 12px 40px; }
+#today:has(.today-map) .quick-note,
+#today:has(.today-map) .quick-hint,
+#today:has(.today-map) .quick-error,
+#today:has(.today-map) .quick-sub { font-size: 20px; line-height: 1.6; }
+#today:has(.today-map) .quick-title { font-size: 26px; }
+#today:has(.today-map) .quick-count { font-size: 22px; }
+#today:has(.today-map) .today-streak-num { font-size: 24px; }
+#today:has(.today-map) .today-dot { font-size: 20px; }
+#today:has(.today-map) .today-dot i { width: 22px; height: 22px; }
+.today-map { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; }
+.today-tile, .today-tile.today-tile-v { font-size: 42px; }
+.today-tile { min-width: 0; padding: 2px 4px; }
+@media (max-width: 760px) {
+  .today-map { grid-template-columns: repeat(4, 1fr); }
+  .today-tile { font-size: 38px; padding: 2px 0; }
+  .today-tile.today-tile-v { font-size: 34px; line-height: 1.7; }
+  #today:has(.today-map) .quick-sub { font-size: 17px; padding: 8px 12px; }
+}
