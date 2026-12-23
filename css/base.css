@@ -116,7 +116,7 @@ header {
   border: none;
   color: var(--text-dim);
   font-family: "Sarabun", sans-serif;
-  font-size: 14px;
+  font-size: 22px;
   font-weight: 500;
   padding: 10px 24px;
   border-radius: 999px;
@@ -199,5 +199,5 @@ header {
   .stats { width: 100%; justify-content: space-between; text-align: left; }
   .stat { text-align: left; }
   .title-block .eyebrow { display: none; }
-  .mode-btn { padding: 10px 16px; white-space: nowrap; }
+  .mode-btn { font-size: 18px; padding: 10px 12px; white-space: nowrap; }
 }

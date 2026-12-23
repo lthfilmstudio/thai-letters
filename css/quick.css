@@ -137,3 +137,32 @@
   .quick-rate { flex: 1; min-width: 0; padding: 12px 8px; }
   .quick-row { width: 100%; }
 }
+
+/* 練習畫面的說明字放大（2026-12-23） */
+.quick { max-width: 680px; }
+.quick .quick-title { font-size: 24px; }
+.quick .quick-count { font-size: 22px; }
+.quick .quick-exit, .quick .quick-sub { font-size: 20px; padding: 8px 18px; }
+.quick .quick-main { font-size: 26px; }
+.quick .quick-hint { font-size: 22px; }
+.quick .quick-label, .quick .quick-stat-label, .quick .today-side-label { font-size: 20px; }
+.quick .quick-note, .quick .quick-error, .quick .tone-response, .quick .reading-note, .quick .reading-card summary { font-size: 20px; }
+.quick .quick-roma { font-size: 32px; }
+.quick .quick-zh { font-size: 26px; }
+.quick .quick-parts, .quick .quick-stuck { font-size: 32px; }
+.quick .quick-rate { font-size: 22px; }
+.quick .reading-compare > * { font-size: 17px; }
+.quick .reading-compare [lang="th"] { font-size: 28px; }
+.quick .word-tones { font-size: 20px; }
+.quick .word-tones [lang="th"] { font-size: 28px; }
+.quick .tone-listen, .quick .tone-pair button { font-size: 17px; }
+@media (max-width: 760px) {
+  .quick .quick-title { font-size: 20px; }
+  .quick .quick-count { font-size: 18px; }
+  .quick .quick-exit, .quick .quick-sub { font-size: 18px; padding: 8px 14px; }
+  .quick .quick-hint { font-size: 20px; }
+  .quick .quick-roma { font-size: 28px; }
+  .quick .quick-actions .quick-rate { font-size: 18px; padding-inline: 4px; }
+  .quick .reading-compare > * { font-size: 15px; }
+  .quick .reading-compare [lang="th"] { font-size: 24px; }
+}
