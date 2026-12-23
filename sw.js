@@ -1,4 +1,4 @@
-const CACHE = "thai-letters-v84";
+const CACHE = "thai-letters-v85";
 
 const PRECACHE = [
   "./",

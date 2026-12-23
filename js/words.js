@@ -88,7 +88,7 @@ function card(w) {
     const mark = b.mark ? `<span class="wp-plus">+</span><span class="wp-mark">◌${b.mark}</span>` : "";
     const vowel = b.final && FINAL_FORMS[b.v] ? `${b.v}→${FINAL_FORMS[b.v]}` : b.v;
     const final = b.final ? `<span class="wp-plus">+</span><span class="wp-f">${b.final}</span>` : "";
-    chip.innerHTML = `<span class="wp-c">${b.c}</span><span class="wp-plus">+</span><span class="wp-v">${vowel}</span>${final}${mark}<span class="wp-roma">${b.roma}</span>`;
+    chip.innerHTML = `<span class="wp-letters"><span class="wp-c">${b.c}</span><span class="wp-plus">+</span><span class="wp-v">${vowel}</span>${final}${mark}</span><span class="wp-roma">${b.roma}</span>`;
     if (b.audio) chip.onclick = () => playFile(b.audio);
     else chip.disabled = true;
     parts.appendChild(chip);
