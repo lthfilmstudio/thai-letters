@@ -20,7 +20,19 @@ function wireInlinePlay(id, c, kind) {
   };
 }
 
+// 從「一段話」（chuea）連過來時，每張字母卡最上面多一個連回去接著練的連結
+let backLink = null;
+export function linkBackToChuea() {
+  backLink = document.createElement("a");
+  backLink.className = "modal-back";
+  document.querySelector(".modal-body").prepend(backLink);
+}
+
 export function openModal(item) {
+  if (backLink) {
+    backLink.href = "https://chuea.lthfilmstudio.com/#l/" + encodeURIComponent(item.c);
+    backLink.innerHTML = `接著練有 <span lang="th">${item.c}</span> 的字`;
+  }
   document.getElementById("m-char").textContent = item.c;
   const nameThai = item.rep ? item.rep.replace(/\s*[（(][^）)]*[）)]/, "").trim() : item.c;
   document.getElementById("m-name").textContent = nameThai;

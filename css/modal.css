@@ -336,3 +336,10 @@
   border-radius: 999px; padding: 7px 20px; min-height: 44px; color: var(--text-dim); font: inherit; font-size: 18px; cursor: pointer;
 }
 .lw-more:hover { color: var(--gold); border-color: var(--gold); background: var(--gold-soft); }
+
+/* 從「一段話」連過來才有 */
+.modal-back {
+  display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 48px; margin-bottom: 14px;
+  border-radius: 12px; background: var(--gold); color: var(--bg, #0F1814); font-size: 18px; text-decoration: none;
+}
+.modal-back span { font-family: "Noto Sans Thai Looped", Sarabun, sans-serif; font-size: 23px; }

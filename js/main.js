@@ -2,7 +2,7 @@ import { CONSONANTS } from "../data/consonants.js";
 import { VOWELS }     from "../data/vowels.js";
 import { TONES }      from "../data/tones.js";
 import { renderBrowse } from "./browse.js";
-import { initModal }    from "./modal.js";
+import { initModal, openModal, linkBackToChuea } from "./modal.js";
 import { renderCombo }  from "./combo.js";
 import { renderWords }  from "./words.js";
 import { renderToday }  from "./today.js";
@@ -63,6 +63,14 @@ document.querySelectorAll(".mode-btn").forEach(btn => {
 
 renderBrowse(CATEGORIES, state);
 renderToday();
+
+// ?letter=ร：直接打開那張字母卡（「一段話」會這樣連過來）；讀完清掉，重新整理就回平常的首頁
+const linkedLetter = new URLSearchParams(location.search).get("letter");
+if (linkedLetter) {
+  history.replaceState(null, "", location.pathname);
+  const item = CATEGORIES.flatMap(c => c.data).find(d => d.c === linkedLetter);
+  if (item) { linkBackToChuea(); openModal(item); }
+}
 
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("./sw.js");
