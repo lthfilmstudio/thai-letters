@@ -12,12 +12,13 @@ export function renderWords() {
 
   const picker = document.getElementById("words-consonants");
   picker.innerHTML = "";
-  [{ c: "all", label: "全部" }, ...COMBO_CONSONANTS.map(({ c }) => ({ c, label: c }))]
+  [{ c: "all", label: "ALL" }, ...COMBO_CONSONANTS.map(({ c }) => ({ c, label: c }))]
     .filter(({ c }) => c === "all" || WORDS.some(w => w.syllables.some(s => BOARD.get(s).c === c)))
     .forEach(({ c, label }) => {
       const btn = document.createElement("button");
       btn.className = "combo-con" + (c === "all" ? " words-all" : "") + (c === current ? " active" : "");
       btn.textContent = label;
+      btn.lang = c === "all" ? "en" : "th";
       btn.onclick = () => { current = c; renderWords(); };
       picker.appendChild(btn);
     });

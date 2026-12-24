@@ -1,5 +1,5 @@
 import { COMBO_CONSONANTS, FINALS, FINAL_FORMS, TONE_MARKS, finalSyllable, toned } from "../data/combos.js";
-import { BOARD, groupName, labels, tonePair, toneReason } from "./word-tones.js";
+import { BOARD, groupName, inlineThai, labels, tonePair, toneReason } from "./word-tones.js";
 
 export function partsText({ c, v, final, mark }) {
   const vowel = final && FINAL_FORMS[v] ? `${v}→${FINAL_FORMS[v]}` : v;
@@ -19,14 +19,14 @@ export function spellingSteps({ c, v, final, mark, syl }) {
 export function spellingHint(b) {
   const { c, v, final } = b;
   const notes = [];
-  if (!v.startsWith("◌")) notes.push(`母音寫在前面，先念 <span lang="th">${c}</span>。`);
+  if (!v.startsWith("◌")) notes.push(`母音寫在前面，先念 ${c}。`);
   if (final) notes.push(FINAL_FORMS[v]
     ? `加尾音 ${final}，${v} 改寫成 ${FINAL_FORMS[v]}，仍是短音。`
     : `加尾音 ${final}，母音 ${v} 的寫法不變。`);
   return `<div class="reading-steps">${spellingSteps(b).map(([left, right, result]) =>
-    `<div lang="th">${left} <span>＋</span> ${right} <span>→</span> <strong>${result}</strong></div>`
+    `<div lang="th">${left} <span>＋</span> ${right} <strong><span>→</span> ${result}</strong></div>`
   ).join("")}</div>
-    ${notes.length ? `<div class="reading-note">${notes.join(" ")}</div>` : ""}
+    ${notes.length ? `<div class="reading-note">${inlineThai(notes.join(" "))}</div>` : ""}
     <details class="word-tones reading-reason"><summary>怎麼判調</summary>
       <div class="tone-step">${toneReason(b)}</div>
     </details>`;

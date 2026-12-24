@@ -14,25 +14,25 @@
 .today-status { font-size: 20px; color: var(--text); margin: 0; }
 
 .today-dots { display: flex; gap: 14px; margin-top: 6px; }
-.today-dot { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 13px; color: var(--text-mute); }
+.today-dot { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 20px; color: var(--text-dim); }
 .today-dot i { width: 14px; height: 14px; border-radius: 50%; border: 1px solid var(--gold-dim); }
 .today-dot.done i { background: var(--gold); border-color: var(--gold); }
 
-.today-map { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.today-map { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; margin-bottom: 14px; }
+.today-map:has(.today-tile-v) { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); }
 .today-tile {
   font-family: "Sarabun", sans-serif;
-  font-size: 22px;
+  font-size: 42px;
   line-height: 1.5;
-  min-width: 44px;
-  padding: 2px 8px;
+  min-width: 0;
+  padding: 2px 4px;
   text-align: center;
   border: 1px solid var(--border);
   border-radius: 8px;
-  color: var(--text-mute);
+  color: var(--text-dim);
 }
 /* Sarabun 的 ◌ 加上方母音會變方框，母音改用 Noto Sans Thai */
 .today-tile-v { font-family: "Noto Sans Thai", sans-serif; }
-.today-tile.today-tile-v { font-size: 20px; }
 .today-tile.lit { background: var(--gold-soft); border-color: var(--gold); color: var(--gold); }
 
 .today-listen {
@@ -47,7 +47,7 @@
 }
 .today-listen svg { width: 26px; height: 26px; margin-left: 4px; }
 
-.today-options, .today-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+.today-options, .today-compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 20px; }
 .today-option, .today-side {
   background: var(--card);
   border: 1px solid var(--border);
@@ -62,9 +62,9 @@
 .today-option.wrong { opacity: 1; border-color: var(--danger); color: var(--danger); }
 
 .today-side { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 12px 8px 14px; }
-.today-side-label { font-family: "Noto Sans TC", sans-serif; font-size: 14px; color: var(--text-dim); }
+.today-side-label { font-family: "Noto Sans TC", sans-serif; font-size: 20px; color: var(--text-dim); }
 .today-side-syl { font-family: "Sarabun", sans-serif; font-size: 52px; line-height: 1.5; }
-.today-side-part { font-family: "Sarabun", sans-serif; font-size: 30px; line-height: 1.5; color: var(--gold); }
+.today-side-part { font-family: "Sarabun", sans-serif; font-size: 40px; line-height: 1.5; color: var(--gold); }
 .today-side-part.today-tile-v { font-family: "Noto Sans Thai", sans-serif; }
 .today-compare-hint { text-align: center; }
 .today-streak { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; }
@@ -82,14 +82,11 @@
 #today:has(.today-map) .quick-title { font-size: 26px; }
 #today:has(.today-map) .quick-count { font-size: 22px; }
 #today:has(.today-map) .today-streak-num { font-size: 24px; }
-#today:has(.today-map) .today-dot { font-size: 20px; }
 #today:has(.today-map) .today-dot i { width: 22px; height: 22px; }
-.today-map { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; }
-.today-tile, .today-tile.today-tile-v { font-size: 42px; }
-.today-tile { min-width: 0; padding: 2px 4px; }
 @media (max-width: 760px) {
   .today-map { grid-template-columns: repeat(4, 1fr); }
-  .today-tile { font-size: 38px; padding: 2px 0; }
-  .today-tile.today-tile-v { font-size: 34px; line-height: 1.7; }
+  .today-tile { font-size: 40px; padding: 2px 0; }
+  .today-tile.today-tile-v { line-height: 1.7; }
+  .today-side { padding-inline: 3px; }
   #today:has(.today-map) .quick-sub { font-size: 17px; padding: 8px 12px; }
 }

@@ -58,7 +58,7 @@
   <div class="view" id="view-browse">
     <div class="cat-tabs" id="cat-tabs"></div>
     <div class="tone-filter" id="tone-filter">
-      <button class="tone-pill active" data-tone="all">全部</button>
+      <button class="tone-pill active" data-tone="all" lang="en">ALL</button>
       <button class="tone-pill" data-tone="mid">中音 Mid</button>
       <button class="tone-pill" data-tone="high">高音 High</button>
       <button class="tone-pill" data-tone="low">低音 Low</button>
@@ -93,35 +93,39 @@
       <details class="tone-guide">
         <summary>聲調怎麼看</summary>
         <p>泰文有 4 個調號、5 個聲調。調號是寫在字上的符號，聲調是實際念出來的音。</p>
-        <p><strong data-mark="่"></strong>「加一」指老師的聲調編號。例如 สี่ 念一聲，ซี่ 念二聲。中字音還能加 ◌๊ 念三聲、◌๋ 念四聲。</p>
+        <p><strong data-mark="่"></strong>「加一」指老師的聲調編號。例如 <span class="thai-inline" lang="th">สี่</span> 念一聲，<span class="thai-inline" lang="th">ซี่</span> 念二聲。中字音還能加 <span class="thai-inline" lang="th">◌๊</span> 念三聲、<span class="thai-inline" lang="th">◌๋</span> 念四聲。</p>
         <p><strong data-mark=""></strong>下面看拼字盤目前教過的拼法。</p>
         <ul>
-          <li>長母音和 ไ◌、ใ◌、เ◌า、◌ำ 都算活音節。高字音念四聲，其餘念平聲。</li>
+          <li>長母音和 <span class="thai-inline" lang="th">ไ◌</span>、<span class="thai-inline" lang="th">ใ◌</span>、<span class="thai-inline" lang="th">เ◌า</span>、<span class="thai-inline" lang="th">◌ำ</span> 都算活音節。高字音念四聲，其餘念平聲。</li>
           <li>死音節是短母音，後面沒有尾音。低字音念三聲，其餘念一聲。</li>
-          <li>清尾音目前教了 น。短母音加了清尾音就變活音節，聲調跟長母音一樣：ติ 念一聲，ติน 念平聲。有調號時照調號念。</li>
+          <li>清尾音目前教了 <span class="thai-inline" lang="th">น</span>。短母音加了清尾音就變活音節，聲調跟長母音一樣。<span class="thai-inline" lang="th">ติ</span> 念一聲，<span class="thai-inline" lang="th">ติน</span> 念平聲。有調號時照調號念。</li>
         </ul>
-        <p><strong>以中字音 ก 配長母音 ◌า 為例</strong>，點例字聽發音。中文僅供近似記憶，泰語三聲是高調，照原來的母音長度念。</p>
-        <table class="tone-table">
+        <p><strong>以中字音 <span class="thai-inline" lang="th">ก</span> 配長母音 <span class="thai-inline" lang="th">◌า</span> 為例</strong>，點例字聽發音。中文僅供近似記憶，泰語三聲是高調，照原來的母音長度念。</p>
+        <div class="tone-scroll" tabindex="0" role="region" aria-label="調號與例字">
+        <table class="tone-table tone-names">
           <tr><th>讀音</th><th>調號</th><th>名稱</th><th>近似中文</th><th>例字</th></tr>
-          <tr><td>平聲</td><td>不加</td><td>—</td><td>一聲</td><td><button class="tone-ex" data-audio="aom/กา.mp3">กา gā</button></td></tr>
-          <tr><td>一聲</td><td class="tone-mark">◌่</td><td>ไม้เอก</td><td>三聲 ˇ</td><td><button class="tone-ex" data-audio="book/tone/ก่า.mp3">ก่า gāˇ</button></td></tr>
-          <tr><td>二聲</td><td class="tone-mark">◌้</td><td>ไม้โท</td><td>四聲 ˋ</td><td><button class="tone-ex" data-audio="book/tone/ก้า.mp3">ก้า gāˋ</button></td></tr>
-          <tr><td>三聲</td><td class="tone-mark">◌๊</td><td>ไม้ตรี</td><td>—</td><td><button class="tone-ex" data-audio="book/tone/ก๊า.mp3">ก๊า gā~</button></td></tr>
-          <tr><td>四聲</td><td class="tone-mark">◌๋</td><td>ไม้จัตวา</td><td>二聲 ˊ</td><td><button class="tone-ex" data-audio="book/tone/ก๋า.mp3">ก๋า gāˊ</button></td></tr>
+          <tr><td>平聲</td><td>不加</td><td>—</td><td>一聲</td><td><button class="tone-ex" data-audio="aom/กา.mp3"><span lang="th">กา</span> gā</button></td></tr>
+          <tr><td>一聲</td><td class="tone-mark">◌่</td><td>ไม้เอก</td><td>三聲 ˇ</td><td><button class="tone-ex" data-audio="book/tone/ก่า.mp3"><span lang="th">ก่า</span> gāˇ</button></td></tr>
+          <tr><td>二聲</td><td class="tone-mark">◌้</td><td>ไม้โท</td><td>四聲 ˋ</td><td><button class="tone-ex" data-audio="book/tone/ก้า.mp3"><span lang="th">ก้า</span> gāˋ</button></td></tr>
+          <tr><td>三聲</td><td class="tone-mark">◌๊</td><td>ไม้ตรี</td><td>—</td><td><button class="tone-ex" data-audio="book/tone/ก๊า.mp3"><span lang="th">ก๊า</span> gā~</button></td></tr>
+          <tr><td>四聲</td><td class="tone-mark">◌๋</td><td>ไม้จัตวา</td><td>二聲 ˊ</td><td><button class="tone-ex" data-audio="book/tone/ก๋า.mp3"><span lang="th">ก๋า</span> gāˊ</button></td></tr>
         </table>
-        <p>換子音比較看看。下表依實際聲調排列，長母音用 ◌า，短母音用 ◌ะ，加尾音 น 時 ◌ะ 改寫成 ◌ั。</p>
+        </div>
+        <p>換子音比較看看。下表依實際聲調排列，長母音用 <span class="thai-inline" lang="th">◌า</span>，短母音用 <span class="thai-inline" lang="th">◌ะ</span>，加尾音 <span class="thai-inline" lang="th">น</span> 時 <span class="thai-inline" lang="th">◌ะ</span> 改寫成 <span class="thai-inline" lang="th">◌ั</span>。</p>
+        <div class="tone-scroll" tabindex="0" role="region" aria-label="字音類別與五聲比較">
         <table class="tone-table">
           <tr><th></th><th>平聲</th><th>一聲</th><th>二聲</th><th>三聲</th><th>四聲</th></tr>
           <tr><th>中字音＋長母音</th><td>กา</td><td>ก่า</td><td>ก้า</td><td>ก๊า</td><td>ก๋า</td></tr>
           <tr><th>中字音＋短母音</th><td></td><td>กะ</td><td></td><td></td><td></td></tr>
-          <tr><th>中字音＋短母音＋น</th><td>กัน</td><td>กั่น</td><td>กั้น</td><td>กั๊น</td><td>กั๋น</td></tr>
+          <tr><th>中字音＋短母音＋<span class="thai-inline" lang="th">น</span></th><td>กัน</td><td>กั่น</td><td>กั้น</td><td>กั๊น</td><td>กั๋น</td></tr>
           <tr><th>高字音＋長母音</th><td></td><td>ข่า</td><td>ข้า</td><td></td><td>ขา</td></tr>
           <tr><th>高字音＋短母音</th><td></td><td>ขะ</td><td></td><td></td><td></td></tr>
-          <tr><th>高字音＋短母音＋น</th><td></td><td>ขั่น</td><td>ขั้น</td><td></td><td>ขัน</td></tr>
+          <tr><th>高字音＋短母音＋<span class="thai-inline" lang="th">น</span></th><td></td><td>ขั่น</td><td>ขั้น</td><td></td><td>ขัน</td></tr>
           <tr><th>低字音＋長母音</th><td>มา</td><td></td><td>ม่า</td><td>ม้า</td><td></td></tr>
           <tr><th>低字音＋短母音</th><td></td><td></td><td></td><td>มะ</td><td></td></tr>
-          <tr><th>低字音＋短母音＋น</th><td>มัน</td><td></td><td>มั่น</td><td>มั้น</td><td></td></tr>
+          <tr><th>低字音＋短母音＋<span class="thai-inline" lang="th">น</span></th><td>มัน</td><td></td><td>มั่น</td><td>มั้น</td><td></td></tr>
         </table>
+        </div>
       </details>
     </div>
     <div class="quick" id="quick" hidden></div>

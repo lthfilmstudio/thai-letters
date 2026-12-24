@@ -35,8 +35,8 @@ export function openModal(item) {
   if (item.rep) {
     repRow.style.display = "";
     document.getElementById("m-rep-icon").textContent = item.repIcon || "•";
-    document.getElementById("m-rep-thai").textContent = item.rep;
-    document.getElementById("m-rep-zh").textContent = "";
+    document.getElementById("m-rep-thai").textContent = nameThai;
+    document.getElementById("m-rep-zh").textContent = item.rep.slice(nameThai.length).trim();
   } else {
     repRow.style.display = "none";
   }
@@ -68,6 +68,7 @@ export function openModal(item) {
 
   renderLetterWords(item.c);
   document.getElementById("modal-backdrop").classList.add("open");
+  document.getElementById("modal").scrollTop = 0;
   showStrokeSample(item.c);
 }
 
@@ -82,7 +83,6 @@ function highlight(th, letter) {
 function renderLetterWords(letter) {
   const box = document.getElementById("m-words");
   const words = LETTER_WORDS[letter] || [];
-  document.getElementById("modal").classList.toggle("has-letter-words", words.length > 0);
   box.hidden = !words.length;
   if (!words.length) { box.innerHTML = ""; return; }
   let page = 0;

@@ -18,6 +18,11 @@ export function mnemonic(mark) {
   return "有 ◌่、◌้，中高照號，低加一。";
 }
 
+// 只套用在教材純文字；泰文母音和聲調符號需連著字母或虛線圓顯示。
+export function inlineThai(text) {
+  return text.replace(/[◌ก-๎]+/g, '<span class="thai-inline" lang="th">$&</span>');
+}
+
 // 短母音沒有尾音才是死音節；加了清尾音就變活音節（2026-12-22 課）
 export const isDead = b => short.has(b.v) && !b.final;
 
@@ -69,7 +74,7 @@ export function comparison(b) {
 // 為什麼念這一聲：子音類別＋母音長短＋尾音＋調號 → 聲調，再加口訣
 export function toneReason(b) {
   return `<div><span lang="th">${b.syl}</span>　${rule(b)} → <strong>${labels.get(b.tone)}</strong></div>
-    <p>${mnemonic(b.mark)}${consonants.get(b.c).low && b.mark ? "加一指聲調編號。" : ""}${isShortLive(b) ? "短母音加清尾音，變活音。" : ""}</p>`;
+    <p>${inlineThai(mnemonic(b.mark))}${consonants.get(b.c).low && b.mark ? "加一指聲調編號。" : ""}${isShortLive(b) ? "短母音加清尾音，變活音。" : ""}</p>`;
 }
 
 export function toneExplanation(b) {

@@ -3,7 +3,7 @@
 import { COMBO_CONSONANTS, COMBO_VOWELS, FINALS, TONE_MARKS, toneMarksFor, wordAudio } from "../data/combos.js";
 import { playFile } from "./audio.js";
 import { startQuick, stopQuick, stuckCount } from "./quick.js";
-import { BOARD, groupName, labels, mnemonic, toneReason, tonePair, wordExamples } from "./word-tones.js";
+import { BOARD, groupName, inlineThai, labels, mnemonic, toneReason, tonePair, wordExamples } from "./word-tones.js";
 
 export const ALL = "*";
 const VALUES = {
@@ -81,7 +81,7 @@ function hintText({ rows, cols }) {
   if (!cells.length) return ["這組沒有可練的音節，請換個選擇。"];
   const lines = [];
   if (starred(sel).join() === "v") lines.push(toneHint(cells[0], hideRoma));
-  else if (!starred(sel).length) lines.push("把其中一列改成「全部」，就會排成一張表。");
+  else if (!starred(sel).length) lines.push("把其中一列改成 ALL，就會排成一張表。");
   else if (!hideRoma) lines.push(sel.m === ALL ? mnemonic("") + mnemonic("่") : mnemonic(sel.m));
   if (hideRoma) lines.push("先自己念，點一格看答案。");
   if (cells.some(x => x.blocked === "不能加")) lines.push("「不能加」是泰文沒有這種拼法。");
@@ -91,7 +91,7 @@ function hintText({ rows, cols }) {
 }
 
 const name = { c: "子音", v: "母音", f: "尾音", m: "調號" };
-const labelOf = (axis, value) => value === ALL ? "全部" : value === "" ? "不加" : axis === "m" ? "◌" + value : value;
+const labelOf = (axis, value) => value === ALL ? "ALL" : value === "" ? "不加" : axis === "m" ? "◌" + value : value;
 
 function button(className, text, onclick) {
   const btn = document.createElement("button");
@@ -108,7 +108,7 @@ function renderPickers(hint) {
   tabs.innerHTML = "";
   for (const axis of ["c", "v"]) {
     const tab = button("combo-pick-btn" + (picking === axis ? " active" : ""), "", () => { picking = picking === axis ? "" : axis; renderCombo(); });
-    tab.innerHTML = `${name[axis]} <span lang="th">${labelOf(axis, sel[axis])}</span>`;
+    tab.innerHTML = `<span>${name[axis]}</span> <span class="combo-choice" lang="${sel[axis] === ALL ? "en" : "th"}">${labelOf(axis, sel[axis])}</span>`;
     tab.setAttribute("aria-expanded", picking === axis);
     tabs.appendChild(tab);
   }
@@ -116,8 +116,10 @@ function renderPickers(hint) {
   picker.innerHTML = "";
   picker.hidden = !picking;
   for (const value of picking ? [ALL, ...VALUES[picking]] : []) {
-    picker.appendChild(button("combo-con" + (value === ALL ? " words-all" : picking === "v" ? " combo-con-v" : "") + (sel[picking] === value ? " active" : ""),
-      labelOf(picking, value), choose(picking, value)));
+    const btn = button("combo-con" + (value === ALL ? " words-all" : picking === "v" ? " combo-con-v" : "") + (sel[picking] === value ? " active" : ""),
+      labelOf(picking, value), choose(picking, value));
+    btn.lang = value === ALL ? "en" : "th";
+    picker.appendChild(btn);
   }
 
   for (const [axis, id] of [["f", "combo-finals"], ["m", "combo-tones"]]) {
@@ -125,6 +127,7 @@ function renderPickers(hint) {
     row.innerHTML = `<span class="words-hide-label">${name[axis]}</span>`;
     for (const value of [...VALUES[axis], ALL]) {
       const btn = button("words-hide-btn tone-btn" + (sel[axis] === value ? " active" : ""), labelOf(axis, value), choose(axis, value));
+      if (value) btn.lang = value === ALL ? "en" : "th";
       if (axis === "m" && sel.c !== ALL && value) {
         const marks = toneMarksFor(sel.c);
         btn.disabled = value === ALL ? !marks.length : !marks.some(t => t.m === value);
@@ -134,7 +137,7 @@ function renderPickers(hint) {
     if (axis === "m") {
       const span = document.createElement("span");
       span.className = "tone-hint";
-      hint.forEach((line, i) => { if (i) span.append(document.createElement("br")); span.append(line); });
+      span.innerHTML = hint.map(inlineThai).join("<br>");
       row.appendChild(span);
     }
   }
@@ -144,20 +147,22 @@ function syllable(item) {
   return item.final ? `${item.syl.slice(0, -1)}<span class="combo-final">${item.final}</span>` : item.syl;
 }
 
-function cellButton(item, table) {
+function cellButton(item, column) {
   const cell = document.createElement("button");
   cell.className = "combo-cell" + (item.audio ? " has-audio" : "");
+  // 窄螢幕會把同一列分行排，讓調號或尾音跟著各格走。
+  const heading = column ? `<span class="combo-axis">${inlineThai(column)}</span>` : "";
   if (item.blocked) {
     cell.classList.add("blocked");
     cell.disabled = true;
-    cell.textContent = item.blocked;
+    cell.innerHTML = heading + item.blocked;
     return cell;
   }
   // 只看尾音那一排時，上排放還沒加尾音的樣子，對著看聲調怎麼變（有調號時聲調不變，就不放）
-  const base = !table && starred(sel).join() !== "f" && item.final && !item.mark && CELLS.get([item.c, item.v, "", ""].join("|"));
+  const base = !column && starred(sel).join() !== "f" && item.final && !item.mark && CELLS.get([item.c, item.v, "", ""].join("|"));
   const before = base ? `<span class="combo-before">${base.syl} <span class="combo-roma">${base.roma}</span></span>` : "";
-  const tone = table ? `<span class="combo-roma combo-tone">${labels.get(item.tone).split(" ")[0]}</span>` : "";
-  cell.innerHTML = `${before}<span class="combo-syl">${syllable(item)}</span><span class="combo-roma">${item.roma}</span>${tone}`;
+  const tone = column ? `<span class="combo-roma combo-tone">${labels.get(item.tone).split(" ")[0]}</span>` : "";
+  cell.innerHTML = `${heading}${before}<span class="combo-syl" lang="th">${syllable(item)}</span><span class="combo-roma">${item.roma}</span>${tone}`;
   cell.onclick = () => open(cell, item);
   return cell;
 }
@@ -190,6 +195,7 @@ function open(cell, item) {
   }
   word.querySelector(".quick-exit").onclick = () => { word.classList.remove("show"); cell.classList.remove("picked"); };
   word.classList.add("show");
+  word.scrollTop = 0;
 }
 
 function renderBoard({ rowAxis, cols, rows }) {
@@ -197,11 +203,11 @@ function renderBoard({ rowAxis, cols, rows }) {
   grid.classList.toggle("hide-roma", hideRoma);
   grid.classList.toggle("combo-table", !!cols);
   grid.innerHTML = "";
-  if (cols) grid.style.setProperty("--cols", VALUES[cols].length);
+  grid.classList.toggle("combo-five", cols === "m");
   const add = (className, text) => {
     const el = document.createElement("div");
     el.className = className;
-    el.textContent = text;
+    el.innerHTML = inlineThai(text);
     grid.appendChild(el);
   };
   if (cols) {
@@ -211,8 +217,8 @@ function renderBoard({ rowAxis, cols, rows }) {
   let group = "";
   for (const row of rows) {
     if (row.group !== group) add("combo-group", group = row.group);
-    if (cols) add("combo-rowhead", labelOf(rowAxis, row.key));
-    row.cells.forEach(item => grid.appendChild(cellButton(item, !!cols)));
+    if (cols) add("combo-rowhead", name[rowAxis] + " " + labelOf(rowAxis, row.key));
+    row.cells.forEach((item, i) => grid.appendChild(cellButton(item, cols && labelOf(cols, VALUES[cols][i]))));
   }
 }
 
@@ -240,7 +246,7 @@ export function renderCombo() {
     btn.onclick = btn.hidden ? null : () => startQuick(btn.dataset.quick, sel.c, renderCombo, cells);
   });
   document.querySelectorAll(".tone-guide [data-mark]").forEach(el => {
-    el.textContent = mnemonic(el.dataset.mark);
+    el.innerHTML = inlineThai(mnemonic(el.dataset.mark));
   });
   document.querySelectorAll(".tone-ex").forEach(btn => { btn.onclick = () => playFile(btn.dataset.audio); });
 

@@ -20,5 +20,5 @@
   }
   .app:has(.view.active .quick:not([hidden]) .tone-quiz-title) header { display: none; }
   .app:has(.view.active .quick:not([hidden]) .tone-quiz-title) .modes { margin: 0 auto 18px; }
-  .tone-options .quick-rate { flex-basis: 28%; }
+  .tone-options .quick-rate { flex-basis: max-content; min-width: 28%; white-space: nowrap; }
 }

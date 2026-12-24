@@ -1,221 +1,212 @@
-/* ─── 拼字盤 ─── */
-.combo-consonants {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 24px;
-}
-
-.combo-con {
+/* 拼字盤與單字頁共用子音選擇器 */
+.combo-consonants { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+.combo-consonants[hidden] { display: none; }
+.combo-con, .combo-pick-btn {
   background: transparent;
   border: 1px solid var(--border);
-  color: var(--text-dim);
-  font-family: "Sarabun", sans-serif;
-  font-size: 26px;
-  line-height: 1.5;
-  width: 52px;
   border-radius: 8px;
+  color: var(--text-dim);
   cursor: pointer;
-  transition: all 0.25s ease;
 }
+.combo-con { font: 40px/1.6 "Sarabun", sans-serif; min-width: 64px; padding: 2px 10px; }
 .combo-con:hover { border-color: var(--gold-dim); color: var(--text); }
-.combo-con.active {
+.combo-con.active, .combo-pick-btn.active {
   background: var(--gold-soft);
   border-color: var(--gold);
   color: var(--gold);
 }
+#combo-consonants .combo-con { min-width: 76px; }
+.combo-con-v, .combo-choice[lang="th"], .combo-tones .tone-btn[lang="th"], .tone-table td.tone-mark {
+  font-family: "Noto Sans Thai Looped", "Noto Sans Thai", sans-serif;
+}
+.combo-pick { display: flex; gap: 8px; margin-bottom: 12px; }
+.combo-pick-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  gap: 12px;
+  font: 30px/1.4 "Noto Sans TC", sans-serif;
+  padding: 6px 12px;
+}
+.combo-choice { color: var(--text); font-size: 40px; line-height: 1.6; }
+.combo-pick-btn::after { content: "▾"; font-size: 22px; }
+.combo-pick-btn.active::after { content: "▴"; }
+.combo-con.words-all, .app .tone-pill[lang="en"], .combo-pick .combo-choice[lang="en"], .combo-tones .tone-btn[lang="en"] {
+  font-family: "JetBrains Mono", monospace;
+  font-weight: 500;
+  letter-spacing: .04em;
+}
+.combo-pick .combo-choice[lang="en"] { font-size: 30px; }
+#combo-consonants .words-all { font-size: 26px; }
+.combo-board .combo-tones { margin: 0 0 12px; }
+.combo-tones .words-hide-label, .combo-tones .words-hide-btn { font-size: 28px; }
+.combo-tones .tone-btn { min-width: 76px; line-height: 1.6; }
+.combo-tones .tone-btn[lang="th"] { font-size: 40px; padding-block: 0; }
+.tone-btn:disabled { opacity: 0.4; cursor: default; }
+.tone-hint { flex-basis: 100%; font-size: 18px; line-height: 1.65; color: var(--text-dim); }
+.combo-tools { display: flex; flex-wrap: wrap; gap: 4px 24px; }
+.combo-tools .words-hide { margin: 0 0 16px; flex-wrap: wrap; }
+.combo-tools .words-hide-btn { min-height: 44px; white-space: normal; }
 
+/* 單列與雙列共用字級，不靠縮小字塞進表格。 */
 .combo-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 168px), 1fr));
   gap: 12px;
 }
-
 .combo-cell {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 16px 8px 14px;
-  cursor: pointer;
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
+  justify-content: center;
+  gap: 4px;
+  min-width: 0;
+  padding: 12px 4px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
   color: var(--text);
-  transition: all 0.25s cubic-bezier(.45,.05,.35,1);
 }
-.combo-cell:hover {
-  background: var(--card-flipped);
-  border-color: var(--gold-dim);
+.combo-cell:hover { background: var(--card-flipped); border-color: var(--gold-dim); }
+.combo-cell.playing, .combo-cell.picked { border-color: var(--gold); }
+.combo-cell.has-audio::after {
+  content: ""; position: absolute; top: 8px; right: 8px;
+  width: 7px; height: 7px; border-radius: 50%; background: var(--gold);
 }
-.combo-cell.playing { border-color: var(--gold); }
+.combo-cell.blocked {
+  background: transparent; border-style: dashed; color: var(--text-dim);
+  font: 18px/1.6 "Noto Sans TC", sans-serif; cursor: default;
+}
+.combo-syl { font: 500 52px/1.5 "Sarabun", sans-serif; white-space: nowrap; }
+.combo-roma { font: 24px/1.4 "JetBrains Mono", monospace; color: var(--gold); }
+.combo-tone { font: 18px/1.5 "Noto Sans TC", sans-serif; color: var(--text-dim); }
+.combo-grid.hide-roma .combo-cell:not(.revealed) .combo-roma { visibility: hidden; }
+.combo-before {
+  font: 40px/1.5 "Sarabun", sans-serif;
+  width: 88%; padding-bottom: 6px; border-bottom: 1px solid var(--border);
+  color: var(--text-dim);
+}
+.combo-before .combo-roma { display: block; color: inherit; }
+.combo-final, .wp-f { color: var(--tone-mid); }
+.combo-group { grid-column: 1 / -1; font-size: 22px; color: var(--gold); margin-top: 12px; }
 
-.combo-syl {
-  font-family: "Sarabun", sans-serif;
-  font-size: 44px;
-  font-weight: 500;
-  line-height: 1.5;
+/* 兩軸選 ALL。桌面沿用橫向對照，窄螢幕把每個欄名放到格內。 */
+.combo-grid.combo-table { grid-template-columns: 124px repeat(2, minmax(0, 1fr)); gap: 8px; max-width: 740px; }
+.combo-grid.combo-five { grid-template-columns: 124px repeat(5, minmax(0, 1fr)); max-width: none; }
+.combo-col, .combo-rowhead, .combo-axis {
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text-dim); font: 18px/1.5 "Noto Sans TC", sans-serif;
+}
+.combo-col { position: sticky; top: 0; z-index: 1; background: var(--bg); }
+.combo-rowhead { flex-direction: column; color: var(--gold); }
+.combo-axis { display: none; }
+.combo-table .combo-syl { font-size: 44px; }
+@media (max-width: 999px) {
+  .combo-grid.combo-five { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .combo-five .combo-col { display: none; }
+  .combo-five .combo-axis { display: flex; min-height: 60px; }
+  .combo-five .combo-rowhead { background: var(--panel); border-radius: 10px; }
+  .combo-five .combo-rowhead ~ .combo-rowhead { border-top: 2px solid var(--gold-dim); }
+}
+@media (max-width: 519px) {
+  .combo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .combo-grid.combo-table { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .combo-col { display: none; }
+  .combo-axis { display: flex; min-height: 60px; }
+  .combo-table:not(.combo-five) .combo-rowhead { grid-column: 1 / -1; flex-direction: row; gap: 12px; }
+  .combo-syl { font-size: clamp(42px, 12.5vw, 52px); }
 }
 
-.combo-roma {
-  font-family: "JetBrains Mono", monospace;
-  font-size: 14px;
-  color: var(--gold);
-}
-
+/* 選字後的詳解。長例詞可換行，面板過高時保留關閉鍵。 */
 .combo-word {
   display: none;
   position: sticky;
   bottom: 12px;
   z-index: 2;
+  max-height: 58vh;
+  max-height: 58dvh;
+  overflow-y: auto;
   margin-top: 20px;
-  padding: 10px 16px;
+  padding: 0 16px 12px;
   border: 1px solid var(--gold-dim);
-  border-radius: 8px;
+  border-radius: 10px;
   background: var(--panel);
   box-shadow: 0 -4px 20px #0006;
 }
 .combo-word.show { display: block; }
-.combo-word-head { display: flex; align-items: baseline; gap: 14px; }
-.combo-word-head .combo-word-zh { flex: 1; }
+.combo-word-head {
+  position: sticky; top: 0; z-index: 1; background: var(--panel);
+  display: flex; align-items: center; flex-wrap: wrap; gap: 0 14px;
+  padding: 8px 0; border-bottom: 1px solid var(--border);
+}
+.combo-word-head .quick-exit { margin-left: auto; }
+.combo-word-thai { font: 48px/1.5 "Sarabun", sans-serif; color: var(--gold); }
+.combo-word-zh { font-size: 20px; color: var(--text); }
 .combo-word .tone-step { padding: 4px 0 0; border-top: 0; }
-.combo-examples { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 4px 0; }
+.combo-examples { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0; }
 .combo-example {
   max-width: 100%;
   background: transparent;
   border: 1px solid var(--border);
   border-radius: 8px;
   color: var(--text-dim);
-  font: 13px/1.5 "Noto Sans TC", sans-serif;
-  padding: 2px 10px;
+  font: 18px/1.6 "Noto Sans TC", sans-serif;
+  padding: 6px 12px;
   cursor: pointer;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
 }
 .combo-example:hover { border-color: var(--gold-dim); }
 .combo-example b { color: var(--gold); font-weight: 500; }
-.combo-word-thai {
-  font-family: "Sarabun", sans-serif;
-  font-size: 28px;
-  line-height: 1.5;
-  color: var(--gold);
-}
-.combo-word-zh { font-size: 18px; color: var(--text); }
+.combo-examples .combo-example [lang="th"] { display: block; font: 40px/1.5 "Sarabun", sans-serif; }
 
-@media (max-width: 760px) {
-  .combo-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
-  .combo-syl { font-size: 36px; }
-  .combo-con { width: calc((100% - 32px) / 5); }
-}
-
-.combo-tools { display: flex; flex-wrap: wrap; gap: 4px 24px; }
-.combo-tools .words-hide { margin: 0 0 16px; flex-wrap: wrap; }
-.combo-grid.hide-roma .combo-cell:not(.revealed) .combo-roma { visibility: hidden; }
-
-/* 四列選擇（2026-12-22）：子音、母音共用一塊，點哪個攤開哪個 */
-.combo-pick { display: flex; gap: 8px; margin-bottom: 12px; }
-.combo-pick-btn {
-  flex: 1;
-  background: transparent;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  color: var(--text-dim);
-  font: 15px/1.6 "Noto Sans TC", sans-serif;
-  padding: 6px 12px;
-  cursor: pointer;
-}
-.combo-pick-btn [lang="th"] { font-family: "Noto Sans Thai Looped", "Noto Sans TC", sans-serif; font-size: 20px; color: var(--text); margin-left: 6px; }
-.combo-pick-btn::after { content: "▾"; font-size: 11px; margin-left: 6px; }
-.combo-pick-btn.active::after { content: "▴"; }
-.combo-pick-btn.active { border-color: var(--gold); color: var(--gold); }
-.combo-con-v { font-family: "Noto Sans Thai Looped", "Noto Sans Thai", sans-serif; font-size: 20px; }
-
-.combo-cell { position: relative; }
-.combo-cell.has-audio::after { content: ""; position: absolute; top: 6px; right: 6px; width: 5px; height: 5px; border-radius: 50%; background: var(--gold); }
-.combo-cell.picked { border-color: var(--gold); }
-.combo-cell.blocked { background: transparent; border-style: dashed; color: var(--text-mute); font: 12px "Noto Sans TC", sans-serif; justify-content: center; cursor: default; }
-.combo-group { grid-column: 1 / -1; font-size: 14px; color: var(--gold); margin-top: 8px; }
-
-/* 兩列選「全部」：直的 × 橫的一張表 */
-.combo-grid.combo-table { grid-template-columns: 44px repeat(var(--cols), minmax(0, 1fr)); gap: 4px; max-width: 760px; }
-.combo-col, .combo-rowhead { font-family: "Noto Sans Thai Looped", "Noto Sans TC", sans-serif; color: var(--text-dim); display: flex; align-items: center; justify-content: center; }
-.combo-col { position: sticky; top: 0; z-index: 1; background: var(--bg); font-size: 15px; padding: 6px 0; }
-.combo-rowhead { font-size: 18px; white-space: nowrap; }
-.combo-consonants[hidden] { display: none; }
-.combo-table .combo-cell { padding: 8px 0 6px; gap: 1px; min-width: 0; }
-.combo-table .combo-syl { font-size: 24px; line-height: 1.6; }
-.combo-table .combo-roma { font-size: 11px; }
-.combo-table .combo-tone { font-family: "Noto Sans TC", sans-serif; color: var(--text-dim); }
-.combo-table .combo-cell.blocked { font-size: 11px; }
-@media (max-width: 760px) {
-  .combo-grid.combo-table { grid-template-columns: 34px repeat(var(--cols), minmax(0, 1fr)); }
-  .combo-table .combo-syl { font-size: 21px; }
-  .combo-table .combo-roma { font-size: 10px; }
-}
-
-/* 尾音（2026-12-22）：上排小字是沒加尾音的樣子 */
-.combo-before { font-family: "Sarabun", sans-serif; font-size: 20px; line-height: 1.6; color: var(--text-mute); }
-.combo-before .combo-roma { font-size: 12px; color: var(--text-mute); }
-.combo-final, .wp-f { color: var(--tone-mid); }
-
-/* 聲調（2026-11-17） */
-.combo-tones { margin: 0 0 12px; flex-wrap: wrap; align-items: center; }
-/* Sarabun 的 ◌ 加聲調符號會變方框，符號改用 Noto Sans Thai；要用有圈的 Looped，無圈的 น 小字看起來像英文 u */
-.tone-table th, .words-hide-btn.tone-btn, .tone-table td.tone-mark, .tone-hint, .tone-guide p, .tone-guide ul { font-family: "Noto Sans Thai Looped", "Noto Sans Thai", "Noto Sans TC", sans-serif; }
-.tone-btn { min-width: 44px; }
-.tone-btn:disabled { opacity: 0.35; cursor: default; }
-.tone-hint { flex-basis: 100%; font-size: 14px; line-height: 1.65; color: var(--text-dim); }
-
+/* 聲調說明的完整對照表保留欄位，只讓表格本身左右滑。 */
 .tone-guide {
-  margin-top: 24px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: var(--panel);
-  padding: 12px 16px;
+  margin-top: 24px; border: 1px solid var(--border); border-radius: 8px;
+  background: var(--panel); padding: 12px 16px;
 }
-.tone-guide summary { cursor: pointer; color: var(--gold); font-size: 16px; }
-.tone-guide p, .tone-guide ul { color: var(--text-dim); font-size: 14px; line-height: 1.7; margin: 12px 0 8px; }
+.tone-guide summary { cursor: pointer; color: var(--gold); font-size: 22px; }
+.tone-guide p, .tone-guide ul { color: var(--text-dim); font-size: 18px; line-height: 1.75; margin: 12px 0 8px; }
 .tone-guide ul { padding-left: 1.5em; margin-top: 0; }
 .tone-guide strong { color: var(--text); }
-.tone-table { border-collapse: collapse; width: 100%; font-size: 14px; }
+.tone-scroll { overflow-x: auto; }
+.tone-table { border-collapse: separate; border-spacing: 1px; width: 100%; background: var(--border); }
 .tone-table th, .tone-table td {
-  border: 1px solid var(--border);
-  padding: 6px 8px;
-  text-align: center;
-  color: var(--text);
+  background: var(--panel); padding: 6px 12px; text-align: center;
+  color: var(--text); font-size: 18px; white-space: nowrap;
 }
 .tone-table th { color: var(--text-dim); font-weight: 400; }
-.tone-table td { font-family: "Sarabun", "Noto Sans TC", sans-serif; font-size: 18px; }
+.tone-table tr > :first-child { position: sticky; left: 0; white-space: normal; min-width: 70px; }
+.tone-table:not(.tone-names) th:first-child { min-width: 100px; }
+.tone-table:not(.tone-names) td, .tone-names td.tone-mark, .tone-names tr:not(:first-child) td:nth-child(3) {
+  font-size: 40px; line-height: 1.5;
+}
 .tone-ex {
-  background: transparent;
-  border: 1px solid var(--gold-dim);
-  border-radius: 6px;
-  color: var(--gold);
-  font-family: "Sarabun", "JetBrains Mono", sans-serif;
-  font-size: 18px;
-  padding: 2px 10px;
-  cursor: pointer;
+  background: transparent; border: 1px solid var(--gold-dim); border-radius: 6px;
+  color: var(--gold); font: 24px/1.5 "JetBrains Mono", monospace;
+  padding: 4px 12px; cursor: pointer;
 }
-@media (max-width: 760px) {
-  .tone-ex { padding: 2px 5px; font-size: 16px; }
-  .tone-table th, .tone-table td { padding: 4px; font-size: 12px; }
-  .tone-table td { font-size: 15px; }
-}
+.tone-ex [lang="th"] { font: 40px/1.5 "Sarabun", sans-serif; vertical-align: middle; }
 
-/* 四列選擇的字放大兩倍（2026-12-22） */
-.combo-pick-btn { font-size: 30px; line-height: 1.4; }
-.combo-pick-btn [lang="th"] { font-size: 40px; line-height: 1.6; }
-.combo-pick-btn::after { font-size: 22px; }
-#combo-consonants .combo-con { font-size: 40px; line-height: 1.6; width: auto; min-width: 76px; padding: 2px 10px; }
-#combo-consonants .words-all { font-size: 28px; }
-.combo-tones .words-hide-label, .combo-tones .words-hide-btn { font-size: 28px; }
-.combo-tones .tone-btn { min-width: 76px; line-height: 1.6; }
 @media (max-width: 760px) {
-  .combo-pick-btn { font-size: 20px; padding: 6px 2px; white-space: nowrap; }
-  .combo-pick-btn [lang="th"] { font-size: 34px; }
-  .combo-pick-btn::after { font-size: 14px; }
+  .combo-pick-btn { font-size: 20px; padding: 4px 2px; gap: 6px; }
+  .combo-pick .combo-choice[lang="en"] { font-size: 22px; }
+  .combo-pick-btn::after { font-size: 18px; }
   #combo-consonants .combo-con { min-width: calc((100% - 24px) / 4); padding: 2px 4px; }
-  .combo-tones .words-hide-btn { padding: 4px 12px; }
+  .combo-tones .words-hide-btn { padding: 4px 10px; }
   .combo-tones .tone-btn { min-width: 60px; }
+  .combo-word { padding-inline: 10px; }
+  .combo-word-head { gap: 0 8px; }
+  .combo-word-thai { font-size: 40px; }
+  .combo-word-zh { order: 1; width: 100%; }
+  .tone-guide { padding: 10px; }
+  .tone-scroll::before { content: "左右滑動看完整對照"; display: block; position: sticky; left: 0; font-size: 16px; color: var(--gold); margin-bottom: 6px; }
+}
+@media (max-width: 519px) {
+  .combo-pick-btn { display: grid; grid-template-columns: 1fr auto 1fr; gap: 0; grid-template-rows: auto 64px; }
+  .combo-pick-btn > span:first-child { grid-column: 2; }
+  .combo-pick-btn::after { grid-column: 3; grid-row: 1; justify-self: start; margin-left: 6px; }
+  .combo-choice { grid-column: 1 / -1; grid-row: 2; }
 }

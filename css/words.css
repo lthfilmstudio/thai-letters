@@ -1,5 +1,7 @@
 /* ─── 單字 ─── */
-.combo-con.words-all { width: auto; padding: 0 14px; font-family: "Noto Sans TC", sans-serif; font-size: 15px; }
+.combo-con.words-all { width: auto; padding: 0 14px; }
+#words-consonants .combo-con { flex: 0 0 auto; font-size: 40px; min-width: 64px; }
+#words-consonants .words-all { font-size: 22px; }
 
 .words-hide {
   display: flex;
@@ -8,13 +10,14 @@
   gap: 8px;
   margin: -8px 0 20px;
 }
-.words-hide-label { font-size: 14px; color: var(--text-mute); margin-right: 4px; }
+.words-hide-label { font-size: 18px; color: var(--text-dim); margin-right: 4px; }
 .words-hide-btn {
   background: transparent;
   border: 1px solid var(--border);
   color: var(--text-dim);
   font-family: "Noto Sans TC", sans-serif;
-  font-size: 14px;
+  font-size: 18px;
+  min-height: 44px;
   padding: 6px 14px;
   border-radius: 999px;
   cursor: pointer;
@@ -24,11 +27,12 @@
 
 .words-list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
   gap: 12px;
 }
 
 .word-card {
+  container-type: inline-size;
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: 8px;
@@ -41,7 +45,7 @@
 .word-card.playing { border-color: var(--gold); }
 
 .word-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
-.word-head .quick-sub { min-height: 40px; margin-left: auto; }
+.word-head .quick-sub { min-height: 44px; margin-left: auto; }
 
 .word-th, .word-zh {
   background: none;
@@ -52,15 +56,16 @@
   color: var(--text);
   border-radius: 6px;
 }
-.word-th { font-family: "Sarabun", sans-serif; font-size: 40px; font-weight: 500; line-height: 1.5; }
-.word-zh { font-size: 17px; color: var(--text-dim); align-self: flex-start; }
+.word-th { font-family: "Sarabun", sans-serif; font-size: 44px; font-weight: 500; line-height: 1.5; overflow-wrap: anywhere; }
+.word-zh { font-size: 22px; color: var(--text-dim); align-self: flex-start; }
 
 /* 遮住：保留位置，點一下翻開 */
 .word-parts.covered { display: none; }
 .word-th.covered, .word-zh.covered {
   color: transparent;
   background: var(--card-flipped);
-  min-width: 96px;
+  min-width: 112px;
+  min-height: 44px;
   position: relative;
 }
 .word-th.covered::after, .word-zh.covered::after {
@@ -71,8 +76,8 @@
   align-items: center;
   justify-content: center;
   font-family: "Noto Sans TC", sans-serif;
-  font-size: 13px;
-  color: var(--text-mute);
+  font-size: 18px;
+  color: var(--text);
 }
 
 .word-parts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
@@ -94,49 +99,53 @@
 .wp-c, .wp-v, .wp-f { font-family: "Sarabun", sans-serif; font-size: 42px; line-height: 1.5; }
 .wp-c { color: var(--tone-high); }
 .wp-v { font-family: "Noto Sans Thai", sans-serif; color: var(--tone-low); }
-.wp-plus { font-size: 22px; color: var(--text-mute); }
+.wp-plus { font-size: 22px; color: var(--text-dim); }
 .wp-roma { font-family: "JetBrains Mono", monospace; font-size: 24px; line-height: 1.3; color: var(--gold); }
 
 .word-tones {
   width: 100%;
   text-align: left;
-  font-size: 14px;
+  font-size: 18px;
   line-height: 1.7;
   color: var(--text-dim);
 }
-.word-tones summary { cursor: pointer; padding: 5px 0; }
+.word-tones summary { cursor: pointer; padding: 7px 0; }
 .word-tones strong { color: var(--gold); font-weight: 500; }
 .word-tones summary strong { margin-left: 6px; }
-.word-tones [lang="th"] { font: 20px/1.5 "Sarabun", sans-serif; color: var(--text); }
+.word-tones [lang="th"]:not(.thai-inline) { font: 40px/1.5 "Sarabun", sans-serif; color: var(--text); }
 .tone-start { color: var(--gold); border-color: var(--gold-dim); }
 .tone-step { padding: 10px 0 6px; border-top: 1px solid var(--border); }
 .tone-step p { font-family: "Noto Sans Thai Looped", "Noto Sans Thai", "Noto Sans TC", sans-serif; color: var(--text); margin: 3px 0 8px; }
-.wp-mark, .tone-step .tone-symbol { font: 20px "Noto Sans Thai", sans-serif; color: var(--text); }
-.wp-mark { font-size: 40px; }
-.word-card .word-zh { font-size: 22px; }
-.word-card .word-tones { font-size: 18px; }
-.word-card .word-tones [lang="th"] { font-size: 26px; }
+.wp-mark, .tone-step .tone-symbol { font: 40px/1.5 "Noto Sans Thai", sans-serif; color: var(--text); }
 .tone-step strong { white-space: nowrap; }
-.tone-listen { font-size: 13px; margin-bottom: 5px; }
-.tone-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.tone-listen { font-size: 18px; margin-bottom: 5px; }
+.tone-pair { display: flex; flex-wrap: wrap; gap: 6px; }
 .tone-pair button {
+  flex: 1 0 45%;
   background: var(--panel);
   color: var(--text-dim);
   border: 1px solid var(--border);
   border-radius: 8px;
   padding: 6px 1px;
   cursor: pointer;
-  font: 13px/1.6 "Noto Sans TC", sans-serif;
+  font: 18px/1.6 "Noto Sans TC", sans-serif;
 }
-.tone-pair [lang="th"] { display: block; font-size: 24px; }
-.tone-pair [lang="th"]::before { content: "▶"; font: 12px sans-serif; margin-right: 6px; color: var(--gold); }
-.word-card .tone-listen, .word-card .tone-pair button { font-size: 16px; }
-.word-card .tone-pair [lang="th"] { font-size: 30px; }
+.tone-pair [lang="th"] { display: block; white-space: nowrap; }
+.tone-pair [lang="th"]::before { content: "▶"; font: 16px sans-serif; margin-right: 6px; color: var(--gold); }
 .tone-pair button:hover, .tone-pair button.playing { border-color: var(--gold); }
 .tone-pair button.playing { background: var(--gold-soft); }
 .tone-step [role="status"] { color: var(--danger); }
 
 @media (max-width: 760px) {
-  .words-list { grid-template-columns: 1fr; }
-  .word-th { font-size: 34px; }
+  .words-list { grid-template-columns: minmax(0, 1fr); }
+  .word-card { padding-inline: 10px; }
+  .word-th { font-size: 40px; }
+  #words-consonants .combo-con { min-width: 0; flex: 0 0 calc((100% - 24px) / 4); padding-inline: 4px; }
+  #words-board .words-hide-btn { padding-inline: 10px; }
+}
+
+/* 含變形母音、尾音、調號的拆字格仍維持上排字母、下排拼音。 */
+@container (max-width: 310px) {
+  .word-part { padding-inline: 6px; }
+  .wp-letters { gap: 2px; }
 }

@@ -12,8 +12,9 @@
   border: 1px solid var(--border);
   color: var(--text-dim);
   font-family: "JetBrains Mono", monospace;
-  font-size: 11px;
-  letter-spacing: 0.15em;
+  font-size: 17px;
+  line-height: 1.5;
+  min-height: 44px;
   text-transform: uppercase;
   padding: 6px 14px;
   border-radius: 999px;
@@ -30,7 +31,7 @@
 /* ─── Grid ─── */
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 148px), 1fr));
   gap: 12px;
 }
 
@@ -38,16 +39,16 @@
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: 8px;
-  padding: 20px 16px 16px;
+  padding: 14px 8px;
   cursor: pointer;
   transition: all 0.25s cubic-bezier(.45,.05,.35,1);
   position: relative;
-  overflow: hidden;
   text-align: center;
-  aspect-ratio: 1;
+  min-height: 146px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: center;
+  gap: 6px;
 }
 
 .letter-card::before {
@@ -74,26 +75,33 @@
 
 .letter-chars {
   display: flex;
+  flex-wrap: wrap;
+  white-space: nowrap;
   align-items: baseline;
   justify-content: center;
-  gap: 8px;
-  margin-top: 4px;
+  gap: 0 12px;
 }
 
 .letter-char-sarabun {
   font-family: "Sarabun", sans-serif;
-  font-size: calc(48px * var(--fit, 1));
+  font-size: 52px;
   font-weight: 500;
   color: var(--text);
-  line-height: 1;
+  line-height: 1.5;
+}
+
+/* 母音與調號以有圈字顯示虛線圓圈。長母音兩種字體放不下時各佔一行。 */
+.letter-card[data-tone="none"] .letter-char-sarabun {
+  font-family: "Noto Sans Thai Looped", "Noto Sans Thai", sans-serif;
+  font-size: 48px;
 }
 
 .letter-char-noto {
   font-family: "Noto Sans Thai", serif;
-  font-size: calc(24px * var(--fit, 1));
+  font-size: 40px;
   font-weight: 400;
-  color: var(--text-mute);
-  line-height: 1;
+  color: var(--text-dim);
+  line-height: 1.5;
 }
 
 .letter-meta {
@@ -105,13 +113,13 @@
 
 .letter-romanization {
   font-family: "JetBrains Mono", monospace;
-  font-size: 13px;
+  font-size: 24px;
   color: var(--gold);
-  letter-spacing: 0.05em;
+  line-height: 1.4;
 }
 
-.letter-rep {
-  font-family: "Sarabun", sans-serif;
-  font-size: 11px;
-  color: var(--text-mute);
+@media (max-width: 480px) {
+  .tone-filter.visible { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .tone-pill { padding: 6px 4px; }
+  .grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 134px), 1fr)); gap: 8px; }
 }

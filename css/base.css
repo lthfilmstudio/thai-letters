@@ -47,8 +47,8 @@ header {
 
 .title-block .eyebrow {
   font-family: "JetBrains Mono", monospace;
-  font-size: 11px;
-  letter-spacing: 0.24em;
+  font-size: 16px;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--gold);
   margin-bottom: 12px;
@@ -92,10 +92,10 @@ header {
 }
 
 .stat-label {
-  font-size: 10px;
-  letter-spacing: 0.2em;
+  font-size: 16px;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--text-mute);
+  color: var(--text-dim);
   margin-top: 4px;
 }
 
@@ -172,8 +172,8 @@ header {
 
 .cat-tab .count {
   font-family: "JetBrains Mono", monospace;
-  font-size: 11px;
-  color: var(--text-mute);
+  font-size: 16px;
+  color: var(--text-dim);
   margin-left: 6px;
   vertical-align: super;
 }
@@ -193,11 +193,26 @@ header {
   font-size: 18px;
 }
 
+.thai-inline {
+  font: 40px/1.5 "Noto Sans Thai Looped", "Noto Sans Thai", sans-serif;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
 /* ─── Responsive ─── */
 @media screen and (max-width: 760px) {
-  header { flex-direction: column; align-items: flex-start; gap: 24px; }
+  .app { padding: 24px 16px 48px; }
+  header { flex-direction: column; align-items: flex-start; gap: 16px; margin-bottom: 20px; padding-bottom: 16px; }
   .stats { width: 100%; justify-content: space-between; text-align: left; }
   .stat { text-align: left; }
   .title-block .eyebrow { display: none; }
-  .mode-btn { font-size: 18px; padding: 10px 12px; white-space: nowrap; }
+  .modes { margin: 0 auto 24px; max-width: 100%; }
+  .mode-btn { font-size: 18px; padding: 10px clamp(6px, 3vw, 16px); white-space: nowrap; }
+  .cat-tabs { gap: 8px 14px; justify-content: space-between; }
+}
+@media screen and (max-width: 360px) {
+  .app { padding-inline: 12px; }
+  .mode-btn { padding-inline: 6px; }
+  .cat-tabs { column-gap: 6px; }
+  .cat-tab .count { margin-left: 3px; }
 }

@@ -11,8 +11,13 @@ test("拆字保留前置、上下母音和調號，尾音先變形再加調號",
   assert.deepEqual(spellingSteps(BOARD.get("ปั่น")), [
     ["ป", "◌ะ", "ปะ"], ["ปะ", "น", "ปัน"], ["ปัน", "◌่", "ปั่น"]
   ]);
-  assert.match(spellingHint(BOARD.get("ปั่น")), /◌ะ 改寫成 ◌ั，仍是短音/);
-  assert.match(spellingHint(BOARD.get("กิน")), /◌ิ 的寫法不變/);
+  const visibleText = html => html.replace(/<[^>]*>/g, "");
+  const marked = spellingHint(BOARD.get("ปั่น"));
+  assert.match(visibleText(marked), /◌ะ 改寫成 ◌ั，仍是短音/);
+  assert.match(visibleText(spellingHint(BOARD.get("กิน"))), /◌ิ 的寫法不變/);
+  for (const s of ["น", "◌ะ", "◌ั", "◌่", "◌้"]) {
+    assert.ok(marked.includes(`<span class="thai-inline" lang="th">${s}</span>`));
+  }
   assert.equal(partsText(BOARD.get("ก่า")), "ก ＋ ◌า ＋ ◌่");
   for (const b of BOARD.values()) {
     const steps = spellingSteps(b);
