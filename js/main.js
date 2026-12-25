@@ -5,7 +5,7 @@ import { renderBrowse } from "./browse.js";
 import { initModal, openModal, linkBackToChuea } from "./modal.js";
 import { renderCombo }  from "./combo.js";
 import { renderWords }  from "./words.js";
-import { renderToday }  from "./today.js";
+import { renderToday }  from "./moved-today.js";
 import { playFile, stopSpeaking } from "./audio.js";
 import { openToneQuiz } from "./quick.js";
 

@@ -90,3 +90,7 @@
   .today-side { padding-inline: 3px; }
   #today:has(.today-map) .quick-sub { font-size: 17px; padding: 8px 12px; }
 }
+
+/* 搬到 chuea 之後的首頁 */
+.today-moved .today-status { font-size: 28px; }
+.today-moved .quick-main { text-decoration: none; }
