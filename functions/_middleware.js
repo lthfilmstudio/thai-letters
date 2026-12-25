@@ -29,4 +29,12 @@ async function withRange(request, res) {
   return new Response(body.slice(start, end + 1), { status: 206, headers });
 }
 
-export const onRequest = requireAccess;
+// 2026-12-25 起這個站搬到 chuea。用 302（暫時轉址），瀏覽器不會記住，隨時可以復原。
+// sw.js 照常給：舊的 service worker 要靠它把自己清掉。
+const NEW_HOME = 'https://chuea.lthfilmstudio.com/';
+export async function onRequest(context) {
+  const url = new URL(context.request.url);
+  if (url.pathname === '/sw.js') return requireAccess(context);
+  const letter = url.searchParams.get('letter');
+  return new Response(null, { status: 302, headers: { location: NEW_HOME + (letter ? '#l/' + encodeURIComponent(letter) : ''), 'cache-control': 'no-store' } });
+}

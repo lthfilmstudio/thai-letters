@@ -119,19 +119,24 @@ test('找不到 kid → 拒絕', async () => {
   assert.equal(await verify(request(token)), null);
 });
 
-test('middleware：沒登入回 401，不會執行後面的回應', async () => {
-  let called = false;
-  const res = await onRequest({ request: request(null), env: { ACCESS_AUD: AUD }, next: async () => { called = true; } });
-  assert.equal(res.status, 401);
-  assert.equal(called, false);
+const visit = (path, req = {}) => onRequest({ request: new Request('https://thai-letters.lthfilmstudio.com' + path, req), env: { ACCESS_AUD: AUD }, next: async () => new Response('ok') });
+
+test('middleware：整站暫時轉到 chuea，?letter= 轉到那個字母', async () => {
+  for (const [path, to] of [['/', ''], ['/index.html', ''], ['/audio/book/x.mp3', ''], ['/?letter=' + encodeURIComponent('ร'), '#l/' + encodeURIComponent('ร')]]) {
+    const res = await visit(path);
+    assert.equal(res.status, 302, path);
+    assert.equal(res.headers.get('location'), 'https://chuea.lthfilmstudio.com/' + to);
+    assert.equal(res.headers.get('cache-control'), 'no-store');
+  }
 });
 
-test('middleware：登入後照常回應', async () => {
+test('middleware：sw.js 沒登入回 401，登入後照常給', async () => {
+  assert.equal((await visit('/sw.js')).status, 401);
   const realFetch = globalThis.fetch;
   globalThis.fetch = fetchImpl;
   try {
-    const res = await onRequest({ request: request(await sign(key, claims({ exp: Math.floor(Date.now() / 1000) + 3600, nbf: undefined }))), env: { ACCESS_AUD: AUD }, next: async () => new Response('ok') });
-    assert.equal(await res.text(), 'ok');
+    const token = await sign(key, claims({ exp: Math.floor(Date.now() / 1000) + 3600, nbf: undefined }));
+    assert.equal(await (await visit('/sw.js', { headers: { cookie: `CF_Authorization=${token}` } })).text(), 'ok');
   } finally {
     globalThis.fetch = realFetch;
   }
