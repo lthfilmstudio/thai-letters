@@ -13,3 +13,5 @@ cp -R css js data dist/
 cp -R assets/icons dist/assets/
 cp -R audio/book audio/aom audio/class dist/audio/
 npx -y wrangler@4 pages deploy dist --project-name thai-letters --branch main --commit-dirty=true
+# The chuea site is built from this one's letters; refresh it too. A failure there never affects this deploy.
+../one-passage/scripts/update.sh || echo "WARNING: chuea 沒有更新，線上維持原版；原因在上面。" >&2
