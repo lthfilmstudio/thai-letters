@@ -107,7 +107,8 @@ function play(manual = false) {
 export function showStrokeSample(char) {
   stopStrokeSample();
   const letter = document.getElementById('m-char');
-  if (!panel) { panel = document.createElement('div'); panel.className = 'stroke-sample'; letter.after(panel); }
+  if (!panel) { panel = document.createElement('div'); panel.className = 'stroke-sample'; }
+  letter.after(panel);   // chuea 每次重畫都是新的一頁，要重新放進去
   const parts = layoutStrokes(char), active = parts.length > 0;
   panel.hidden = !active; letter.hidden = active;
   document.getElementById('modal').classList.toggle('has-stroke-sample',active);
